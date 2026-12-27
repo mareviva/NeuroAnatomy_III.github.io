@@ -1,6 +1,6 @@
-# Neuroanatomia em 3D
+# NeuroAnatomy 3
 
-Modelo 3D interativo para estudar neuroanatomia no navegador, em português de Portugal: cabeça para dissecar por camadas, vias da medula, tronco cerebral, pares cranianos, fibras brancas, encéfalo, via ótica, olho e ouvido. Tem casos clínicos, exame dos pares cranianos, quiz com revisão espaçada e simulação de exame. O separador Início mostra os dias que faltam para o exame e o que fazer hoje.
+Modelo 3D interativo para estudar neuroanatomia no navegador, em português de Portugal: cabeça para dissecar por camadas, vias da medula, tronco cerebral, pares cranianos, fibras brancas, encéfalo, via ótica, olho e ouvido. Tem casos clínicos, exame dos pares cranianos, quiz com revisão espaçada e simulação de exame. A página abre num menu inicial. O separador Hoje mostra o que fazer hoje e o teu progresso.
 
 As formas são esquemáticas e geradas por código. Servem para perceber posições e percursos, não para medir nem para uso clínico.
 
