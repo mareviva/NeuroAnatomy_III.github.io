@@ -31,7 +31,7 @@ e('unco','Unco',LOB.L,'T04 T06','Curvatura anterior do giro para-hipocampal, jun
 e('ling','Giro lingual',LOB.O,'T04','Occipitotemporal medial, **abaixo do sulco calcarino**; continua-se à frente com o para-hipocampal.|Recebe o **campo visual superior** (ansa de Meyer).');
 e('cun','Cúneo',LOB.O,'T04','Triangular, entre os sulcos **parieto-occipital** e **calcarino**.|Recebe o **campo visual inferior** (radiação dorsal).');
 e('occ','Giros occipitais',LOB.O,'T04','Face lateral do lobo occipital (BA18 e 19, visual secundária). Limite: sulco parieto-occipital e **incisura pré-occipital**.|Na junção occipital-parietal-temporal está a **MT / V5** (movimento).');
-e('cing','Giro do cíngulo',LOB.L,'T04 T06','Entre o sulco do cíngulo e o sulco do corpo caloso. A maior estrutura límbica; 3 partes: anterior, média e posterior.|**Anterior (BA25)**: a mais importante para emoção e afeto. Área motora do cíngulo: motivação e modulação da dor.|Penúltima estação do **circuito de Papez** (recebe do núcleo anterior do tálamo).|!Tumor do cíngulo: **mutismo acinético**.');
+e('cing','Giro do cíngulo',LOB.L,'T04 T06','Entre o sulco do cíngulo e o sulco do corpo caloso. A maior estrutura límbica; 3 partes: anterior, média e posterior.|**Anterior (BA25 e BA32)**: a mais importante para emoção e afeto. Área motora do cíngulo: motivação e modulação da dor.|Penúltima estação do **circuito de Papez** (recebe do núcleo anterior do tálamo).|!Tumor do cíngulo: **mutismo acinético**.');
 e('istmo','Istmo do cíngulo',LOB.L,'T04','Estreitamento posterior do cíngulo que o liga ao giro para-hipocampal: fecha o **anel límbico**.');
 e('subcal','Área subcalosa',LOB.L,'T06 T16','Abaixo do rostro do corpo caloso; arco externo do lobo límbico. Recebe a **estria olfativa medial**.');
 e('hilo','Face medial profunda','#d8c3b5','T04','Superfície de corte à volta do diencéfalo, onde o hemisfério se liga ao tálamo e ao tronco.');
@@ -107,15 +107,15 @@ e('pcs','Pedúnculo cerebeloso superior','#b46fb8','T09 T10','Liga ao **mesencé
 e('pci','Pedúnculo cerebeloso inferior','#7a63c0','T09 T10','Liga à **medula oblonga**. Espinocerebeloso posterior, cuneocerebeloso, olivocerebelosas, vestibulares e reticulares + eferentes do arquicerebelo.');
 
 // ---------- T07 diencéfalo e gânglios da base
-e('caudcab','Núcleo caudado · cabeça','#7f9fd6','T07','Parede lateral do **corno anterior**; separada do putâmen pelo **braço anterior** da cápsula interna (exceto na extremidade rostral).|Caudado + putâmen = **estriado** (neoestriado).|!Degeneração do estriado: **Huntington** (falha da via indireta).');
-e('caudcorpo','Núcleo caudado · corpo','#93afdf','T07','Pavimento e parede lateral do ventrículo lateral. Separado do tálamo pela **estria terminal**.');
-e('caudcauda','Núcleo caudado · cauda','#a9c0e8','T07','Curva para o lobo temporal, no **teto do corno temporal**; termina junto à **amígdala**.');
+e('caudcab','Núcleo caudado · cabeça','#7f9fd6','T07','Parede lateral do **corno anterior**; separada do putâmen pelo **braço anterior** da cápsula interna (exceto na extremidade rostral).|Irrigação: **ACA** (ramos perfurantes).|Caudado + putâmen = **estriado** (neoestriado).|!Degeneração do estriado: **Huntington** (falha da via indireta).');
+e('caudcorpo','Núcleo caudado · corpo','#93afdf','T07','Pavimento e parede lateral do ventrículo lateral. Separado do tálamo pela **estria terminal**.|Irrigação: **lentículo-estriadas** (ACM).');
+e('caudcauda','Núcleo caudado · cauda','#a9c0e8','T07','Curva para o lobo temporal, no **teto do corno temporal**; termina junto à **amígdala**.|Irrigação: **coroideia anterior**.');
 e('putamen','Putâmen','#6f8fcc','T07','Lateral ao globo pálido (lâmina medular lateral), medial à **cápsula externa**. Recebe o córtex motor (glutamato).|Putâmen + globo pálido = núcleo **lentiforme**. Irrigado pelas **lentículo-estriadas** (ACM).|!Hipersinal T1 do lentiforme + hiperglicemia: hemicoreia não cetósica.');
 e('gpe','Globo pálido externo','#9CCB7E','T07','GABA para o núcleo subtalâmico (**via indireta**). Irrigado pela coroideia anterior.');
 e('gpi','Globo pálido interno','#6fae4f','T07','**Principal saída** dos gânglios da base: inibe o tálamo (GABA) por ansa e fascículo lenticulares.|!Parkinson: GPi hiperativo, tálamo mais inibido.');
 e('accumbens','Núcleo accumbens','#D9478F','T07 T06','**Estriado ventral**: recompensa e punição (via mesolímbica, dopamina). Expressão motora da emoção.');
 e('claustro','Claustro','#8a7f73','T07 T08','Entre a cápsula **externa** (medial) e a cápsula **extrema** (lateral).');
-e('subtal','Núcleo subtalâmico','#D62839','T07','Glutamato para o **GPi** (via indireta). Medial e posterior à cápsula, junto à substância negra.|!Alvo de **DBS** no Parkinson. ~Lesão: hemibalismo contralateral.');
+e('subtal','Núcleo subtalâmico','#D62839','T07','Glutamato para o **GPi** (via indireta). Medial à **cápsula interna**, acima da substância negra e abaixo do tálamo.|Irrigação: **ACP**.|!Alvo de **DBS** no Parkinson. ~Lesão: hemibalismo contralateral.');
 e('nant','Tálamo · núcleo anterior','#e2574c','T07 T06','Recebe os corpos mamilares (feixe **mamilotalâmico**) e projeta para o **giro do cíngulo**. Emoção e memória recente (Papez).|!Alvo de DBS na epilepsia refratária.');
 e('ndm','Tálamo · dorsomedial','#f0a14a','T07 T06','Ligado ao córtex **pré-frontal** e ao hipotálamo; integra informação somática, visceral e olfativa com a componente emocional.');
 e('nva','Tálamo · ventral anterior (VA)','#f3cf52','T07','Recebe **globo pálido** e substância negra; projeta para pré-motor e SMA.');
@@ -159,8 +159,8 @@ e('comant','Comissura anterior','#D62839','T08','Na lâmina terminal, à frente 
 e('compost','Comissura posterior','#b3261e','T08','Acima do aqueduto, à frente da pineal. Provável papel no **reflexo pupilar à luz**. Linha CA–CP: plano de referência na imagem.');
 e('comhab','Comissura habenular','#7A55B0','T08','No pedículo da pineal, acima da comissura posterior.');
 e('cibraant','Cápsula interna · braço anterior','#f0b8a8','T08','Entre **caudado e lentiforme**. Radiação talâmica anterior e fibras **frontopônticas**.|Irrigação: ACA (+ lentículo-estriadas).');
-e('cijoelho','Cápsula interna · joelho','#e58a72','T08','Vértice medial do "V". Fibras **corticonucleares** (cabeça e pescoço).|Irrigação: **coroideia anterior** (+ lentículo-estriadas).');
-e('cibrapos','Cápsula interna · braço posterior','#d8604a','T08 T11','Entre **tálamo e lentiforme**. Corticoespinhal e radiação talâmica superior (VPL e VPM ao pós-central).|~De frente para trás: Face, Braço, Perna, e por fim a sensibilidade.|!Enfarte lacunar: **hemiparesia franca** contralateral (face, braço e perna).');
+e('cijoelho','Cápsula interna · joelho','#e58a72','T08','Vértice medial do "V". Fibras **corticonucleares** (cabeça e pescoço): no esquema da aula ficam já no início do braço posterior, junto ao joelho.|Irrigação: **coroideia anterior** (+ lentículo-estriadas).');
+e('cibrapos','Cápsula interna · braço posterior','#d8604a','T08 T11','Entre **tálamo e lentiforme**. Corticoespinhal e radiação talâmica superior (VPL e VPM ao pós-central).|Irrigação: **coroideia anterior** (+ lentículo-estriadas).|~De frente para trás: Face, Braço, Perna, e por fim a sensibilidade.|!Enfarte lacunar: **hemiparesia franca** contralateral (face, braço e perna).');
 e('ciretro','Cápsula interna · retro e sublenticular','#c4705e','T08','**Retrolenticular**: radiação ótica. **Sublenticular**: radiação auditiva.');
 e('coroa','Coroa radiada','#e9a08e','T08','Leque de fibras entre o córtex e a cápsula interna; ao lado dos ventrículos laterais.');
 e('arque','Fascículo arqueado','#1f8a8a','T08 T04','Parte do longitudinal superior: **Broca ↔ Wernicke**.|!Lesão: afasia de **condução**.');

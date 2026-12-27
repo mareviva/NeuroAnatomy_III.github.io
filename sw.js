@@ -1,6 +1,6 @@
 // Guarda a página no navegador para abrir sem internet depois da primeira visita.
 // Com internet, usa sempre a versão mais recente do site.
-const CACHE='neuro3d-v15';
+const CACHE='neuro3d-v16';
 const FICHEIROS=[
   './',
   'css/estilo.css',
@@ -14,13 +14,14 @@ const FICHEIROS=[
   'js/dados3.js',
   'js/tronco.js',
   'js/cabeca.js',
+  'js/malha.js',
   'js/efeitos.js',
   'js/imagem.js',
   'js/clinica.js',
   'js/visitas.js','js/aspeto.js',
   'js/app.js',
-  'dados/malhas.json',
-  'dados/malhas2.json',
+  'dados/malhas.bin',
+  'dados/malhas2.bin',
   'dados/aulas.json',
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js'

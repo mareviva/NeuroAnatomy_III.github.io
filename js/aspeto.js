@@ -1,4 +1,4 @@
-// ASPETO: pele com poros e rugas, lábios, olhos com córnea, cabelo, fibras e tendões, suturas e díploe, vasos finos do córtex
+// ASPETO: pele com poros e rugas, lábios, olhos com córnea, fibras e tendões, suturas e díploe, vasos finos do córtex
 window.ASPETO=(()=>{'use strict';
 const H=Math.hypot,mx=Math.max,mn=Math.min,ss=(a,b,v)=>{v=mx(0,mn(1,(v-a)/(b-a)));return v*v*(3-2*v)};
 const movel=matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<760;
@@ -8,11 +8,11 @@ const N=256,tx=new Uint8Array(N*N*4);{const f=26,px=[],py=[];for(let i=0;i<f*f;i
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=i/N*f,y=j/N*f,a=x|0,b=y|0;let d1=9,d2=9;for(let m=-1;m<2;m++)for(let n=-1;n<2;n++){const c=(a+m+f)%f+f*((b+n+f)%f),d=H(a+m+px[c]-x,b+n+py[c]-y);if(d<d1){d2=d1;d1=d}else if(d<d2)d2=d}
   const q=4*(j*N+i);tx[q]=255*(.62*ss(.04,.34,d1)+.38*ss(0,.16,d2-d1));tx[q+1]=255*ss(.06,.3,d2-d1);tx[q+3]=255}}
 const tPo=new THREE.DataTexture(tx,N,N,THREE.RGBAFormat);tPo.wrapS=tPo.wrapT=THREE.RepeatWrapping;tPo.magFilter=THREE.LinearFilter;tPo.minFilter=THREE.LinearMipmapLinearFilter;tPo.generateMipmaps=true;tPo.anisotropy=4;tPo.needsUpdate=true;
-// uniformes comuns: pup = raio da pupila em mm, cabU = cabelo à vista
-const U={tPo:{value:tPo},pup:{value:2.5},cabU:{value:1}};
+// uniformes comuns: pup = raio da pupila em mm
+const U={tPo:{value:tPo},pup:{value:2.5}};
 // ---------- shader. tipo: 1 pele, 2 osso, 3 calote e crânio, 4 músculo, 5 íris
 const vs=s=>'attribute float td;varying float vTd;\n'+s.replace('#include <begin_vertex>','#include <begin_vertex>\n vTd=td;');
-const fs=s=>`varying float vTd;uniform float tipo,dis,pup,cabU;uniform sampler2D tPo;
+const fs=s=>`varying float vTd;uniform float tipo,dis,pup;uniform sampler2D tPo;
 float eS(vec3 p,vec3 c,vec3 r){vec3 a=(p-c)/r;float k=length(a);return k*(k-1.)/max(1e-5,length(a/r));}
 float mS(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
 float casco(vec3 p){return mS(eS(p,vec3(0.,-17.,17.),vec3(68.,88.5,61.5)),mS(eS(p,vec3(0.,-20.,-14.),vec3(69.5,50.,31.)),eS(p,vec3(0.,-62.,-36.),vec3(56.,37.,32.)),18.),18.);}
@@ -29,17 +29,16 @@ float sutura(vec3 p){float x=abs(p.x),y=p.y,z=p.z,s=9.;if(z<2.)return s;
   #ifdef USE_COLOR
   lab=smoothstep(.80,.70,vColor.g/max(vColor.r,.01))*smoothstep(58.,62.,mA.y)*smoothstep(26.,23.,mA.x)*smoothstep(-98.,-95.,mA.z)*smoothstep(-75.,-78.,mA.z);
   #endif
-  float cb=vTd*cabU,nz=exp(-dot((mA-vec3(8.,84.,-58.))/vec3(18.,22.,20.),(mA-vec3(8.,84.,-58.))/vec3(18.,22.,20.)));
-  alt+=.0042*pe*(.55+.75*nz)*(1.-lab)*(1.-cb)*po;diffuseColor.rgb*=1.-.10*pe*(1.-lab)*(1.-po)*(.6+nz);
+  float nz=exp(-dot((mA-vec3(8.,84.,-58.))/vec3(18.,22.,20.),(mA-vec3(8.,84.,-58.))/vec3(18.,22.,20.)));
+  alt+=.0042*pe*(.55+.75*nz)*(1.-lab)*po;diffuseColor.rgb*=1.-.10*pe*(1.-lab)*(1.-po)*(.6+nz);
   float lg=1.-smoothstep(.03,.10,fw);
   // rugas finas: testa, canto do olho, por baixo do olho, pescoço
-  float zt=smoothstep(4.,14.,mA.z)*smoothstep(46.,34.,mA.z)*smoothstep(50.,28.,mA.x)*smoothstep(46.,58.,mA.y)*(1.-cb),st=mA.z+1.7*sin(mA.x*.085+.6)+5.*(man-.5);alt-=.010*lg*zt*pow(.5+.5*cos(st*.76),9.)*(.5+rug);
+  float zt=smoothstep(4.,14.,mA.z)*smoothstep(46.,34.,mA.z)*smoothstep(50.,28.,mA.x)*smoothstep(46.,58.,mA.y),st=mA.z+1.7*sin(mA.x*.085+.6)+5.*(man-.5);alt-=.010*lg*zt*pow(.5+.5*cos(st*.76),9.)*(.5+rug);
   vec2 co=vec2(55.-mA.y,mA.z+31.);float rc=length(co),ac=atan(co.y,co.x);alt-=.006*lg*smoothstep(2.,6.,rc)*smoothstep(19.,9.,rc)*step(0.,co.x)*smoothstep(1.,.6,abs(ac))*smoothstep(42.,46.,mA.x)*pow(.5+.5*cos(ac*15.+rug*2.),7.);
   float zo=smoothstep(-37.,-39.,mA.z)*smoothstep(-47.,-42.,mA.z)*smoothstep(17.,21.,mA.x)*smoothstep(47.,42.,mA.x)*smoothstep(50.,56.,mA.y);alt-=.004*lg*zo*pow(.5+.5*cos((mA.z+.02*(mA.x-32.)*(mA.x-32.)*-1.)*3.3+man*3.),5.);
   float zp=smoothstep(-112.,-120.,mA.z)*smoothstep(-172.,-160.,mA.z)*smoothstep(-20.,5.,mA.y);alt-=.014*lg*zp*pow(.5+.5*cos((mA.z-.004*mA.x*mA.x)*.42+(man-.5)*2.5),16.);
   // lábios: sulcos verticais e película húmida
   alt+=.0075*lab*(1.-smoothstep(.02,.06,fw))*pow(.5+.5*sin(mA.x*4.6+rug*3.),.6);rgA=lab;rgV=.24+.18*rug;rgA=max(rgA,.0);
-  diffuseColor.rgb*=mix(vec3(1.),vec3(.34,.27,.23),.85*cb);
  }else if(tipo<3.5){
   vec3 q=vPm*.33;float po=texture2D(tPo,q.zy).r*wT.x+texture2D(tPo,q.xz).r*wT.y+texture2D(tPo,q.xy).r*wT.z;alt+=.004*pe*po;
   if(tipo>2.5){vec3 nb=normalize(vNm);float sr=4.+(mA.y+17.)*.07,cz=smoothstep(1.5,.7,abs(mA.z-sr))*smoothstep(.55,.8,abs(nb.y)),cx=step(mA.x,.4)*smoothstep(.85,.95,abs(nb.x)),c=max(cz,cx);
@@ -73,20 +72,6 @@ const MF={
 // tg e td por ponto da malha; P em unidades da cena, a = região de cada ponto
 function musculo(g,P,nor,l,a){const n=P.length/3,T=new Float32Array(n*4),D=new Float32Array(n),e=.4;for(let i=0;i<n;i++){const F=MF[l[a[i]]];if(!F)continue;const x=-P[3*i]*10,y=P[3*i+2]*10,z=P[3*i+1]*10,w=F[0],w0=w(x,y,z),gx=-(w(x+e,y,z)-w0),gz=w(x,y+e,z)-w0,gy=w(x,y,z+e)-w0,a1=nor[3*i],b=nor[3*i+1],c=nor[3*i+2];let u=b*gz-c*gy,v=c*gx-a1*gz,t=a1*gy-b*gx;const L=H(u,v,t);if(L<e*.12){T[4*i+3]=w0/40;continue}T[4*i]=u/L;T[4*i+1]=v/L;T[4*i+2]=t/L;T[4*i+3]=w0/40;D[i]=F[1](x,y,z)}
  g.setAttribute('tg',new THREE.BufferAttribute(T,4));g.setAttribute('td',new THREE.BufferAttribute(D,1))}
-// ---------- cabelo: fitas finas com raiz no couro cabeludo. m = máscara por ponto
-const mascCab=(x,y,z)=>{x=Math.abs(x);const L=[[-75,-20],[-58,-10],[-38,1],[-26,7],[-6,17],[8,30],[26,43],[45,46],[70,30]];let Y=L[0][1];for(let i=1;i<L.length;i++)if(z<=L[i][0]||i==L.length-1){const a=L[i-1],b=L[i];Y=a[1]+(b[1]-a[1])*mx(0,mn(1,(z-a[0])/(b[0]-a[0])));break}
- const f1=y-Y,f2=60-.011*x*x-z,q=mx(12-Math.abs(f1-f2),0)/12,c=mn(f1,f2)-q*q*3;return ss(2.5,-5,c+1.8*Math.sin(x*.9+z*.6)*Math.sin(z*.5))*ss(-92,-80,z+mx(0,-y-20)*.12)*(x>56?ss(26,33,H(y+27,z+41)):1)*(x>74?ss(-14,-4,z):1)*(y>-36&&z<-50?0:1)};
-function cabelo(P,I,nor){const n=P.length/3,M=new Float32Array(n);for(let i=0;i<n;i++)M[i]=mascCab(-P[3*i]*10,P[3*i+2]*10,P[3*i+1]*10);
- const A=[],T=[];let s=0;for(let i=0;i<I.length;i+=3){const a=I[i],b=I[i+1],c=I[i+2];if(M[a]+M[b]+M[c]<.3)continue;if(Math.abs(P[3*a])<.008&&Math.abs(P[3*b])<.008&&Math.abs(P[3*c])<.008)continue;const u=[0,1,2].map(k=>P[3*b+k]-P[3*a+k]),v=[0,1,2].map(k=>P[3*c+k]-P[3*a+k]);s+=H(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]);A.push(s);T.push(i)}
- const Q=movel?9000:24000,S=4,pos=new Float32Array(Q*(S+1)*6),no=new Float32Array(Q*(S+1)*6),tg=new Float32Array(Q*(S+1)*8),co=new Float32Array(Q*(S+1)*6),ix=new Uint32Array(Q*S*6);let v=0,k=0;sem=5;
- for(let h=0;h<Q;h++){const t=al()*s;let lo=0,hi=A.length-1;while(lo<hi){const m=lo+hi>>1;A[m]<t?lo=m+1:hi=m}const i=T[lo],r=Math.sqrt(al()),q=al(),w=[1-r,r*(1-q),r*q],vv=[I[i],I[i+1],I[i+2]],ip=(X,d)=>w[0]*X[d*vv[0]]+w[1]*X[d*vv[1]]+w[2]*X[d*vv[2]];
-  const m=ip(M,1);if(al()>m)continue;const f=(X,e)=>w[0]*X[3*vv[0]+e]+w[1]*X[3*vv[1]+e]+w[2]*X[3*vv[2]+e];let p=[f(P,0),f(P,1),f(P,2)],N0=[f(nor,0),f(nor,1),f(nor,2)];const nl=H(...N0)||1;N0=N0.map(x=>x/nl);
-  // penteado: sai do remoinho, atrás em cima, e cai para a frente, para os lados e para a nuca
-  const dx=p[0]+.6,dy=p[1]-6.6,dz=p[2]+5.6;let d=[dx*.9,dy-1.6,dz];const dl=H(...d)||1;d=d.map((x,e)=>x/dl+(al()-.5)*.5);let pr=d[0]*N0[0]+d[1]*N0[1]+d[2]*N0[2];d=d.map((x,e)=>x-pr*N0[e]);const d2=H(...d)||1;d=d.map(x=>x/d2);
-  const cp=(p[1]>3?1.15:.62+.16*mx(0,p[1]))*(.7+.5*al())*(.45+.55*m),lv=(p[1]>3?.62:.36)+.25*al(),W=(movel?.034:.021)*(.8+.5*al()),tom=.75+.5*al(),B=[d[1]*N0[2]-d[2]*N0[1],d[2]*N0[0]-d[0]*N0[2],d[0]*N0[1]-d[1]*N0[0]];
-  for(let j=0;j<=S;j++){const u=j/S,o=v/3,la=W*(1-u*u*.9);let e=d.map((x,z)=>x*(1-.0)+N0[z]*lv*(1-1.7*u));const el=H(...e);e=e.map(x=>x/el);for(const sg of [-1,1]){for(let z=0;z<3;z++){pos[v+z]=p[z]+B[z]*la*sg;no[v+z]=N0[z]*.9+B[z]*.35*sg-e[z]*.1;co[v+z]=tom*(.55+.55*u)}const g=v/3*4;tg[g]=e[0];tg[g+1]=e[1];tg[g+2]=e[2];tg[g+3]=h*.137;v+=3}
-   if(j<S){ix[k++]=o;ix[k++]=o+1;ix[k++]=o+2;ix[k++]=o+1;ix[k++]=o+3;ix[k++]=o+2}p=p.map((x,z)=>x+e[z]*cp/S)}}
- const g=new THREE.BufferGeometry(),b=(X,m,d)=>new THREE.BufferAttribute(X.slice(0,m),d);g.setAttribute('position',b(pos,v,3));g.setAttribute('normal',b(no,v,3));g.setAttribute('color',b(co,v,3));g.setAttribute('tg',b(tg,v/3*4,4));g.setIndex(b(ix,k,1));return {g,M}}
 // ---------- vasos finos do córtex: árvores de caminho mais curto sobre a malha, a preferir os sulcos
 const AS=[[62,10,-4],[64,-6,6],[64,-22,14],[56,-42,24],[50,26,-6],[52,4,-20],[6,46,40],[6,12,66],[6,-30,70],[6,-66,52],[20,-98,0],[40,-62,-16]],VS=[[5,52,34],[5,34,50],[5,16,61],[5,-2,68],[5,-20,71],[5,-38,69],[5,-56,61],[5,-74,48],[5,-90,30],[50,-54,-14],[52,16,-12],[60,-20,-22]];
 function vasos(G0,oc,nor){const {P,I,N:n}=G0,cn=new Uint32Array(n+1);for(let i=0;i<I.length;i++)cn[I[i]+1]+=2;for(let i=0;i<n;i++)cn[i+1]+=cn[i];const ad=new Uint32Array(cn[n]),at=cn.slice();for(let i=0;i<I.length;i+=3)for(let e=0;e<3;e++){const a=I[i+e];ad[at[a]++]=I[i+(e+1)%3];ad[at[a]++]=I[i+(e+2)%3]}
@@ -102,4 +87,4 @@ function vasos(G0,oc,nor){const {P,I,N:n}=G0,cn=new Uint32Array(n+1);for(let i=0
     for(let k=0;k<A;k++){const w=k/A*6.28318,c=Math.cos(w),s=Math.sin(w);for(let e=0;e<3;e++){const m=B[e]*c+K[e]*s;no.push(m);pos.push(p[e]+m*r)}}if(i<q.length-1)for(let k=0;k<A;k++){const x=b0+i*A+k,y=b0+i*A+(k+1)%A;ix.push(x,x+A,y,y,x+A,y+A)}})}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(pos),3));g.setAttribute('normal',new THREE.BufferAttribute(Float32Array.from(no),3));g.setIndex(new THREE.BufferAttribute(Uint32Array.from(ix),1));return g};
  return [arv(AS,movel?260:430,.0125,21,1.2),arv(VS,movel?160:260,.017,77,1.6)]}
-return {U,vs,fs,musculo,cabelo,vasos,MF}})();
+return {U,vs,fs,musculo,vasos,MF}})();

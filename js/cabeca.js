@@ -104,9 +104,7 @@ return (x,y,z)=>{x=Math.abs(x);let c=[1,1,1];const m=(k,q)=>{for(let e=0;e<3;e++
  m(.3*f*g(H(x/16,(z+113)/10),1),[1.02,.90,.88]);
   m(.9*ss(-73.5,-71,z)*g(H((x-6.2)/3,(y-86.4)/4.6,(z+67.4)/4.4),1),[.30,.20,.19]);
  if(y>60&&x<25){const a=linha(cima,x),b=linha(baixo,x),k=ss(-.6,.5,a-z)*ss(-.6,.5,z-b);m(k*.72,[.95,.62,.62]);m(k*g(z+85.6+.004*x*x*.5,.7),[.6,.46,.46])}
- // barba e cabelo rapados: sombra leve
- const Yb=linha([[-75,-16],[-50,-6],[-28,6],[-6,17],[8,30],[26,43],[45,46],[70,30]],z),zl=60-.011*x*x,f1=y-Yb,f2=zl-z,qk=Math.max(12-Math.abs(f1-f2),0)/12,cara=Math.min(f1,f2)-qk*qk*3;
- m(.55*ss(5,-6,cara)*ss(-84,-66,z)*ss(30,39,H(y+29,z+38)),[.70,.69,.72]);
+ // barba rapada: sombra leve
  const bar=ss(-60,-78,z)*ss(-134,-116,z)*ss(2,22,y);m(.30*bar,[.84,.86,.90]);
  return c}})();
 // sobrancelhas e pestanas: fios finos, com a raiz na pele. P = vértices da malha em mm (x>0)

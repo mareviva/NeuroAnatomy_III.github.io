@@ -150,9 +150,9 @@ body.comcara .ctl,body.comcara #eixo,body.comcara #passo{display:none}
 #dica{position:absolute;left:0;top:0;z-index:5;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;line-height:1.35;padding:4px 10px;border-radius:9px;white-space:nowrap}
 #painel{zoom:var(--zt,1)}
 #aviso{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,20px);opacity:0;visibility:hidden;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;padding:12px 20px;border-radius:24px;box-shadow:var(--somb);transition:opacity .2s,transform .2s,visibility .2s}#aviso.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
-:is(#dAj,#dAk){border:0;border-radius:24px;padding:0;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:var(--somb)}:is(#dAj,#dAk)::backdrop{background:#1a0f1680}
-:is(#dAj,#dAk) .cx{padding:20px 24px 28px}:is(#dAj,#dAk) h2{font-size:23px;margin-top:6px}:is(#dAj,#dAk) h3{font-size:16px;margin:22px 0 8px}:is(#dAj,#dAk) p{margin:6px 0 10px}:is(#dAj,#dAk) .abas{margin:0}:is(#dAj,#dAk) .x{margin:0 -12px 0 0}:is(#dAj,#dAk) .sel{margin-top:22px}:is(#dAj,#dAk) input[type=date]{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:16px;font-weight:600;color:var(--ink)}#msgC:empty{display:none}
-#dAj dl{margin:0;gap:8px 16px}kbd{display:inline-block;min-width:26px;text-align:center;font:600 13px/1.6 Figtree,system-ui,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;color:var(--ink)}
+:is(#dAj,#dAk,#dAju){border:0;border-radius:24px;padding:0;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:var(--somb)}:is(#dAj,#dAk,#dAju)::backdrop{background:#1a0f1680}
+:is(#dAj,#dAk,#dAju) .cx{padding:20px 24px 28px}:is(#dAj,#dAk,#dAju) h2{font-size:23px;margin-top:6px}:is(#dAj,#dAk,#dAju) h3{font-size:16px;margin:22px 0 8px}:is(#dAj,#dAk,#dAju) p{margin:6px 0 10px}:is(#dAj,#dAk,#dAju) .abas{margin:0}:is(#dAj,#dAk,#dAju) .x{margin:0 -12px 0 0}:is(#dAj,#dAk,#dAju) .sel{margin-top:22px}:is(#dAj,#dAk,#dAju) input[type=date]{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:16px;font-weight:600;color:var(--ink)}#msgC:empty{display:none}
+:is(#dAj,#dAju) dl{margin:0;gap:8px 16px}kbd{display:inline-block;min-width:26px;text-align:center;font:600 13px/1.6 Figtree,system-ui,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;color:var(--ink)}
 
 .pg{margin:12px 0}.pg>div{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:15px}.pg b{font-variant-numeric:tabular-nums;white-space:nowrap}.pg .bar{height:8px;border-radius:4px}
 .sims{display:flex;align-items:flex-end;gap:8px;margin:8px 0}.sims div{flex:0 1 44px;display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--mut)}.sims b{color:var(--ink);font-size:13px}.sims i{display:block;width:100%;max-width:32px;border-radius:5px 5px 0 0;background:var(--azul)}.sims i.mau{opacity:.45}
@@ -186,7 +186,7 @@ body.menu #menu{display:block;position:fixed;inset:0;z-index:20;overflow-y:auto;
 #menu li button,.maj{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;background:none;border-radius:14px;padding:8px 10px;text-align:left;font-weight:600;font-size:16px;line-height:1.2}#menu li button:hover,.maj:hover{background:var(--sel)}#menu li svg{color:var(--azul)}
 .maj{width:auto;align-self:flex-start;margin:16px 0 0 -10px;color:var(--mut)}#menu [aria-busy=true]{opacity:.55}
 @media(min-width:761px) and (max-width:1100px){#menu ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:761px) and (max-height:720px){.mcx{padding-top:18px;padding-bottom:18px}#menu h2{margin-top:12px}#menu li button,.maj{min-height:44px}.maj{margin-top:6px}}
+@media(min-width:761px) and (max-height:840px){.mcx{padding-top:18px;padding-bottom:18px}#menu h2{margin-top:12px}#menu li button,.maj{min-height:44px}.maj{margin-top:6px}}
 @media(max-width:760px){.mcx{width:auto;justify-content:flex-start;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 24px}.mt{font-size:clamp(38px,12vw,60px)}
 .mc{margin:36dvh 0 0}.mc+h2{margin-top:14px}body.menu #carga{left:0;bottom:34%}
 #menu ul{grid-template-columns:repeat(2,minmax(0,1fr))}#menu h2{margin-top:16px}
@@ -225,3 +225,12 @@ body.comcara #mini,body.comimg #mini{display:none}@media(max-width:760px),(max-h
 .ck{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer}.ck input{width:20px;height:20px;accent-color:var(--azul);flex:none}
 body.visita.comimg #passo{display:grid}
 @media(max-width:760px){body.visita #pPlay:not([hidden]){display:flex!important}body.visita #passo{grid-template-columns:auto 1fr auto}body.visita #pTxt{grid-column:1/-1;grid-row:1;padding:2px 10px}body.visita #pPlay{justify-content:center}}
+/* versão 1.0: ajuda, rodapé do menu e abas em grelha */
+.mpe{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin-top:10px}.mpe .maj{margin-top:0}.mpe .maj+.maj{margin-left:0}.mpe small{color:var(--mut);margin-left:8px}
+.ver{color:var(--mut);font-size:14px;margin:22px 0 0}
+#prim{position:absolute;z-index:7;left:12px;right:12px;bottom:92px;margin:auto;width:fit-content;max-width:min(480px,calc(100% - 24px));background:var(--bg);border-radius:20px;box-shadow:var(--somb);padding:14px 18px 10px}#prim p{margin:0 0 6px;line-height:1.4}
+.so-t{display:none}@media(pointer:coarse){.so-t{display:inline}.so-r{display:none}}
+@media(max-width:760px){#prim{bottom:28px;padding:12px 14px 8px;font-size:15px}}
+.abas:has(>:nth-child(6)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.abas:has(>:nth-child(6)) button{line-height:1.2}
+@media(prefers-contrast:more){:root{--mut:var(--ink);--line:light-dark(#8a7a80,#9a8b93)}}
+@media(forced-colors:active){[aria-pressed=true],[aria-current]{outline:2px solid Highlight}}
