@@ -95,7 +95,7 @@ const fs=s=>'uniform float anF,hdr;varying vec4 vTg;varying vec3 vPm;varying vec
  #endif`)
  .replace('#include <aomap_fragment>','#include <aomap_fragment>\n if(aoOn>.5&&vidro<.5&&semAO<.5){float aE=texture2D(tAO,gl_FragCoord.xy/aoRes).r;vec3 aC=mix(vec3(aE),vec3(1.),vec3(.16,.04,.03)*(1.-aE));reflectedLight.indirectDiffuse*=aC;reflectedLight.indirectSpecular*=aE*aE;reflectedLight.directDiffuse*=mix(vec3(1.),aC,.5);reflectedLight.directSpecular*=aE;}');
 // ---------- superfície do corte: lê o interior do encéfalo em volume e pinta pia, córtex e substância branca
-function volumes(w){const T={};for(const n in w){const v=w[n],[X,Y,Z]=v.d,u=v.u,N=X*Y*Z;for(let r=0;r<u.length;r+=X){let a=0;for(let k=r;k<r+X;k++)u[k]=a=(a+u[k])&255}const t=new Uint8Array(N*2);for(let i=0;i<N;i++){t[2*i]=u[i];t[2*i+1]=u[N+i]}const x=new THREE.DataTexture3D(t,X,Y,Z);x.format=THREE.RGFormat;x.type=THREE.UnsignedByteType;x.internalFormat='RG8';x.minFilter=x.magFilter=THREE.LinearFilter;x.unpackAlignment=1;x.needsUpdate=true;T[n]={x,t,X,Y,Z,o:v.o,s:v.s};const c=n=='cerebro'?'ce':'cb';U[c=='ce'?'tCe':'tCb'].value=x;U[c+'L'].value.set(...v.o,v.s);U[c+'D'].value.set(X,Y,Z)}return T}
+function volumes(w){const T={};for(const n in w){const v=w[n],[X,Y,Z]=v.d,u=v.u.slice(),N=X*Y*Z;for(let r=0;r<u.length;r+=X){let a=0;for(let k=r;k<r+X;k++)u[k]=a=(a+u[k])&255}const t=new Uint8Array(N*2);for(let i=0;i<N;i++){t[2*i]=u[i];t[2*i+1]=u[N+i]}const x=new THREE.DataTexture3D(t,X,Y,Z);x.format=THREE.RGFormat;x.type=THREE.UnsignedByteType;x.internalFormat='RG8';x.minFilter=x.magFilter=THREE.LinearFilter;x.unpackAlignment=1;x.needsUpdate=true;T[n]={x,t,X,Y,Z,o:v.o,s:v.s};const c=n=='cerebro'?'ce':'cb';U[c=='ce'?'tCe':'tCb'].value=x;U[c+'L'].value.set(...v.o,v.s);U[c+'D'].value.set(X,Y,Z)}return T}
 const lerV=(v,x,y,z)=>{let i=(x-v.o[0])/v.s,j=(y-v.o[1])/v.s,k=(z-v.o[2])/v.s;if(i<0||j<0||k<0||i>=v.X-1||j>=v.Y-1||k>=v.Z-1)return [9,0];const a=i|0,b=j|0,c=k|0;i-=a;j-=b;k-=c;let A=0,B=0;for(let q=0;q<8;q++){const o=2*(a+(q&1)+v.X*(b+(q>>1&1)+v.Y*(c+(q>>2)))),w=(q&1?i:1-i)*(q&2?j:1-j)*(q&4?k:1-k);A+=w*v.t[o];B+=w*v.t[o+1]}return [(A-128)/20,B/32]};
 const fsCorte=s=>`precision highp sampler3D;uniform sampler3D tCe,tCb;uniform vec4 ceL,cbL;uniform vec3 ceD,cbD,corteQ;
 vec2 cub(sampler3D t,vec3 p,vec3 d){p-=.5;vec3 f=fract(p);p-=f;vec3 f2=f*f,f3=f2*f,w0=(1.-f)*(1.-f)*(1.-f)/6.,w1=(4.-6.*f2+3.*f3)/6.,w3=f3/6.,w2=1.-w0-w1-w3,g0=w0+w1,g1=w2+w3,h0=(p-.5+w1/g0+0.)/d,h1=(p+1.5+w3/g1)/d;
@@ -139,8 +139,12 @@ const mBv=tela('varying vec2 u;uniform sampler2D t;uniform vec2 p;void main(){ve
 const mDn=tela(`varying vec2 u;uniform sampler2D t;uniform vec2 p;uniform float k;vec3 T(float x,float y){vec3 c=min(texture2D(t,u+vec2(x,y)*p).rgb,vec3(14.));if(k>.5){float l=max(c.r,max(c.g,c.b)),q=clamp(l-.75,0.,.9);q=q*q/1.8;c*=max(q,l-1.2)/max(l,1e-4);c/=1.+.25*l;}return c;}
 void main(){vec3 s=(T(-1.,-1.)+T(1.,-1.)+T(-1.,1.)+T(1.,1.))*.125;s+=T(0.,0.)*.125;s+=(T(-2.,-2.)+T(2.,-2.)+T(-2.,2.)+T(2.,2.))*.03125;s+=(T(0.,-2.)+T(-2.,0.)+T(2.,0.)+T(0.,2.))*.0625;gl_FragColor=vec4(s,1.);}`,uBl);
 const mUp=tela('varying vec2 u;uniform sampler2D t,t2;uniform vec2 p;void main(){vec3 s=texture2D(t,u).rgb*4.;s+=(texture2D(t,u+vec2(p.x,0.)).rgb+texture2D(t,u-vec2(p.x,0.)).rgb+texture2D(t,u+vec2(0.,p.y)).rgb+texture2D(t,u-vec2(0.,p.y)).rgb)*2.;s+=texture2D(t,u+p).rgb+texture2D(t,u-p).rgb+texture2D(t,u+vec2(p.x,-p.y)).rgb+texture2D(t,u+vec2(-p.x,p.y)).rgb;gl_FragColor=vec4(texture2D(t2,u).rgb+s/16.*.85,1.);}',uBl);
-const uF={t:{value:null},tV:{value:null},tB:{value:null},px:{value:new THREE.Vector2()},esc:{value:0},kV:{value:0},kA:{value:0},kB:{value:0},ex:{value:.9},tp:{value:0}};
-const mF=tela(`varying vec2 u;uniform sampler2D t,tV,tB;uniform vec2 px;uniform float esc,kV,kA,kB,ex,tp;
+const uF={t:{value:null},tV:{value:null},tB:{value:null},px:{value:new THREE.Vector2()},esc:{value:0},kV:{value:0},kA:{value:0},kB:{value:0},ex:{value:.9},tp:{value:0},sty:{value:0},tZ:uA.tZ,pr:{value:1}};
+const mF=tela(cab+`uniform sampler2D t,tV,tB;uniform float esc,kV,kA,kB,ex,tp,sty,pr;
+// traço a tinta: onde a profundidade ou a cor mudam de repente
+vec3 mtz(vec2 q){vec3 c=max(texture2D(t,q).rgb,0.);return c/(c.r+c.g+c.b+.02);}
+float traco(vec2 q){vec2 p=px*max(1.,pr*.75)*q;float z=Z(u),a=Z(u+vec2(p.x,0.)),b=Z(u-vec2(p.x,0.)),c=Z(u+vec2(0.,p.y)),d=Z(u-vec2(0.,p.y));float k=smoothstep(.10,.42,max(abs(a+b-2.*z),abs(c+d-2.*z)));vec3 m=mtz(u+p)-mtz(u-p),n=mtz(u+vec2(p.x,-p.y))-mtz(u+vec2(-p.x,p.y));return max(k,.6*smoothstep(.26,.40,max(length(m),length(n))));}
+float risco(vec2 p,float per,float w){float f=abs(fract(p.x/per)-.5)*2.;float aa=2.2/per;return 1.-smoothstep(w-aa,w+aa,f);}
 vec3 aces(vec3 c){c*=ex/.6;c=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*c;c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.432951)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*c,0.,1.);}
 vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(.41667))-.055,step(.0031308,c));}
 float rd(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -154,6 +158,14 @@ void main(){vec4 c=texture2D(t,u);
  col=aces(col);vec3 s=srgb(col);
  // cor: contraste suave, sombras frias, luzes quentes, vibração nas cores fracas
  s=mix(s,s*s*(3.-2.*s),.20);float l=dot(s,vec3(.2126,.7152,.0722)),sat=max(s.r,max(s.g,s.b))-min(s.r,min(s.g,s.b));s=mix(vec3(l),s,1.+.20*(1.-sat));s+=(1.-smoothstep(0.,.45,l))*vec3(-.006,-.001,.014)+smoothstep(.55,1.,l)*vec3(.012,.004,-.012);s=clamp(s,0.,1.);
+ if(sty>.5){
+  // cor e luz sem o grão do tecido: média de um disco pequeno
+  vec4 m4=c;for(int i=0;i<16;i++){float an=float(i)*2.39996,ra=sqrt((float(i)+.5)/16.)*5.5*pr;m4+=texture2D(t,u+vec2(cos(an),sin(an))*ra*px);}
+  vec3 b=m4.a>.001?max(m4.rgb,0.)/m4.a:vec3(0.);b=srgb(aces(b));float l1=dot(b,vec3(.2126,.7152,.0722)),mx=max(.12,max(b.r,max(b.g,b.b)));vec3 hu=b/mx;float gs=max(hu.r,max(hu.g,hu.b))-min(hu.r,min(hu.g,hu.b));
+  if(sty<1.5){float g=mx+.35*(l1-.5);float q=.52+.20*smoothstep(.40,.44,g)+.16*smoothstep(.60,.64,g)+.10*smoothstep(.80,.84,g);vec3 w=mix(vec3(dot(hu,vec3(.3333))),hu,1.+.12*(1.-gs));w=pow(clamp(w,0.,1.),vec3(1.+.55*(1.-q)));s=mix(w*q,vec3(.17,.09,.12),traco(vec2(1.25))*.92*smoothstep(.4,.9,c.a));}
+  else{float z=Z(u);vec2 g=gl_FragCoord.xy/pr;float d=1.-smoothstep(.16,.80,l1);vec2 h1=vec2(dot(g,vec2(.64,.77))+z*3.2,0.),h2=vec2(dot(g,vec2(-.77,.64))+z*2.1,0.);
+   float k=risco(h1,4.6,clamp(d*1.05,0.,.80))*smoothstep(.06,.16,d);k=max(k,risco(h2,4.6,clamp(d*1.7-1.0,0.,.62))*smoothstep(.58,.66,d));k=max(k,traco(vec2(1.2)));
+   vec3 pap=mix(esc>.5?vec3(.93,.87,.83):vec3(.985,.955,.905),hu,.55);s=mix(s,mix(pap,vec3(.17,.10,.13),k*.9),smoothstep(0.,.5,c.a));}}
  vec3 o=s*c.a;float a=c.a;float b=clamp(v.r*kV,0.,.6);{vec2 e=smoothstep(vec2(0.),vec2(.14),u)*smoothstep(vec2(0.),vec2(.14),1.-u);b*=mix(e.x*e.y,1.,a);}b*=mix(1.,.55,a);vec3 cb=mix(vec3(1.,.985,.965),vec3(1.,.90,.84),esc);o=o*(1.-b)+cb*b;a=a+b*(1.-a);
  vec3 bl=1.-exp(-texture2D(tB,u).rgb*kB);bl=srgb(bl)*smoothstep(0.,.02,max(bl.r,max(bl.g,bl.b)));o+=bl*(1.-o)*mix(.5,1.,esc);
  float g=rd(gl_FragCoord.xy+tp);o+=(g-.5)*(1.2+2.2*c.a)/255.*step(.002,a);gl_FragColor=vec4(clamp(o,0.,1.),clamp(a,0.,1.));}`,uF);
@@ -165,7 +177,7 @@ const mPo=new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:
  float s=mix(1.1+1.5*fract(w.y*7.),11.,w.z)*pr*clamp(1.6*distance(cameraPosition,alvo)/max(zP,.1)-.6,.5,2.2);gl_Position.xy+=position.xy*s/re*2.*gl_Position.w;vec2 c=(mS*vec4(p,1.)).xy;float f=so>.5?feixe(c):.4;A=(.16+.95*f)*(.7+.3*sin(tp*.7*w.y+w.x))*mix(1.,.11,w.z)*smoothstep(.5,3.,zP);}`,
  fragmentShader:cab.replace('varying vec2 u;','').replace('uniform vec2 px;','')+'uniform vec2 re;uniform float esc;varying vec2 q;varying float A,zP,bk;void main(){float d=length(q);if(d>1.)discard;float z=Z(gl_FragCoord.xy/re);float a=A*mix(pow(1.-d,1.4),smoothstep(1.,.75,d),bk)*(z>.01?.38*smoothstep(0.,.8,z-zP):1.);vec3 c=mix(vec3(.60,.30,.40),vec3(1.,.87,.84),esc);gl_FragColor=vec4(c*a,a*mix(.8,.25,esc))*mix(.55,.85,esc);}'});
 const pI=new THREE.Mesh(gP,mPo);pI.frustumCulled=false;sP.add(pI);
-const passa=(m,r)=>{qu.material=m;ren.setRenderTarget(r);ren.render(sQ,cQ)};
+let sty=0;const passa=(m,r)=>{qu.material=m;ren.setRenderTarget(r);ren.render(sQ,cQ)};
 function compoe(t){if(!mostra)return;uF.tp.value=calmo?0:Math.floor(t/90)%64*1.7;uG.tp.value=calmo?0:t/1000;ren.setRenderTarget(null);passa(mF,null);ren.autoClear=false;ren.render(sP,cam);ren.autoClear=true}
 const hal=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=i/b|0}return r};
 // devolve false quando a imagem parada já não melhora mais
@@ -182,6 +194,6 @@ function quadro(o){if(o.novo)fr=0;else if(fr>=NFR)return false;else fr++;
  else if(o.vol){passa(mBv,rV[0]);nevoa=rV[0].texture}
  let s=mostra,sw=w,sh=h;rL.forEach((r,i)=>{uBl.t.value=s;uBl.p.value.set(1/sw,1/sh);uBl.k.value=i?0:1;passa(mDn,r);s=r.texture;sw=r.width;sh=r.height});
  for(let i=4;i>=0;i--){const b=i==4?rL[5]:rU[i+1];uBl.t.value=b.texture;uBl.t2.value=rL[i].texture;uBl.p.value.set(1/b.width,1/b.height);passa(mUp,rU[i])}
- uF.t.value=mostra;uF.tV.value=nevoa;uF.tB.value=rU[0].texture;uF.px.value.set(1/w,1/h);uF.ex.value=ren.toneMappingExposure;uF.esc.value=o.escuro?1:0;uF.kV.value=o.vol?(o.plano?.35:1)*(o.escuro?.42:.55):0;uF.kA.value=o.vol&&!o.plano?(o.escuro?.55:.26):0;uF.kB.value=o.escuro?.16:.10;uG.re.value.copy(tv);uG.pr.value=pr;
+ uF.t.value=mostra;uF.tV.value=nevoa;uF.tB.value=rU[0].texture;uF.px.value.set(1/w,1/h);uF.ex.value=ren.toneMappingExposure;uF.esc.value=o.escuro?1:0;uF.kV.value=o.vol?(o.plano?.35:1)*(o.escuro?.42:.55):0;uF.kA.value=o.vol&&!o.plano?(o.escuro?.55:.26):0;uF.kB.value=o.escuro?.16:.10;uF.pr.value=pr;uF.sty.value=o.corte||o.plano?0:sty;if(uF.sty.value>.5){uF.kV.value*=.35;uF.kA.value=0;uF.kB.value*=.25}uG.re.value.copy(tv);uG.pr.value=pr;
  if(fr)cam.setViewOffset(v.fullWidth,v.fullHeight,j[0],j[1],v.width,v.height);compoe(o.t);return true}
-return {pronto,quadro,compoe,volumes,lerV,fsCorte,U,vs,fs,ao,poeLuz,preparaLuz,marcaPecas,poeira:po2,impulsos,movel}};
+return {estilo:v=>{sty=v},pronto,quadro,compoe,volumes,lerV,fsCorte,U,vs,fs,ao,poeLuz,preparaLuz,marcaPecas,poeira:po2,impulsos,movel}};
