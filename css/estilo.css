@@ -9,7 +9,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 :focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
 [hidden]{display:none!important}
 h1,h2,h3,h4{font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:0;text-wrap:balance}
-/* topo */
+/* gggggtopo */
 .topo{grid-area:topo;z-index:8;pointer-events:none;display:flex;align-items:center;gap:16px;padding:0 14px 0 8px;min-width:0}
 h1{font-size:19px;white-space:nowrap}
 #onde{flex:1 1 0;min-width:0;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:16px;border-left:1px solid var(--line)}
