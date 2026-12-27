@@ -1,11 +1,17 @@
 // CABEÇA INTEIRA: peças novas, fichas e camadas para dissecar
-for(const n of ['pele','mimica','calote','dura','facecr','mandib','dentes','cervic','discos','larin']){GR='cab';MALHAS.push({n,g:'cab'})}
+for(const n of ['pele','mimica','calote','dura','facecr','mandib','dentes','cervic','discos','larin','ombro']){GR='cab';MALHAS.push({n,g:'cab'})}
 GR='cab';t('VIIr',1,'50,-24,-71 59,-17,-68 66,-10,-67');
 for(const q of ['70.5,-8,-62 70.0,12,-42 56.0,34,-22 58.0,44,2', '70.3,-8,-64 69.5,14,-52 62.5,32,-46 59.8,46,-44', '70.0,-8,-66 69.0,14,-66 61.0,34,-70 48.0,54,-74', '69.8,-8,-68 66.5,8,-84 49.0,28,-104 39.5,46,-109 32.5,60,-108', '69.3,-9,-70 64.5,-4,-92 33.8,6,-116 10.0,14,-134'])t('VIIr',.8,'66,-10,-67 '+q);
 t('afacial',1.3,'34,-10,-101 42,1,-105 50.5,8,-104 54.0,14,-102 52.8,26,-94 49.5,42,-82 50.3,54,-70 49.0,62,-56 42.8,66,-52');
 t('atempsup',1.2,'64,-14,-64 69.8,-14,-52 76.3,-13,-34 81.3,-10,-12 79.0,-4,8');t('atempsup',.9,'79.0,-4,8 73.8,14,24 64.3,34,34 51.0,48,44');t('atempsup',.9,'79.0,-4,8 77.5,-18,26 69.5,-32,48 58.0,-40,62');
 t('vje',1.7,'63.0,-14,-88 46.8,-10,-108 39.0,-4,-128 37,0,-147');
 t('amening',.9,'60,-4,-34 69,-2,-24 67.5,6,-6 66.5,12,18 61.3,6,44 48,0,62');t('amening',.8,'69,-2,-24 72.8,-16,-4 68.3,-40,12 59.8,-62,28');
+GR='plcs';t('occmenor',.9,'43.2,-34.1,-112.1 47.5,-40.2,-88.9 52,-46.5,-66 60.1,-58,-48 63.9,-67.8,-20.1');t('auricmag',1.1,'43.2,-34.1,-112.1 49.6,-28.3,-101.1 58.9,-21.5,-88.8 64.5,-15.4,-77.6 66.7,-17.5,-57.8');
+t('transcol',.9,'43.3,-34.2,-114.1 47.5,-27.2,-116.1 45.7,-7.1,-114.3 40,7,-118 30,21,-122');t('transcol',.7,'40,7,-118 33,15,-140.1 23.5,21,-153.9');
+t('supraclav',1,'43.4,-34.2,-116.1 47.3,-22.2,-140.3 45.4,1.5,-166.2 40.4,23.5,-184.6 39.6,34,-205.4');t('supraclav',1,'43.4,-34.2,-116.1 52.5,-34.6,-146.6 66,-17,-174 82.5,8.6,-184.2 85.6,19.4,-205.3');t('supraclav',1,'43.4,-34.2,-116.1 58.8,-45.2,-145.5 91.8,-43.3,-168.4 131.4,-38.9,-181.1 159.6,-33.6,-182');
+GR='plcp';for(const q of ['20,-42,-89 30,-37,-95 38,-34,-104 43.2,-34.1,-112.1','20,-41,-103 32,-37,-107 43.2,-34.1,-112.1','20,-42,-117 32,-37,-116 43.4,-34.2,-116'])t('plcerv',1.3,q);
+t('frenico',1.2,'32,-37,-116 30,-28,-126 28.5,-14,-148 27,-2,-170 19,10,-198');t('frenico',.8,'32,-37,-107 31,-32,-116 30,-28,-126');t('frenico',.8,'20,-44,-131 26,-31,-133 29,-20,-139');
+t('ansacerv',.8,'32,-4,-92 31,4,-112 28,8,-134 18,18,-141');t('ansacerv',.8,'30,-37,-95 35,-22,-106 36,-2,-124 28,8,-134');
 GR='cabo';bo('iris',[32,63.6,-30],[6.2,4.4,6.2]);
 {const m='#b8584c',o='#e3d6b8',V='Músculo da mímica, inervado pelo **VII**.';
 e('VIIr','Ramos do facial na face','#e8c62f','T12 T00','O **VII** sai do foramen estilomastoideu, entra na **parótida** e divide-se em 5 ramos: temporais, zigomáticos, bucais, marginal da mandíbula e cervical.|!Lesão aqui (parótida, cirurgia): paralisia **periférica**, de toda a hemiface do mesmo lado ou só do ramo atingido.');
@@ -50,12 +56,29 @@ e('hioide','Hioide','#e0d2b0','T17 T01','Em U: corpo, 2 cornos maiores e 2 menor
 e('ctiroid','Cartilagem tiroideia','#a8c6c9','T17','Cartilagem da **laringe**, que fica entre C3 e C6.');
 e('ccrico','Cartilagem cricoide','#8fb4ba','T17','Em **C6**. O único anel completo da via aérea, mais alto atrás.');
 e('traqueia','Traqueia','#b5d0d0','T17','Continua a laringe, para baixo.');
+e('occmenor','Occipital menor (pequeno occipital)','#e9c84a','T00','**C2**. Sobe pelo bordo posterior do **esternocleidomastoideu**. Pele atrás da orelha.');
+e('auricmag','Grande auricular','#f0d05a','T00','**C2-C3**. Cruza por cima do **esternocleidomastoideu** até à orelha e à pele sobre a **parótida** e o ângulo da mandíbula.');
+e('transcol','Transverso do pescoço','#e2bd3e','T01','**C2-C3**. Contorna o bordo posterior do esternocleidomastoideu e vai para a frente: pele da região anterior do pescoço.~');
+e('supraclav','Supraclaviculares','#d9ae34','T01','**C3-C4**. Três ramos (medial, intermédio e lateral) que descem até à pele sobre a clavícula e o ombro.~');
+e('plcerv','Plexo cervical (raízes C2 a C4)','#dcb23a','T01','Ramos anteriores de **C1 a C4**, por baixo do esternocleidomastoideu. Os ramos da pele saem todos a meio do **bordo posterior** deste músculo.|Ramos fundos: **ansa cervical** e **nervo frénico**.~');
+e('frenico','Nervo frénico','#e08a2c','T01','**C3, C4 e C5**, sobretudo C4. Desce à frente do **escaleno anterior** até ao **diafragma**.|!Lesão: o hemidiafragma do mesmo lado fica parado e subido.~');
+e('ansacerv','Ansa cervical','#c9962e','T01','**C1 a C3**. A raiz superior desce encostada ao **XII**. Dá os músculos infra-hioideus, exceto o tiro-hioideu (C1, pelo XII).~');
+e('escal','Escalenos','#a5524a','T01','Anterior, médio e posterior, dos processos transversos às duas primeiras costelas. No espaço perivertebral.|O **frénico** passa à frente do anterior. O **plexo braquial** passa entre o anterior e o médio.~');
+e('levesc','Elevador da escápula','#b2604f','T01','De C1-C4 ao ângulo superior da escápula. Fica no pavimento do triângulo posterior.~');
+e('esplen','Esplénio da cabeça','#a24d45','T01','Por baixo do trapézio e do esternocleidomastoideu. Roda a cabeça para o **mesmo** lado.~');
+e('deltoid','Deltoide','#b85a4c','T01','Forma o contorno do ombro. É do nervo **axilar**, não do XI.~');
+e('omoh','Omo-hioideu','#bd6a54','T01','Infra-hioideu com dois ventres. O ventre superior é um limite do **triângulo carotídeo**; o inferior cruza o triângulo posterior.~');
+e('clavic','Clavícula','#dccdaa','T01','Limite de baixo do pescoço. Aqui prendem-se o **esternocleidomastoideu** (medial) e o **trapézio** (lateral).');
+e('escap','Escápula','#d3c39d','T01','O **trapézio** prende-se no acrómio e na espinha. Com o XI lesado, o ombro descai.~');
+e('manub','Manúbrio do esterno','#d9caa6','T01','Aqui se prende a cabeça esternal do **esternocleidomastoideu**.~');
+e('costel','Primeira costela','#cfbf98','T01','Recebe os escalenos anterior e médio.~');
+e('umero','Úmero','#d8c8a2','T01','A cabeça articula com a escápula.~');
 e('dura','Dura-máter','#d9b3a4','T03','Camada **periosteal**, presa ao osso, e camada **meníngea**, que forma as reflexões (foice e tenda).|!Entre o osso e a dura: hematoma **epidural**. Entre a dura e a aracnoide: hematoma **subdural**.')}
 // camadas, de fora para dentro: [nome, peças, texto, câmara]
 const CAMD=[
 ['Pele',['pele'],'A cabeça inteira, por fora. Carrega em **Retirar** para tirar a primeira camada.',[.75,.9,.12]],
 ['Mímica, parótida e facial',['mimica','parotida','VIIr','afacial','atempsup','vje'],'Músculos da mímica, todos do **VII**. O facial sai do foramen estilomastoideu, atravessa a **parótida** e abre-se nos 5 ramos.',[.85,.75,.1]],
-['Mastigadores e pescoço',['mastiga'],'Os quatro mastigadores são do **V3**. No pescoço, o **esternocleidomastoideu** e o **trapézio** são do **XI**. Para ver os pterigoideus, retira o masséter e depois a mandíbula.',[1,.45,.02]],
+['Mastigadores, pescoço e ombro',['mastiga','plcs'],'Os quatro mastigadores são do **V3**. O **esternocleidomastoideu** e o **trapézio** são do **XI**. A amarelo, os ramos do **plexo cervical** para a pele. Para ver os pterigoideus, retira o masséter e depois a mandíbula.',[1,.45,.02]],
 ['Calote',['calote'],'Vai da glabela à protuberância occipital externa. O corte é o da autópsia. Vê as suturas **coronal**, **sagital** e **lambdoide**.',[.8,.5,.6]],
 ['Dura-máter',['dura','amening'],'Entre o osso e a dura corre a **artéria meníngea média**. É aqui que se forma o hematoma epidural.',[.9,.35,.45]],
 ['Córtex e veias',['cortex','insula','sss','trolard','labbe','vcms'],'Os dois hemisférios com as veias superficiais, que drenam para o **seio sagital superior**.',[.85,.45,.5]],
@@ -63,8 +86,8 @@ const CAMD=[
 ['Foice, corpo caloso e cápsula',['foice','caloso','capsula','septo','claustro'],'A **foice** separa os hemisférios. Por baixo, o **corpo caloso** liga-os. A **cápsula interna** passa entre os núcleos.',[.9,.45,.45]],
 ['Núcleos, límbico e ventrículos',['base','limbico','ventr','talamo','hipot','epit'],'Núcleos da base, tálamo, hipocampo, fórnix e ventrículos.',[.9,.4,.45]],
 ['Tenda e cerebelo',['tenda','cerebelo'],'A **tenda** separa o cerebelo do lobo occipital.',[.6,-.8,.45]],
-['Ossos da face e vértebras',['facecr','mandib','dentes','cervic','discos','larin'],'Viscerocrânio, resto do neurocrânio, vértebras cervicais, hioide e laringe.',[.8,.85,.2]],
-['Base, tronco, nervos e vasos',['cranio','tronco','medula','lingua','lingpost','olho','iris','rs','ri','rm','rl','os','oi','eps','gllac','glsub','I','II','quiasma','trato','III','IV','Vg','V1','V2','V3','VI','VII','VIII','IX','petm','X','recor','XI','XII','gpet','corda','ggcil','ggpt','ggsub','ggot','gggen','arterias','ssi','sreto','torcula','strans','ssig','vji','scav','spets','speti','galeno','vci','vbasal'],'O que fica no fim: base do crânio, tronco, **12 pares cranianos**, olhos, língua, artérias e seios venosos.',[.8,.7,.35]]];
+['Ossos da face e vértebras',['facecr','mandib','dentes','cervic','discos','larin','ombro'],'Viscerocrânio, resto do neurocrânio, vértebras cervicais, hioide e laringe.',[.8,.85,.2]],
+['Base, tronco, nervos e vasos',['cranio','tronco','medula','lingua','lingpost','olho','iris','rs','ri','rm','rl','os','oi','eps','gllac','glsub','I','II','quiasma','trato','III','IV','Vg','V1','V2','V3','VI','VII','VIII','IX','petm','X','recor','XI','XII','gpet','corda','ggcil','ggpt','ggsub','ggot','gggen','plcp','arterias','ssi','sreto','torcula','strans','ssig','vji','scav','spets','speti','galeno','vci','vbasal'],'O que fica no fim: base do crânio, tronco, **12 pares cranianos**, olhos, língua, artérias e seios venosos.',[.8,.7,.35]]];
 CENA.T00[0]='dis:2';CENA.T00[1]='dis:10';CENA.T00[2]='dis:1';CENA.T01[0]='dis:2';CENA.T01[4]='dis:3';CENA.T01[5]='dis:10';CENA.T01[6]='dis:10';CENA.T03[0]='dis:4';CENA.T17[0]='dis:10';CENA.T17[1]='dis:10';CENA.T17[5]='dis:10';
 // CARA: cor da pele, íris, sobrancelhas e pestanas
 // cor da pele: fator por ponto (x para fora, y para a frente, z para cima, em mm)
