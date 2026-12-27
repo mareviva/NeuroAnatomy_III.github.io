@@ -1,0 +1,48 @@
+# Neuroanatomia em 3D
+
+Modelo 3D interativo para estudar neuroanatomia no navegador, em português de Portugal: cabeça para dissecar por camadas, vias da medula, tronco cerebral, pares cranianos, fibras brancas, encéfalo, via ótica, olho e ouvido. Tem casos clínicos, exame dos pares cranianos, quiz com revisão espaçada e simulação de exame.
+
+As formas são esquemáticas e geradas por código. Servem para perceber posições e percursos, não para medir nem para uso clínico.
+
+## Pôr no GitHub Pages
+
+1. Cria um repositório no GitHub.
+2. Em **Add file > Upload files**, arrasta tudo o que está dentro desta pasta (não a pasta em si) e carrega em **Commit changes**.
+3. Em **Settings > Pages**, escolhe **Deploy from a branch**, o ramo **main** e a pasta **/ (root)**, e carrega em **Save**.
+4. Passado um ou dois minutos, o site fica em `https://<utilizador>.github.io/<repositório>/`.
+
+O ficheiro `.nojekyll` está escondido no Finder (Cmd+Shift+. mostra-o). O site funciona mesmo que não o envies.
+
+## Ver no computador
+
+Abrir o `index.html` com dois cliques não chega, porque o navegador não deixa ler os dados. Dentro da pasta, corre:
+
+```bash
+python3 -m http.server 8000
+```
+
+e abre http://localhost:8000.
+
+## Sem internet
+
+Depois da primeira visita completa, a página abre sem internet no mesmo navegador (`sw.js`). As notas e os resultados ficam só nesse navegador.
+
+## Ficheiros
+
+| Caminho | O que é |
+|---|---|
+| `index.html`, `css/estilo.css` | página e aspeto |
+| `js/app.js` | a aplicação: vistas, painéis, treino |
+| `js/efeitos.js` | materiais, luz e efeitos |
+| `js/dados1.js` a `dados3.js`, `cabeca.js` | fichas das estruturas |
+| `js/vias.js`, `tronco.js` | vias, lesões e cortes do tronco |
+| `js/geo.js`, `geo2.js` | nervos, vasos, núcleos e vistas |
+| `dados/malhas.json`, `malhas2.json` | formas 3D comprimidas |
+| `dados/aulas.json` | textos da matéria |
+| `sw.js`, `manifest.webmanifest` | uso sem internet e instalação |
+
+Se mudares ficheiros, muda também o nome em `CACHE`, no `sw.js`, para apagar as cópias antigas.
+
+## Bibliotecas
+
+[three.js](https://threejs.org) r128 (licença MIT), carregada de cdnjs e jsDelivr, e o tipo de letra Figtree, do Google Fonts.

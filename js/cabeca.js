@@ -1,0 +1,68 @@
+// CABEÇA INTEIRA: peças novas, fichas e camadas para dissecar
+for(const n of ['pele','mimica','calote','dura','facecr','mandib','dentes','cervic','discos','larin']){GR='cab';MALHAS.push({n,g:'cab'})}
+GR='cab';t('VIIr',1,'50,-24,-71 59,-17,-68 66,-10,-67');
+for(const q of ['72.5,-8,-62 70.5,12,-42 56.0,34,-22 58.0,44,2', '72.3,-8,-64 71.0,14,-52 62.5,32,-46 60.5,46,-44', '72.3,-8,-66 71.5,14,-66 61.5,34,-70 48.0,54,-74', '72.0,-8,-68 68.5,8,-84 51.0,28,-104 40.8,46,-109 33.5,60,-108', '71.5,-9,-70 65.8,-4,-92 33.8,6,-116 10.0,14,-134'])t('VIIr',.8,'66,-10,-67 '+q);
+t('afacial',1.3,'34,-10,-101 42,1,-105 52.5,8,-104 56.0,14,-102 54.8,26,-94 49.5,42,-82 50.3,54,-70 52.8,62,-56 46,66,-52');
+t('atempsup',1.2,'64,-14,-64 72.0,-14,-52 76.8,-13,-34 81.3,-10,-12 79.0,-4,8');t('atempsup',.9,'79.0,-4,8 73.8,14,24 64.3,34,34 51.0,48,44');t('atempsup',.9,'79.0,-4,8 77.5,-18,26 69.5,-32,48 58.0,-40,62');
+t('vje',1.7,'63.0,-14,-88 46.8,-10,-108 39.0,-4,-128 37,0,-147');
+t('amening',.9,'60,-4,-34 69,-2,-24 67.5,6,-6 66.5,12,18 61.3,6,44 48,0,62');t('amening',.8,'69,-2,-24 72.8,-16,-4 68.3,-40,12 59.8,-62,28');
+GR='cabo';bo('iris',[32,59,-30],[6.2,4.9,6.2]);
+{const m='#b8584c',o='#e3d6b8',V='Músculo da mímica, inervado pelo **VII**.';
+e('VIIr','Ramos do facial na face','#e8c62f','T12 T00','O **VII** sai do foramen estilomastoideu, entra na **parótida** e divide-se em 5 ramos: temporais, zigomáticos, bucais, marginal da mandíbula e cervical.|!Lesão aqui (parótida, cirurgia): paralisia **periférica**, de toda a hemiface do mesmo lado ou só do ramo atingido.');
+e('iris','Córnea e íris','#4f7f8f','T14','Parte da frente do globo ocular. No separador **Olho** está o globo por dentro.');
+e('pele','Pele','#d3a084','T12 T01','Sensibilidade da face: **V**, com três territórios (V1, V2 e V3).|Por baixo, no pescoço, fica o tecido subcutâneo com o **platisma** e as veias jugulares externa e anterior.');
+e('frontalm','Músculo frontal','#bd5f50','T00','Grupo do epicrânio. '+V);
+e('aponev','Aponevrose epicraniana','#e6d9c6','T00','Liga os músculos frontal e occipital, por cima da calote.~');
+e('occipm','Músculo occipital','#b35549','T00','Grupo do epicrânio. '+V);
+e('orbolho','Orbicular do olho','#c56a58','T00','Porções **orbitária** e **palpebral**; fecha o olho. Inervado pelo **VII**.|Opõe-se ao elevador da pálpebra superior, que é do **III**.');
+e('nasalm','Músculo nasal','#b85a55','T00','Grupo nasal. '+V);
+e('levlab','Levantador do lábio superior','#c4654f','T00','Puxa a boca para cima: dá o sorriso. '+V);
+e('zigom','Músculos zigomáticos','#cb7058','T00','Puxam a boca para cima: dão o sorriso. Inervados pelo **VII**.');
+e('orboca','Orbicular da boca','#c05a56','T00','Região oral. '+V);
+e('depang','Depressor do ângulo da boca','#ad5047','T00','Puxa a boca para baixo: dá a tristeza. '+V);
+e('mentm','Músculo mentoniano','#bb6258','T00','Região oral. '+V);
+e('bucin','Bucinador','#a64a45','T00 T17','Músculo da bochecha. É da mímica (**VII**), apesar de ajudar na mastigação.|Origem nos processos alveolares da maxila e da mandíbula; atrás liga-se ao constritor superior pela rafe pterigomandibular.');
+e('platism','Platisma','#c97f6c','T01','No tecido subcutâneo do pescoço (fáscia cervical superficial). A **jugular externa** passa por baixo.');
+e('temporalm','Músculo temporal','#ad4a40','T00','Origem: fossa e fáscia temporal. Inserção: **processo coronoide** e margem anterior do ramo.|**V3** (nn. temporais profundos). Elevação e retração.');
+e('mastig','Músculo masséter','#b9574b','T00 T12','Origem: arco zigomático. Inserção: face **lateral** do ramo, ângulo e corpo da mandíbula.|**V3** (n. massetérico). Elevação.');
+e('ptmed','Pterigoideu medial','#a8504e','T00','Origem: fossa pterigoideia e tuberosidade da maxila. Inserção: face **medial** do ramo e ângulo.|**V3**. Elevação.');
+e('ptlat','Pterigoideu lateral','#c06a5a','T00','Inserção na fóvea pterigoideia (colo) e na cápsula e disco da **ATM**: é o único que se prende na ATM.|**V3**. Puxa a mandíbula para a frente (**protrusão**).');
+e('nuca','Músculos profundos da nuca','#9c4a44','T01','Ficam no espaço perivertebral, dentro da camada profunda da fáscia cervical.~');
+e('infrah','Músculos infra-hioideus','#b65d50','T01','Abaixo do hioide. Envolvidos pela camada superficial da fáscia cervical profunda.|O esterno-hioideu é o limite da frente do triângulo carotídeo.');
+e('digast','Digástrico','#c26e58','T01','Dois ventres. Entre eles fica o **triângulo submandibular**.|O ventre posterior é o limite de cima do triângulo carotídeo.');
+e('milohi','Milo-hioideu','#a95348','T17 T01','Prende-se na linha milo-hioideia da mandíbula. Separa os espaços **submandibular** e **sublingual**.');
+e('afacial','Artéria facial','#cf2f35','T02','Ramo anterior da carótida externa. Dá as labiais e termina na **angular**, que comunica com a oftálmica.|Pulso: bordo inferior da mandíbula, **à frente do masséter**.');
+e('atempsup','Artéria temporal superficial','#d63d3a','T02','Ramo terminal da carótida externa, com a maxilar. Começa dentro da parótida, atrás do colo da mandíbula.|Pulso: **à frente da orelha**.');
+e('vje','Veia jugular externa','#3a62ad','T01','Superficial, por baixo do **platisma**. Recebe a retromandibular, a auricular posterior e a occipital; drena para a **subclávia**.');
+e('ofront','Frontal',o,'T01','Escama e parte orbitária e nasal. Neurocrânio. Por dentro: crista frontal, onde se prende a **foice**.|Foramen ou incisura supraorbitária: nervo e vasos supraorbitários.');
+e('opariet','Parietal','#dccdaa','T01','Par, unido pela sutura **sagital**. Por fora: linhas temporais. Por dentro: sulco da **artéria meníngea média**.');
+e('oocc','Occipital','#d5c5a0','T01','Porções basilar, escama e 2 massas laterais (côndilos, para o **atlas**).|Tem o **foramen magno**.');
+e('otemp','Temporal','#cdbb94','T01','Neurocrânio: escama e rochedo.|**Ptério**: onde se encontram frontal, parietal, temporal e esfenoide.');
+e('omax','Maxila','#e8dcc2','T01 T14','Viscerocrânio. Forma o pavimento da órbita; tem o **foramen infraorbitário**.|Os processos palatinos são os 2/3 anteriores do palato duro.');
+e('ozig','Zigomático','#d8c79f','T01 T14','Viscerocrânio. Pavimento e bordo lateral da órbita.');
+e('onasal','Ossos nasais','#e2d2ad','T01 T16','Viscerocrânio, um de cada lado.');
+e('oesf','Esfenoide','#c9b58c','T01','Neurocrânio. Asas grandes e pequenas, corpo com a sela turca.');
+e('mandib','Mandíbula','#ddcfae','T01 T00','O único osso do crânio com articulação móvel, a **ATM**.|Face interna: linha milo-hioideia, fossas sublingual e submandibular.');
+e('dentes','Dentes','#f3eee0','T17','**32** permanentes, 8 em cada quadrante.');
+e('cervic','Vértebras cervicais','#d9caa6','T02 T01','As **artérias vertebrais** sobem nos forâmenes transversos de C6 a C1 e passam no sulco do atlas.');
+e('discos','Discos intervertebrais','#a9bfc2','T01','Entre os corpos das vértebras, a partir de C2.~');
+e('hioide','Hioide','#e0d2b0','T17 T01','Em U: corpo, 2 cornos maiores e 2 menores.|Divide o pescoço em **supra-hioideu** e **infra-hioideu**.');
+e('ctiroid','Cartilagem tiroideia','#a8c6c9','T17','Cartilagem da **laringe**, que fica entre C3 e C6.');
+e('ccrico','Cartilagem cricoide','#8fb4ba','T17','Em **C6**. O único anel completo da via aérea, mais alto atrás.');
+e('traqueia','Traqueia','#b5d0d0','T17','Continua a laringe, para baixo.');
+e('dura','Dura-máter','#d9b3a4','T03','Camada **periosteal**, presa ao osso, e camada **meníngea**, que forma as reflexões (foice e tenda).|!Entre o osso e a dura: hematoma **epidural**. Entre a dura e a aracnoide: hematoma **subdural**.')}
+// camadas, de fora para dentro: [nome, peças, texto, câmara]
+const CAMD=[
+['Pele',['pele'],'A cabeça inteira, por fora. Carrega em **Retirar** para tirar a primeira camada.',[.75,.9,.12]],
+['Mímica, parótida e facial',['mimica','parotida','VIIr','afacial','atempsup','vje'],'Músculos da mímica, todos do **VII**. O facial sai do foramen estilomastoideu, atravessa a **parótida** e abre-se nos 5 ramos.',[.85,.75,.1]],
+['Mastigadores e pescoço',['mastiga'],'Os quatro mastigadores são do **V3**. No pescoço, o **esternocleidomastoideu** e o **trapézio** são do **XI**. Para ver os pterigoideus, retira o masséter e depois a mandíbula.',[1,.45,.02]],
+['Calote',['calote'],'Vai da glabela à protuberância occipital externa. O corte é o da autópsia. Vê as suturas **coronal**, **sagital** e **lambdoide**.',[.8,.5,.6]],
+['Dura-máter',['dura','amening'],'Entre o osso e a dura corre a **artéria meníngea média**. É aqui que se forma o hematoma epidural.',[.9,.35,.45]],
+['Córtex e veias',['cortex','insula','sss','trolard','labbe','vcms'],'Os dois hemisférios com as veias superficiais, que drenam para o **seio sagital superior**.',[.85,.45,.5]],
+['Substância branca',['branca'],'O que fica quando se tira o córtex.',[.85,.45,.5]],
+['Foice, corpo caloso e cápsula',['foice','caloso','capsula','septo','claustro'],'A **foice** separa os hemisférios. Por baixo, o **corpo caloso** liga-os. A **cápsula interna** passa entre os núcleos.',[.9,.45,.45]],
+['Núcleos, límbico e ventrículos',['base','limbico','ventr','talamo','hipot','epit'],'Núcleos da base, tálamo, hipocampo, fórnix e ventrículos.',[.9,.4,.45]],
+['Tenda e cerebelo',['tenda','cerebelo'],'A **tenda** separa o cerebelo do lobo occipital.',[.6,-.8,.45]],
+['Ossos da face e vértebras',['facecr','mandib','dentes','cervic','discos','larin'],'Viscerocrânio, resto do neurocrânio, vértebras cervicais, hioide e laringe.',[.8,.85,.2]],
+['Base, tronco, nervos e vasos',['cranio','tronco','medula','lingua','lingpost','olho','iris','rs','ri','rm','rl','os','oi','eps','gllac','glsub','I','II','quiasma','trato','III','IV','Vg','V1','V2','V3','VI','VII','VIII','IX','petm','X','recor','XI','XII','gpet','corda','ggcil','ggpt','ggsub','ggot','gggen','arterias','ssi','sreto','torcula','strans','ssig','vji','scav','spets','speti','galeno','vci','vbasal'],'O que fica no fim: base do crânio, tronco, **12 pares cranianos**, olhos, língua, artérias e seios venosos.',[.8,.7,.35]]];
+CENA.T00[0]='dis:2';CENA.T00[1]='dis:10';CENA.T00[2]='dis:1';CENA.T01[0]='dis:2';CENA.T01[4]='dis:3';CENA.T01[5]='dis:10';CENA.T01[6]='dis:10';CENA.T03[0]='dis:4';CENA.T17[0]='dis:10';CENA.T17[1]='dis:10';CENA.T17[5]='dis:10';
