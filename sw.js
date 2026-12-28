@@ -1,6 +1,6 @@
 // Guarda a página no navegador para abrir sem internet depois da primeira visita.
 // Com internet, usa sempre a versão mais recente do site.
-const CACHE='neuro3d-v18';
+const CACHE='neuro3d-v19';
 const FICHEIROS=[
   './',
   'css/estilo.css',

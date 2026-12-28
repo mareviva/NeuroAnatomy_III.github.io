@@ -55,9 +55,9 @@ function fatia(ax,pos,les,lado){const L=new Uint8Array(N*N),n=N*N,S=lado=='E'?-1
  // interior do crânio
  const E=new Uint8Array(n),dent=new Uint8Array(n);
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(os[k])continue;const p=mmDe(ax,pos,i,j);if(p.z<-76||p.y>76||p.y<-114||Math.abs(p.x)>78)continue;
-  const xa=Math.abs(p.x),A=lerV(cerebro,xa>.8&&xa<8?3.4+xa*.575:xa,p.y,p.z),B=lerV(cb,p.x,p.y,p.z);let c=0;if(A[0]<=B[0]&&A[0]<=(xa<12?1.7:.9))c=A[1]>2.1+.35*vn(p.x*.2,p.y*.2,p.z*.2)?C.br:C.cz;else if(B[0]<=.5){const e=B[1],h=Math.hypot(p.y+34,(p.z+26)*1.35,p.x*.35)+3*vn(p.x*.06,p.y*.06,p.z*.06),f=Math.abs(h/4.4-Math.floor(h/4.4)-.5)*4.4;c=e<6.5&&f<.34*(1-e/9)?C.lcr:e<1.2||e<7&&f<1.05?C.czc:C.brc}if(c){L[k]=c;E[k]=c}}
+  const xa=Math.abs(p.x),A=lerV(cerebro,xa>.8&&xa<8?3.4+xa*.575:xa,p.y,p.z),B=lerV(cb,p.x,p.y,p.z);let c=0;if(A[0]<=B[0]&&A[0]<=(xa<12?1.7:.9)&&(xa>.75||ax=='x'))c=A[1]>1.75+.35*vn(p.x*.2,p.y*.2,p.z*.2)?C.br:C.cz;else if(B[0]<=.5){const e=B[1],h=Math.hypot(p.x*.72,p.y+20,(p.z+26)*1.2)+3*vn(p.x*.06,p.y*.06,p.z*.06),f=Math.abs(h/4.4-Math.floor(h/4.4)-.5)*4.4;c=e<6.5&&f<.34*(1-e/9)?C.lcr:e<1.2||e<7&&f<1.05?C.czc:C.brc}if(c){L[k]=c;E[k]=c}}
  // fossa posterior: o que fica por dentro do osso e atrás do cerebelo é LCR
- if(ax!='x'||Math.abs(pos)<60)for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(L[k]!=C.mole)continue;const p=mmDe(ax,pos,i,j);if(p.z>-20||p.z<-62||p.y>-34||Math.abs(p.x)>62)continue;const a=pxDe(ax,{x:0,y:-34,z:-34}),D=Math.hypot(i-a[0],j-a[1])||1,X=(i-a[0])/D,Y=(j-a[1])/D;for(let q=1;q<45/PX;q+=1.5){const u=Math.round(i+X*q),v=Math.round(j+Y*q);if(u<0||v<0||u>=N||v>=N||fora[v*N+u])break;if(os[v*N+u]){L[k]=C.lcr;E[k]=C.lcr;break}}}
+ if(ax!='x'||Math.abs(pos)<60)for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(L[k]!=C.mole)continue;const p=mmDe(ax,pos,i,j);if(p.z>-20||p.z<-62||p.y>-34||Math.abs(p.x)>62)continue;const c=pxDe(ax,{x:0,y:-58,z:-40}),dd=Math.ceil(Math.hypot(i-c[0],j-c[1])/1.5);let tapa=0;for(let q=1;q<=dd&&!tapa;q++)tapa=os[Math.round(j+(c[1]-j)*q/dd)*N+Math.round(i+(c[0]-i)*q/dd)];if(tapa)continue;const a=pxDe(ax,{x:0,y:-34,z:-34}),D=Math.hypot(i-a[0],j-a[1])||1,X=(i-a[0])/D,Y=(j-a[1])/D;for(let q=1;q<45/PX;q+=1.5){const u=Math.round(i+X*q),v=Math.round(j+Y*q);if(u<0||v<0||u>=N||v>=N||fora[v*N+u])break;if(os[v*N+u]){L[k]=C.lcr;E[k]=C.lcr;break}}}
  // LCR: cresce a partir do encéfalo e da medula até encontrar osso
  {const g=new Float32Array(n);let fr=[];const poe=(k,v)=>{if(!g[k]){g[k]=v;fr.push(k)}};for(let k=0;k<n;k++)if(E[k])poe(k,18);for(const m of ['tronco','medula'])corta(m,ax,pos,k=>{poe(k,m=='tronco'?18:6)});while(fr.length){const q=fr;fr=[];for(const k of q){const v=g[k]-(mmDe(ax,pos,k%N,k/N|0).z>-14?.25:1)*ESC;if(v<1)continue;for(const d of [1,-1,N,-N]){const w=k+d;if(w<0||w>=n||g[w]||os[w]||fora[w])continue;const p=mmDe(ax,pos,w%N,w/N|0);if(v<13&&p.z<-22&&(p.y>6||Math.abs(p.x)>30)||p.z<-72&&v<13&&g[k]>6&&v>6)continue;if(p.z<-74&&v>7)continue;poe(w,v)}}}
   for(let k=0;k<n;k++)if(g[k]){dent[k]=1;if(!E[k])L[k]=C.lcr}}
@@ -76,13 +76,13 @@ const borra=(A,r,B)=>{B=B||new Float32Array(N*N);for(let j=0;j<N;j++){let q=0;co
 // encosta o encéfalo ao crânio, como num adulto jovem, e abre sulcos finos. src = de que píxel do modelo veio cada píxel
 function molda(L0,ax,pos,E,dent){const n=N*N,L=L0.slice(),src=new Int32Array(n);for(let i=0;i<n;i++)src[i]=i;const fixo=l=>l==C.m_foice||l==C.m_tenda||l==C.seio,B=new Uint8Array(n);let q=0;for(let i=0;i<n;i++)if(E[i]&&!fixo(L0[i])&&L0[i]!=C.lcr){B[i]=1;q++}
  const ds=dist(dent);if(q<60)return {L,src,ds};const r=9/PX,A=dist(neg(B));for(let i=0;i<n;i++)B[i]=A[i]<=r?1:0;const H=dist(B),fo=dist(neg(dent)),sd=new Float32Array(n),g=new Float32Array(n),w=new Float32Array(n);
- for(let i=0;i<n;i++){sd[i]=ds[i]-fo[i];if(dent[i]){g[i]=Math.max(0,Math.min(14,(ds[i]-H[i])*PX+9));w[i]=1}}
+ for(let i=0;i<n;i++){sd[i]=ds[i]-fo[i];if(dent[i]){g[i]=Math.max(0,Math.min(18,(ds[i]-H[i])*PX+9));w[i]=1}}
  borra(sd,3);borra(sd,3);const rb=Math.round(4/PX);borra(g,rb);borra(w,rb);borra(g,rb);borra(w,rb);const R=34,ce=[];
- for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;if(!dent[k]||fixo(L0[k]))continue;const p=mmDe(ax,pos,i,j),f=lisa(-52,-20,p.z);if(f<=0)continue;const s=ds[k]*PX,G=g[k]/Math.max(.02,w[k])*f,t=1.25+.35*vn(p.x*.09,p.y*.09,p.z*.09),gx=(sd[k+1]-sd[k-1])/2,gy=(sd[k+N]-sd[k-N])/2;
+ for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;if(!dent[k]||fixo(L0[k]))continue;const p=mmDe(ax,pos,i,j),f=Math.max(lisa(-52,-20,p.z),lisa(-68,-54,p.z)*lisa(-32,-46,p.y));if(f<=0)continue;const s=ds[k]*PX,G=g[k]/Math.max(.02,w[k])*f,t=1.25+.35*vn(p.x*.09,p.y*.09,p.z*.09),gx=(sd[k+1]-sd[k-1])/2,gy=(sd[k+N]-sd[k-N])/2;
   if(G>t+.2&&s<R){const z=((s<t?s*G/t:G+(s-t)*(R-G)/(R-t))-s)/PX,m=Math.max(0,Math.min(N-1,Math.round(j+gy*z)))*N+Math.max(0,Math.min(N-1,Math.round(i+gx*z)));if(dent[m]&&!fixo(L0[m])){L[k]=L0[m];src[k]=m}else L[k]=s<t?C.lcr:L0[k]}
   // sulcos secundários: perpendiculares à superfície, com profundidade variável
-  const l=L[k],h=s-Math.min(G,t);if((l==C.br||l==C.cz)&&h<24&&f>.35){const X=Math.abs(p.x)-12,Y=p.y+17,Z=p.z-4,D=Math.hypot(X,Y,Z)||1,d1=vn(p.x*.075+9,p.y*.075,p.z*.075)*.13,a=p.x<0?3.3:0,F=Math.abs(vn(X/D*5.4+d1*7+a,Y/D*5.4+d1*5,Z/D*5.4-d1*6+a))*D*.125,fu=(12+9*vn(X/D*4+5,Y/D*4,Z/D*4+a))*f;
-   if(h<fu){const lg=.42*(1-.55*h/fu);if(F<lg)L[k]=C.lcr;else if(F<lg+2.5&&l==C.br)L[k]=C.cz}else if(h<fu+2.4&&F<2.6*(1-(h-fu)/2.6)&&l==C.br)L[k]=C.cz}}
+  const l=L[k],h=s-Math.min(G,t);if((l==C.br||l==C.cz)&&h<24&&f>.35&&p.z>-46){const X=Math.abs(p.x)-12,Y=p.y+17,Z=p.z-4,D=Math.hypot(X,Y,Z)||1,d1=vn(p.x*.075+9,p.y*.075,p.z*.075)*.13,a=p.x<0?3.3:0,F=Math.abs(vn(X/D*5.4+d1*7+a,Y/D*5.4+d1*5,Z/D*5.4-d1*6+a))*D*.125,fu=(12+9*vn(X/D*4+5,Y/D*4,Z/D*4+a))*f;
+   if(h<fu){const lg=.42*(1-.55*h/fu);if(F<lg)L[k]=C.lcr;else if(F<lg+2&&l==C.br)L[k]=C.cz}else if(h<fu+2&&F<2.1*(1-(h-fu)/2.2)&&l==C.br)L[k]=C.cz}}
  return {L,src,ds}}
 const lisa=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 function lesao(L0,ax,pos,les,S,dent,ds){const n=N*N;let L=L0.slice();const a=AX[ax],par=i=>L0[i]==C.cz||L0[i]==C.br||COD[L0[i]].n&&ENC.some(e=>e[0]==COD[L0[i]].n);
@@ -106,7 +106,7 @@ function pinta(F,seq,img,marca){const col=SEQ[seq][1],T=COD.map(c=>TEC[c.t][col]
  // ruído com grão de cerca de 1 mm, como o de um exame
  if(!rui){rui=new Float32Array(65536);let s=9;const r=()=>(s=(s*16807)%2147483647)/2147483647,a=rui.map(()=>Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(6.2832*r()));for(let i=0;i<65536;i++){let q=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)q+=a[(i&255)+u&255|(((i>>8)+v&255)<<8)]*(u?1:2)*(v?1:2);rui[i]=q/6}}
  for(let i=0;i<n;i++){const l=L[i];let v=T[l];const a=n1[i],b=n2[i],A=tc?40:v;switch(CL[l]){
-  case 1:{const f=df[i]*PX,m=.62*lisa(3.5,8,f)*lisa(-.15,.35,n3[i]);v+=(mus-v)*m;v-=(tc?25:.16*v)*Math.max(0,1-Math.abs(b)*7);v+=A*.10*a;break}
+  case 1:{const f=df[i]*PX,m=.75*lisa(3.5,8,f)*lisa(-.04,.24,n3[i]);v+=(mus-v)*m;v-=(tc?25:.16*v)*Math.max(0,1-Math.abs(b)*7);v+=A*.10*a;break}
   case 2:v+=(gor-v)*.45*lisa(.22,.6,b+.25*n3[i])+A*.07*b;break;
   case 3:v*=1+.07*b;break;case 4:v+=(b>0?(oss-v)*.55:(gor-v)*.4)*Math.min(1,Math.abs(b)*2.2);break;
   case 5:v+=A*(.045*a+.05*b);break;case 6:v+=A*(.05*a+.035*b);if(seq=='fl'&&dv){const d=dv[i]*PX;if(d<16)v+=24*Math.exp(-d/1.5)*(1+a)+(F.les=='hid'?95*Math.exp(-d/3.6)*(1+.5*a):0)}break;
