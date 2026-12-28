@@ -29,28 +29,31 @@ float sutura(vec3 p){float x=abs(p.x),y=p.y,z=p.z,s=9.;if(z<2.)return s;
  if(tipo<1.5){
   vec3 q=vPm*.5;float po=texture2D(tPo,q.zy).r*wT.x+texture2D(tPo,q.xz).r*wT.y+texture2D(tPo,q.xy).r*wT.z,lab=0.;
   #ifdef USE_COLOR
-  lab=smoothstep(.80,.70,vColor.g/max(vColor.r,.01))*smoothstep(58.,62.,mA.y)*smoothstep(26.,23.,mA.x)*smoothstep(-98.,-95.,mA.z)*smoothstep(-75.,-78.,mA.z);
+  lab=smoothstep(.80,.70,vColor.g/max(vColor.r,.01))*smoothstep(58.,62.,mA.y)*smoothstep(26.,23.,mA.x)*smoothstep(-98.,-95.,mA.z)*smoothstep(-75.,-78.,mA.z)*step(tipo,1.1);
   #endif
   float nz=exp(-dot((mA-vec3(8.,84.,-58.))/vec3(18.,22.,20.),(mA-vec3(8.,84.,-58.))/vec3(18.,22.,20.)));
   
   #ifndef LEV
-  vec4 g1=tri(vPm*.17+.2,wT),g2=tri(vPm*.8+.6,wT);diffuseColor.rgb*=mix(vec3(1.05,.975,.955),vec3(.965,1.01,1.015),g1.g);diffuseColor.rgb*=1.-.16*(1.-lab)*(1.-smoothstep(.03,.09,fw))*(1.-smoothstep(.06,.17,g2.a))*smoothstep(.55,.8,g1.g)*vec3(.7,1.,1.25);diffuseColor.rgb*=1.-.07*(1.-lab)*g2.r*vec3(.1,1.,.8);
+  vec4 g1=tri(vPm*.17+.2,wT),g2=tri(vPm*.8+.6,wT);diffuseColor.rgb*=vec3(1.,.945,.95);diffuseColor.rgb*=mix(vec3(1.05,.975,.955),vec3(.965,1.01,1.015),g1.g);diffuseColor.rgb*=1.-.16*(1.-lab)*(1.-smoothstep(.03,.09,fw))*(1.-smoothstep(.06,.17,g2.a))*smoothstep(.55,.8,g1.g)*vec3(.7,1.,1.25);diffuseColor.rgb*=1.-.07*(1.-lab)*g2.r*vec3(.1,1.,.8);
   #endif
-  alt+=.0042*pe*(.55+.75*nz)*(1.-lab)*po;diffuseColor.rgb*=1.-.10*pe*(1.-lab)*(1.-po)*(.6+nz);
+  diffuseColor.rgb*=1.-.10*pe*(1.-lab)*(1.-po)*(.6+nz);
   float lg=1.-smoothstep(.03,.10,fw);
+  if(tipo<1.1){
   // rugas finas: testa, canto do olho, por baixo do olho, pescoço
   float zt=smoothstep(4.,14.,mA.z)*smoothstep(46.,34.,mA.z)*smoothstep(50.,28.,mA.x)*smoothstep(46.,58.,mA.y),st=mA.z+1.7*sin(mA.x*.085+.6)+5.*(man-.5);alt-=.010*lg*zt*pow(.5+.5*cos(st*.76),9.)*(.5+rug);
   vec2 co=vec2(55.-mA.y,mA.z+31.);float rc=length(co),ac=atan(co.y,co.x);alt-=.006*lg*smoothstep(2.,6.,rc)*smoothstep(19.,9.,rc)*step(0.,co.x)*smoothstep(1.,.6,abs(ac))*smoothstep(42.,46.,mA.x)*pow(.5+.5*cos(ac*15.+rug*2.),7.);
   float zo=smoothstep(-37.,-39.,mA.z)*smoothstep(-47.,-42.,mA.z)*smoothstep(17.,21.,mA.x)*smoothstep(47.,42.,mA.x)*smoothstep(50.,56.,mA.y);alt-=.004*lg*zo*pow(.5+.5*cos((mA.z+.02*(mA.x-32.)*(mA.x-32.)*-1.)*3.3+man*3.),5.);
   float zp=smoothstep(-112.,-120.,mA.z)*smoothstep(-172.,-160.,mA.z)*smoothstep(-20.,5.,mA.y);alt-=.014*lg*zp*pow(.5+.5*cos((mA.z-.004*mA.x*mA.x)*.42+(man-.5)*2.5),16.);
   // lábios: sulcos verticais e película húmida
-  alt+=.0075*lab*(1.-smoothstep(.02,.06,fw))*pow(.5+.5*sin(mA.x*4.6+rug*3.),.6);rgA=lab;rgV=.24+.18*rug;rgA=max(rgA,.0);
+  alt+=.0075*lab*(1.-smoothstep(.02,.06,fw))*pow(.5+.5*sin(mA.x*4.6+rug*3.),.6);}
+  // zona T mais oleosa, bochechas e pescoço mais baços
+  float ole=tipo<1.1?max(nz,exp(-dot((mA-vec3(0.,70.,10.))/vec3(30.,30.,26.),(mA-vec3(0.,70.,10.))/vec3(30.,30.,26.)))):.3;rgA=max(lab,.7);rgV=mix(mix(.60,.40,ole)+.20*(rug-.5)+.14*(1.-po),.24+.18*rug,lab);
  }else if(tipo<3.5){
-  vec3 q=vPm*.33;float po=texture2D(tPo,q.zy).r*wT.x+texture2D(tPo,q.xz).r*wT.y+texture2D(tPo,q.xy).r*wT.z;alt+=.004*pe*po;
+  vec3 q=vPm*.33;float po=texture2D(tPo,q.zy).r*wT.x+texture2D(tPo,q.xz).r*wT.y+texture2D(tPo,q.xy).r*wT.z;
   // osso: manchas de periósteo, estrias finas e buracos nutritivos
   
   #ifndef LEV
-  {vec4 g1=tri(vPm*.21+.1,wT),g2=tri(vPm*.62+.45,wT);float lg=1.-smoothstep(.03,.12,fw),bu=(1.-smoothstep(.04,.13,g1.a))*smoothstep(.50,.72,g1.g)*lg;diffuseColor.rgb*=mix(vec3(1.05,1.03,1.),vec3(.88,.80,.67),smoothstep(.30,.95,g1.g)*.75);diffuseColor.rgb*=1.+.13*(g2.g-.5)+.08*lg*(g2.b-.5);diffuseColor.rgb*=mix(vec3(1.),vec3(.42,.27,.19),bu*.8);diffuseColor.rgb*=1.-.10*g1.r*vec3(.2,1.,.9);alt+=lg*(.010*(g2.g-.5)+.006*(g2.b-.5)-.022*bu);rgA=.45;rgV=mix(.34,.74,g2.g);}
+  {vec4 g1=tri(vPm*.21+.1,wT),g2=tri(vPm*.62+.45,wT);float lg=1.-smoothstep(.03,.12,fw),bu=(1.-smoothstep(.04,.13,g1.a))*smoothstep(.50,.72,g1.g)*lg;diffuseColor.rgb*=mix(vec3(1.05,1.03,1.),vec3(.88,.80,.67),smoothstep(.30,.95,g1.g)*.75);diffuseColor.rgb*=1.+.13*(g2.g-.5)+.08*lg*(g2.b-.5);diffuseColor.rgb*=mix(vec3(1.),vec3(.42,.27,.19),bu*.8);diffuseColor.rgb*=1.-.10*g1.r*vec3(.2,1.,.9);alt-=lg*.022*bu;rgA=.45;rgV=mix(.34,.74,g2.g);}
   #endif
   if(tipo>2.5){vec3 nb=normalize(vNm);float sr=4.+(mA.y+17.)*.07,cz=smoothstep(1.5,.7,abs(mA.z-sr))*smoothstep(.55,.8,abs(nb.y)),cx=step(mA.x,.4)*smoothstep(.85,.95,abs(nb.x)),c=max(cz,cx);
    if(c>.01){float t=(casco(mA)-2.8)/4.6,di=c*smoothstep(.20,.30,t)*smoothstep(.80,.70,t);vec3 w=vPm*.8+.1;float fv=cz>cx?texture2D(tPo,w.xz).g:texture2D(tPo,w.zy).g;diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.20,.045,.03),vec3(.62,.36,.24),fv),di);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.12,c*(1.-di));alt+=.03*di*fv*(1.-smoothstep(.03,.09,fw));}
@@ -73,22 +76,22 @@ float sutura(vec3 p){float x=abs(p.x),y=p.y,z=p.z,s=9.;if(z<2.)return s;
  }else{
   vec4 g1=tri(vPm*.30+.13,wT),g2=tri(vPm*1.05+.41,wT);float lg=1.-smoothstep(.03,.12,fw),tT=step(.25,dot(vTg.xyz,vTg.xyz));vec3 aT=tT>.5?normalize(vTg.xyz):vec3(0.,1.,0.);float ao=dot(vPm,aT);
   if(tipo<6.5){ // córtex: pia húmida com rede de capilares
-   float v=max(g1.r,.6*g2.r*lg)*(1.-oK);diffuseColor.rgb*=mix(vec3(1.),vec3(.80,.46,.44),v*.62);diffuseColor.rgb*=mix(vec3(1.07,.97,.94),vec3(.94,1.02,1.04),g1.g);diffuseColor.rgb*=1.+.10*(g2.g-.5);alt+=lg*(.012*(g2.g-.5)+.004*v);rgA=.6;rgV=mix(.20,.52,g2.g);
+   float v=max(g1.r,.6*g2.r*lg)*(1.-oK);diffuseColor.rgb*=mix(vec3(1.),vec3(.80,.46,.44),v*.62);diffuseColor.rgb*=mix(vec3(1.07,.97,.94),vec3(.94,1.02,1.04),g1.g);diffuseColor.rgb*=1.+.10*(g2.g-.5);alt+=lg*.004*v;rgA=.6;rgV=mix(.20,.52,g2.g);
   }else if(tipo<7.5){ // substância branca: feixes de axónios
    float f1=tT>.5?texture2D(tDt,vec2(vTg.w*.42,ao*.07)).b:texture2D(tDt,vec2(vPm.z*.5,ao*.07)).b*wT.x+texture2D(tDt,vec2(vPm.x*.5,ao*.07)).b*wT.z+g1.g*wT.y,f2=tT>.5?texture2D(tDt,vec2(vTg.w*1.5+.3,ao*.2)).b:texture2D(tDt,vec2(vPm.z*1.7,ao*.2)).b*wT.x+texture2D(tDt,vec2(vPm.x*1.7,ao*.2)).b*wT.z+g2.g*wT.y;
    diffuseColor.rgb*=1.+.17*(f1-.5)+.17*lg*(f2-.5);diffuseColor.rgb*=mix(vec3(1.03,1.,.95),vec3(.97,.97,1.),g1.g);diffuseColor.rgb*=mix(vec3(1.),vec3(.86,.58,.54),.45*g1.r*(1.-oK));alt+=lg*(.013*(f1-.5)+.009*(f2-.5));rgA=.6;rgV=mix(.26,.52,f2);
   }else if(tipo<8.5){ // nervos: fascículos e vasos do epineuro
    float f1=texture2D(tDt,vec2(vTg.w,ao*.05)).b,f2=texture2D(tDt,vec2(vTg.w*2.+.2,ao*.16)).b,v=texture2D(tDt,vec2(vTg.w,ao*.22)).r;diffuseColor.rgb*=1.+tT*lg*(.50*(f1-.5)+.30*(f2-.5));diffuseColor.rgb*=mix(vec3(1.),vec3(.86,.50,.44),tT*lg*.40*v);alt+=tT*lg*(.012*(f1-.5)+.005*(f2-.5));rgA=.6;rgV=mix(.24,.50,f2);
   }else if(tipo<9.5){ // vasos: parede húmida com pregas
-   float f1=texture2D(tDt,vec2(vTg.w,ao*.09)).b;diffuseColor.rgb*=1.+.22*(g2.g-.5)+tT*lg*.24*(f1-.5);diffuseColor.rgb*=mix(vec3(1.06,.96,.96),vec3(.93,1.04,1.04),g1.g);alt+=lg*(.005*(g2.g-.5)+tT*.005*(f1-.5));rgA=.75;rgV=mix(.16,.36,g2.g);
+   float f1=texture2D(tDt,vec2(vTg.w,ao*.09)).b;diffuseColor.rgb*=1.+.22*(g2.g-.5)+tT*lg*.24*(f1-.5);diffuseColor.rgb*=mix(vec3(1.06,.96,.96),vec3(.93,1.04,1.04),g1.g);alt+=lg*tT*.005*(f1-.5);rgA=.75;rgV=mix(.16,.36,g2.g);
   }else if(tipo<10.5){ // núcleos: grão de células e feixes finos de mielina
-   float gr=1.-smoothstep(.10,.34,g2.a),mi=smoothstep(.60,.80,g1.b);diffuseColor.rgb*=1.+.20*(g2.g-.5)+.10*(g1.g-.5);diffuseColor.rgb*=1.-.20*lg*gr;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.22,1.20,1.14)+.02,.55*mi);diffuseColor.rgb*=mix(vec3(1.),vec3(.88,.62,.60),.35*g1.r);alt+=lg*(.012*(g2.g-.5)-.006*gr);rgA=.55;rgV=mix(.34,.60,g2.g);
+   float gr=1.-smoothstep(.10,.34,g2.a),mi=smoothstep(.60,.80,g1.b);diffuseColor.rgb*=1.+.20*(g2.g-.5)+.10*(g1.g-.5);diffuseColor.rgb*=1.-.20*lg*gr;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.22,1.20,1.14)+.02,.55*mi);diffuseColor.rgb*=mix(vec3(1.),vec3(.88,.62,.60),.35*g1.r);alt-=lg*.006*gr;rgA=.55;rgV=mix(.34,.60,g2.g);
   }else if(tipo<11.5){ // glândulas: lóbulos
    float lo=tri(vPm*.13,wT).a,l2=tri(vPm*.36+.3,wT).a;float hh=lo*lo*.6+l2*l2*.4;diffuseColor.rgb*=1.12-.62*hh;diffuseColor.rgb*=mix(vec3(1.),vec3(.88,.50,.46),.35*g1.r);alt-=.10*lo*lo+.030*lg*l2*l2;rgA=.6;rgV=mix(.28,.5,g2.g);
   }else if(tipo<12.5){ // dura-máter: fibras cruzadas
    float f1=texture2D(tDt,vec2(vPm.z*.6+vPm.y*.25,vPm.y*.10-vPm.z*.03)).b*wT.x+texture2D(tDt,vec2(vPm.x*.6+vPm.z*.25,vPm.z*.10)).b*wT.y+texture2D(tDt,vec2(vPm.x*.6-vPm.y*.25,vPm.y*.10)).b*wT.z,f2=texture2D(tDt,vec2(vPm.y*.7-vPm.z*.3,vPm.z*.12)).b*wT.x+texture2D(tDt,vec2(vPm.z*.7-vPm.x*.3,vPm.x*.12)).b*wT.y+texture2D(tDt,vec2(vPm.y*.7+vPm.x*.3,vPm.x*.12)).b*wT.z,f=max(f1,f2);diffuseColor.rgb*=1.+.26*(f-.55);diffuseColor.rgb*=mix(vec3(1.),vec3(.84,.52,.50),.40*g1.r);alt+=lg*.014*(f-.5);rgA=.7;rgV=mix(.26,.50,f);
   }else{ // esmalte
-   diffuseColor.rgb*=mix(vec3(1.02,1.01,1.),vec3(.96,.92,.82),g1.g);alt+=lg*.0025*(g2.g-.5);rgA=.9;rgV=.15+.10*g2.g;
+   diffuseColor.rgb*=mix(vec3(1.02,1.01,1.),vec3(.96,.92,.82),g1.g);rgA=.9;rgV=.15+.10*g2.g;
   }
  }}`)
  .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n roughnessFactor=mix(roughnessFactor,rgV,rgA);')

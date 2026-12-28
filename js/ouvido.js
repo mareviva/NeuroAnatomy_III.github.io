@@ -77,7 +77,7 @@ TV('aVji','g',[[-1.45,-2.05,-.45],[-1.5,-2.6,-.5],[-1.5,-3.3,-.45],[-1.45,-3.9,-
   if(x<-2.2&&y<0)for(const c of cel){const e=Math.hypot(x-c[0],y-c[1],z-c[2])-c[3];if(-e>d)d=-e}return d};
  peca('aRoch',forma(f,[-8.6,-5.3,-4.8],[7.4,3.5,0],.115),{v:'g',a:[-4.9,1.75,-.4]})}
 // ---------- cóclea em corte: uma volta cortada ao meio, com o órgão de Corti aumentado
-{const K=1.25,E=1.5,s2=P=>new THREE.Shape(P.map(q=>new THREE.Vector2(q[0]*K,q[1]*K))),ex=(id,P,o={},h=null,z0=0,e=E)=>{const S=s2(P);if(h)S.holes.push(new THREE.Path(h.map(q=>new THREE.Vector2(q[0]*K,q[1]*K))));const g=new THREE.ExtrudeGeometry(S,{depth:e*K,bevelEnabled:false,curveSegments:24});g.translate(0,0,(z0-e)*K);return peca(id,g,{v:'c',s:2,...o,a:o.a?o.a.map(v=>v*K):[P[0][0]*K,P[0][1]*K,.1]})};
+{const K=1.25,E=1.5,s2=P=>new THREE.Shape(P.map(q=>new THREE.Vector2(q[0]*K,q[1]*K))),ex=(id,P,o={},h=null,z0=0,e=E)=>{const S=s2(P);if(h)S.holes.push(new THREE.Path(h.map(q=>new THREE.Vector2(q[0]*K,q[1]*K))));const g=MATERIA.bloco(S,e*K,(o.b??.05)*K);g.translate(0,0,(z0-e)*K);return peca(id,g,{v:'c',s:2,...o,a:o.a?o.a.map(v=>v*K):[P[0][0]*K,P[0][1]*K,.1]})};
  const arc=(cx,cy,rx,ry,a,b,n=30)=>Array.from({length:n+1},(_,i)=>{const t=(a+(b-a)*i/n)*G;return [cx+rx*Math.cos(t),cy+ry*Math.sin(t)]}),lin=(P,n=20)=>new THREE.SplineCurve(P.map(q=>new THREE.Vector2(...q))).getPoints(n).map(p=>[p.x,p.y]);
  const faixa=(P,e)=>{const L=lin(P,28),n=L.map((p,i)=>{const a=L[Math.max(0,i-1)],b=L[Math.min(L.length-1,i+1)],h=Math.hypot(b[0]-a[0],b[1]-a[1]);return [-(b[1]-a[1])/h,(b[0]-a[0])/h]}),w=i=>typeof e=='function'?e(i/(L.length-1)):e;return [...L.map((p,i)=>[p[0]+n[i][0]*w(i),p[1]+n[i][1]*w(i)]),...L.map((p,i)=>[p[0]-n[i][0]*w(i),p[1]-n[i][1]*w(i)]).reverse()]};
  const lum=arc(0,.1,2.75,2.7,0,360,72);ex('aCapo',[...arc(0,.1,3.5,3.4,-128,128,60)],{a:[2.55,2.55,.1]},lum.map(q=>[Math.max(q[0],-2.02),q[1]]));
@@ -85,10 +85,10 @@ TV('aVji','g',[[-1.45,-2.05,-.45],[-1.5,-2.6,-.5],[-1.5,-3.3,-.45],[-1.45,-3.9,-
  for(let i=0;i<7;i++)T('aNcoc','c',[[-4.28,-1.1+i*.1,.04],[-3.85,-.7+i*.08,.05],[-3.35,-.25+i*.06,.05]].map(q=>q.map((v,j)=>j<2?v*K:v)),.035*K,{a:[-4.5*K,-.8*K,.1]});
  for(let j=0;j<4;j++)T('aNcoc','c',[[-2.45,-.02,-.1-j*.35],[-1.4,.03,-.1-j*.35],[-.6,.08,-.1-j*.35],[-.2,.12,-.1-j*.35]].map(q=>q.map(v=>v*K)),.03*K);
  // lâmina espiral óssea em dois folhetos, e o limbo
- ex('aLami',[[-2.05,.42],[-1.4,.2],[-.75,.12],[-.75,.06],[-2.05,.07]],{a:[-1.55,-.12,.1]});ex('aLami',[[-2.05,-.45],[-1.4,-.16],[-.55,-.1],[-.55,.0],[-2.05,-.08]],{a:[-1.55,-.12,.1]});ex('aLimb',[[-1.5,.22],[-1.25,.42],[-.95,.56],[-.62,.52],[-.66,.36],[-.5,.14],[-.75,.12]],{a:[-1.2,.42,.1]});
+ ex('aLami',[[-2.05,.42],[-1.4,.2],[-.75,.12],[-.75,.06],[-2.05,.07]],{b:.012,a:[-1.55,-.12,.1]});ex('aLami',[[-2.05,-.45],[-1.4,-.16],[-.55,-.1],[-.55,.0],[-2.05,-.08]],{b:.012,a:[-1.55,-.12,.1]});ex('aLimb',[[-1.5,.22],[-1.25,.42],[-.95,.56],[-.62,.52],[-.66,.36],[-.5,.14],[-.75,.12]],{b:.03,a:[-1.2,.42,.1]});
  const yb=x=>-.03-.07*(x+.6),R0=[-1.25,.44],R1=[2.02,1.78];
- ex('aBasi',faixa([[-.62,yb(-.62)],[.7,yb(.7)],[2.3,yb(2.3)]],.035),{a:[1.75,-.28,.1]});ex('aReis',faixa([R0,[.4,1.13],R1],.022),{a:[.3,1.15,.1]});
- const li=arc(0,.1,2.72,2.67,-22,44,24),dent=lin([[1.93,1.72],[2.16,1.2],[2.24,.6],[2.12,.12],[1.98,-.12],[2.2,-.5]],20);ex('aLigs',[...li,...dent],{a:[2.55,.7,.1]});ex('aEstv',faixa([[1.9,1.6],[2.12,1.18],[2.19,.65],[2.1,.3]],.085),{a:[2.05,1.1,.1]},null,.02);
+ ex('aBasi',faixa([[-.62,yb(-.62)],[.7,yb(.7)],[2.3,yb(2.3)]],.035),{b:.012,a:[1.75,-.28,.1]});ex('aReis',faixa([R0,[.4,1.13],R1],.022),{b:.008,a:[.3,1.15,.1]});
+ const li=arc(0,.1,2.72,2.67,-22,44,24),dent=lin([[1.93,1.72],[2.16,1.2],[2.24,.6],[2.12,.12],[1.98,-.12],[2.2,-.5]],20);ex('aLigs',[...li,...dent],{a:[2.55,.7,.1]});ex('aEstv',faixa([[1.9,1.6],[2.12,1.18],[2.19,.65],[2.1,.3]],.085),{b:.03,a:[2.05,1.1,.1]},null,.02);
  // os três compartimentos, cheios de líquido
  const cima=arc(0,.1,2.7,2.65,43,139,40).map(q=>[Math.max(q[0],-2.02),q[1]]);ex('aRves',[...cima,[-2.02,.45],[-1.3,.46],...lin([R0,[.4,1.13],R1],14)],{op:.2,a:[-.3,2,.1]},null,-.04);
  const bx=arc(0,.1,2.7,2.65,-142,-14,46).map(q=>[Math.max(q[0],-2.02),q[1]]);ex('aRtim',[...bx,[1.9,yb(1.9)],[-.55,yb(-.55)],[-1.4,-.17],[-2.02,-.44]],{op:.2,a:[-.3,-1.6,.1]},null,-.04);
@@ -100,5 +100,5 @@ TV('aVji','g',[[-1.45,-2.05,-.45],[-1.5,-2.6,-.5],[-1.5,-3.3,-.45],[-1.45,-3.9,-
   T('aCorti','c',[k3(.02,yb(.02)+.03,z),k3(.16,.3,z),k3(.36,.53,z)],.045*K,{a:k3(.38,-.02,.12)});T('aCorti','c',[k3(.72,yb(.72)+.03,z),k3(.56,.3,z),k3(.4,.53,z)],.045*K,{a:k3(.38,-.02,.12)});
   for(let i=0;i<3;i++){const x=.72+i*.26;c('aCext',[x+.13,.2],[x-.02,.52],.068,{a:k3(1.1,.45,.1)});for(let j=0;j<3;j++)T('aCext','c',[k3(x-.07+j*.05,.57,z),k3(x-.075+j*.05,.66,z)],.013*K);c('aCorti',[x+.24,yb(x)+.06],[x+.14,.13],.075,{a:k3(.38,-.02,.12)})}}
  for(const [x,y,r] of [[1.62,.24,.17],[1.6,.03,.14],[1.8,.05,.13],[-.42,.12,.13],[-.36,.3,.1]])TV('aCorti','c',[k3(x,y,0),k3(x,y,-.75),k3(x,y,-1.48)],[r*K,r*K,r*K],{l:16,a:k3(.38,-.02,.12)});
- ex('aTect',faixa([[-.92,.6],[-.3,.74],[.5,.78],[1.42,.7]],k=>.03+.075*Math.sin(Math.PI*Math.min(1,.12+k*.85))),{op:.85,a:[.35,.9,.1]})}
+ ex('aTect',faixa([[-.92,.6],[-.3,.74],[.5,.78],[1.42,.7]],k=>.03+.075*Math.sin(Math.PI*Math.min(1,.12+k*.85))),{b:.012,op:.85,a:[.35,.9,.1]})}
 };

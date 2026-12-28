@@ -92,14 +92,9 @@ const fs=s=>'uniform float anF,hdr;varying vec4 vTg;varying vec3 vPm;varying vec
  diffuseColor.rgb*=1.+ruF*ruG*((man-.5)*.34+(rug-.5)*.16)+dt*(dtl-.5)*.20+fib*(fT.b-.5)*.30;`)
  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=clamp(roughnessFactor+ruF*ruG*((rug-.5)*.55+(man-.5)*.18)+dt*(dtl-.5)*.30,.16,1.);')
  .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
- {vec3 gT=wT.x*vec3(0.,rX.g-.5,rX.r-.5)+wT.y*vec3(rY.r-.5,0.,rY.g-.5)+wT.z*vec3(rZ.r-.5,rZ.g-.5,0.);gT+=.55*dt/max(ruF*ruG,.01)*(wT.x*vec3(0.,dX.g-.5,dX.r-.5)+wT.y*vec3(dY.r-.5,0.,dY.g-.5)+wT.z*vec3(dZ.r-.5,dZ.g-.5,0.));gT+=1.3*fib*(fT.r-.5)*cross(normalize(vNm),tW);gT=mat3(viewMatrix)*gT;normal=normalize(normal-ruF*ruG*.42*(gT-dot(gT,normal)*normal));}`)
+ {vec3 gT=wT.x*vec3(0.,rX.g-.5,rX.r-.5)+wT.y*vec3(rY.r-.5,0.,rY.g-.5)+wT.z*vec3(rZ.r-.5,rZ.g-.5,0.);gT+=.55*dt/max(ruF*ruG,.01)*(wT.x*vec3(0.,dX.g-.5,dX.r-.5)+wT.y*vec3(dY.r-.5,0.,dY.g-.5)+wT.z*vec3(dZ.r-.5,dZ.g-.5,0.));gT+=1.3*fib*(fT.r-.5)*cross(normalize(vNm),tW);gT=mat3(viewMatrix)*gT;normal=normalize(normal-ruF*ruG*.24*(gT-dot(gT,normal)*normal));}`)
  .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
  #if NUM_DIR_LIGHTS > 0
- if(vidro<.5){vec3 so=vec3(0.),co=pow(diffuseColor.rgb,vec3(.85,1.15,1.2));DirectionalLight dL;
- #pragma unroll_loop_start
- for(int i=0;i<NUM_DIR_LIGHTS;i++){dL=directionalLights[i];{float nl=dot(geometry.normal,dL.direction);vec3 w=vec3(.55,.26,.18);vec3 q=clamp((nl+w)/(1.+w),0.,1.);q*=q;float at=pow(saturate(dot(geometry.viewDir,-normalize(dL.direction+geometry.normal*.35))),3.);so+=dL.color*(max(vec3(0.),q-saturate(nl))*vec3(1.,.62,.55)+at*vec3(.55,.24,.18));}}
- #pragma unroll_loop_end
- reflectedLight.directDiffuse+=sssF*(1.-.75*oK)*co*so;}
  // reflexo anisotrópico: estreito ao longo da fibra, largo à volta dela
  if(fib>.05&&vidro<.5){vec3 aT=mat3(viewMatrix)*tW;aT=normalize(aT-dot(aT,geometry.normal)*geometry.normal+geometry.normal*(fT.b-.5)*.28);vec3 aB=normalize(cross(geometry.normal,aT)),sA=vec3(0.);float nv=max(.05,dot(geometry.normal,geometry.viewDir));DirectionalLight aL;
  #pragma unroll_loop_start
