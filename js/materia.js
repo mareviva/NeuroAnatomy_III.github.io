@@ -1,11 +1,12 @@
 // MATERIA: materiais físicos (PBR) por tecido, mapas de normais procedurais, dispersão da luz dentro do tecido e arestas boleadas
 window.MATERIA=(()=>{'use strict';
-const movel=matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<760;
+const RE=!!(window.REALISTA&&REALISTA.on),movel=!RE&&matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<760,RD=RE&&!REALISTA.movel;
 // ---------- uma linha por tecido (o número é o 'tipo' do shader; 0 = genérico)
 // w: até onde a luz entra, em vermelho, verde e azul · t: quanto passa pelas partes finas · c: película húmida [força, rugosidade, quanto segue o relevo] · r: reflexo a direito (0,5 = índice 1,5)
 // n: mapas de normais [qual, repetições por cm, força], do mais largo para o mais fino. 0 poros e pregas da pele, 1 osso, 2 tecido mole, 3 fibras cruzadas
 const TEC={
  0:{w:[.42,.26,.20],t:.25,r:.46,n:[[2,.30,.20],[2,1.1,.10]]},
+ 0.4:{w:[.50,.40,.34],t:.35,r:.43,c:[1,.06,.05],n:[[2,.5,.05]]},
  0.5:{w:[.44,.34,.28],t:.35,r:.43,c:[.5,.13,.3],n:[[2,.22,.14],[2,.9,.07]]},
  1:{w:[.64,.25,.14],t:.75,r:.42,c:[.16,.42,.7],n:[[0,.36,.40],[0,.95,.24]]},
  1.2:{w:[.64,.25,.14],t:.5,r:.42,c:[.14,.42,.7],n:[[0,.55,.15]]},
@@ -24,11 +25,11 @@ const tec=t=>TEC[t]||TEC[Math.floor(t)]||TEC[0];
 const f=x=>{const s=(+x).toFixed(4);return s},v3=a=>`vec3(${a.map(f).join()})`;
 // ---------- mapas de normais: a placa gráfica desenha o declive de quatro superfícies que repetem sem costura
 let U={tN1:{value:null},tN2:{value:null}};
-function mapas(ren){const L=movel?512:1024,RT=()=>{const r=new THREE.WebGLRenderTarget(L,L,{format:THREE.RGBAFormat,type:THREE.UnsignedByteType,wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping,magFilter:THREE.LinearFilter,minFilter:THREE.LinearMipmapLinearFilter,generateMipmaps:true,depthBuffer:false,stencilBuffer:false});r.texture.anisotropy=Math.min(movel?2:8,ren.capabilities.getMaxAnisotropy());return r};
+function mapas(ren){const L=RD?2048:movel?512:1024,RT=()=>{const r=new THREE.WebGLRenderTarget(L,L,{format:THREE.RGBAFormat,type:THREE.UnsignedByteType,wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping,magFilter:THREE.LinearFilter,minFilter:THREE.LinearMipmapLinearFilter,generateMipmaps:true,depthBuffer:false,stencilBuffer:false});r.texture.anisotropy=Math.min(RD?16:movel?2:8,ren.capabilities.getMaxAnisotropy());return r};
  const cab=`precision highp float;varying vec2 u;
  float h(vec2 p,vec2 P,float k){p=mod(p,P)+k*17.;vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
  float n(vec2 x,vec2 P,float k){x*=P;vec2 i=floor(x),f=x-i;f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i,P,k),h(i+vec2(1.,0.),P,k),f.x),mix(h(i+vec2(0.,1.),P,k),h(i+1.,P,k),f.x),f.y);}
- float fb(vec2 x,float p,float k){float s=0.,a=.5;vec2 P=vec2(p);for(int i=0;i<5;i++){s+=a*n(x,P,k+float(i));a*=.5;P*=2.;}return s;}
+ float fb(vec2 x,float p,float k){float s=0.,a=.5;vec2 P=vec2(p);for(int i=0;i<${RD?7:5};i++){s+=a*n(x,P,k+float(i));a*=.5;P*=2.;}return s;}
  vec2 cel(vec2 x,float P,float k){x*=P;vec2 i=floor(x);float d=9.,e=9.;for(int a=-1;a<2;a++)for(int b=-1;b<2;b++){vec2 c=i+vec2(float(a),float(b));float l=length(c+.1+.8*vec2(h(c,vec2(P),k),h(c,vec2(P),k+1.))-x);if(l<d){e=d;d=l;}else if(l<e)e=l;}return vec2(d,e);}
  vec2 tor(vec2 x,float a){return x+a*vec2(n(x,vec2(6.),90.)-.5,n(x,vec2(6.),91.)-.5);}
  `;
@@ -52,7 +53,7 @@ function fs(s,tipo){const T=tec(tipo),fc=T.c;
  .replace('directLight.color *= all(',`if(LEESP&&receiveShadow&&vidro<.5)esL=espessura(directionalShadowMap[ i ],vDirectionalShadowCoord[ i ].xyz/vDirectionalShadowCoord[ i ].w);
   directLight.color *= all(`)
  .replace('RE_Direct( directLight, geometry, material, reflectedLight );','RE_Direct( directLight, geometry, material, reflectedLight );\n if(vidro<.5)reflectedLight.directDiffuse+=dispersa(directLight.direction,geometry.normal,geometryNormal,geometry.viewDir,directLight.color,corL,esL,corS,cvS,finoS);');
- L=L.slice(0,i0)+M.replace('LEESP',/^(1|4|6|11|12)$/.test(tipo)?'true':'false')+L.slice(i1);
+ L=L.slice(0,i0)+M.replace('LEESP',(RE?!/^(0|2|3|3.4|5)$/.test(tipo):/^(1|4|6|11|12)$/.test(tipo))?'true':'false')+L.slice(i1);
  // o detalhe fino antigo dá lugar aos mapas de normais
  s=s.replace('vec4 dX=texture2D(tRu,pD.zy),dY=texture2D(tRu,pD.xz),dZ=texture2D(tRu,pD.xy);','vec4 dX=vec4(.5),dY=dX,dZ=dX;');
  const rel=(movel?T.n.slice(0,1):T.n).map(([q,r,k],i)=>` gM+=${f(k)}*relevo(${q<2?'tN1':'tN2'},vPm*${f(r)}+${f(.17+i*.31)},wT,${q%2}.);`).join('\n');

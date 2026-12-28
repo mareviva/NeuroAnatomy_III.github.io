@@ -33,6 +33,10 @@ Depois da primeira visita completa, a página abre sem internet no mesmo navegad
 
 Em **Definições > Modelo 3D** há um modo leve, com menos detalhe e sem efeitos. Em **Automático**, a página escolhe-o sozinha se o aparelho tiver pouca memória ou se tiver andado devagar.
 
+## Modo realista
+
+Em **Definições > Modelo 3D > Realista** o modelo abre com o máximo de detalhe: malhas com até quatro vezes mais triângulos e relevo verdadeiro (osso, fibras musculares, pele, córtex), mais vasos, sombras das duas luzes, texturas maiores e desfoque de lente. A imagem completa-se em poucos segundos quando paras de mexer; enquanto rodas, fica mais leve. Precisa de um bom computador. Se a placa gráfica não aguentar, a página volta sozinha ao automático. O código próprio deste modo está em `js/realista.js`.
+
 ## Ligações diretas
 
 O endereço muda com o que estás a ver, por exemplo `#vias:per:cel` ou `#pares:par:6`. Em **Partilhar > Copiar ligação para esta vista**, a ligação guarda também a posição da câmara.
@@ -44,6 +48,8 @@ O endereço muda com o que estás a ver, por exemplo `#vias:per:cel` ou `#pares:
 | `index.html`, `css/estilo.css` | página e aspeto |
 | `js/app.js` | a aplicação: vistas, painéis, treino |
 | `js/efeitos.js` | materiais, luz e efeitos |
+| `js/materia.js`, `aspeto.js` | tecidos, texturas e relevo fino |
+| `js/realista.js` | modo realista |
 | `js/dados1.js` a `dados3.js`, `cabeca.js` | fichas das estruturas |
 | `js/vias.js`, `tronco.js` | vias, lesões e cortes do tronco |
 | `js/geo.js`, `geo2.js` | nervos, vasos, núcleos e vistas |

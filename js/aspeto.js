@@ -1,5 +1,5 @@
 // ASPETO: pele com poros e rugas, lábios, olhos com córnea, fibras e tendões, suturas e díploe, vasos finos do córtex
-window.ASPETO=(()=>{'use strict';
+window.ASPETO=(()=>{'use strict';const RE=!!(window.REALISTA&&REALISTA.on);
 const H=Math.hypot,mx=Math.max,mn=Math.min,ss=(a,b,v)=>{v=mx(0,mn(1,(v-a)/(b-a)));return v*v*(3-2*v)};
 const movel=matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<760;
 let sem=11;const al=()=>{sem=(sem*16807)%2147483647;return sem/2147483647};
@@ -9,10 +9,10 @@ const N=256,tx=new Uint8Array(N*N*4);{const f=26,px=[],py=[];for(let i=0;i<f*f;i
   const q=4*(j*N+i);tx[q]=255*(.62*ss(.04,.34,d1)+.38*ss(0,.16,d2-d1));tx[q+1]=255*ss(.06,.3,d2-d1);tx[q+3]=255}}
 const tPo=new THREE.DataTexture(tx,N,N,THREE.RGBAFormat);tPo.wrapS=tPo.wrapT=THREE.RepeatWrapping;tPo.magFilter=THREE.LinearFilter;tPo.minFilter=THREE.LinearMipmapLinearFilter;tPo.generateMipmaps=true;tPo.anisotropy=4;tPo.needsUpdate=true;
 // uniformes comuns: pup = raio da pupila em mm
-const U={tPo:{value:tPo},pup:{value:2.5}};
+const U={tPo:{value:tPo},pup:{value:2.5},palp:{value:0}};
 // ---------- shader. tipo: 1 pele, 2 osso, 3 calote e crânio, 4 músculo, 5 íris, 6 córtex, 7 substância branca, 8 nervos e feixes, 9 vasos, 10 núcleos, 11 glândulas, 12 dura-máter, 13 dentes
 const vs=s=>'attribute float td;varying float vTd;\n'+s.replace('#include <begin_vertex>','#include <begin_vertex>\n vTd=td;');
-const fs=s=>`varying float vTd;uniform float dis,pup;uniform sampler2D tPo,tDt;
+const fs=s=>`varying float vTd;uniform float dis,pup,palp;uniform sampler2D tPo,tDt;
 // três projeções misturadas pela orientação da superfície
 vec4 tri(vec3 q,vec3 w){return texture2D(tDt,q.zy)*w.x+texture2D(tDt,q.xz)*w.y+texture2D(tDt,q.xy)*w.z;}
 float eS(vec3 p,vec3 c,vec3 r){vec3 a=(p-c)/r;float k=length(a);return k*(k-1.)/max(1e-5,length(a/r));}
@@ -23,8 +23,13 @@ float sutura(vec3 p){float x=abs(p.x),y=p.y,z=p.z,s=9.;if(z<2.)return s;
  s=min(s,abs(y+g-(12.-x*x*.0032+(z-60.)*.12))*.7);if(y<-60.)s=min(s,abs(l)*.6);
  if(y<12.&&z>30.&&!(y<-60.&&l<0.))s=min(s,abs(p.x-(1.2*sin(y*.9)+.8*sin(y*2.3)+.4*sin(y*5.1)))*.6);if(x>30.)s=min(s,abs(length(vec2((y+10.)/36.,(z+10.)/30.))-1.)*26.);return s;}
 `+s.replace('#include <alphamap_fragment>',`#include <alphamap_fragment>
- float alt=0.,rgA=0.,rgV=.4;vec3 mA=vec3(abs(vPm.x),vPm.z,vPm.y)*10.;
+ float alt=0.,rgA=0.,rgV=.4,vSo=1.;vec3 mA=vec3(abs(vPm.x),vPm.z,vPm.y)*10.;
  if(dis>0.){float f=.55*clamp((95.-mA.z)/250.,0.,1.)+.45*clamp((rug-.5)*1.6+.5,0.,1.);if(f<dis*1.04)discard;diffuseColor.rgb*=1.-.55*smoothstep(.06,0.,f-dis*1.04);}
+ ${RE?`if((abs(tipo-.4)<.05||abs(tipo-5.)<.05)&&vidro<.5){
+  // olho: raminhos de vasos que vêm dos cantos, cantos rosados e sombra das pálpebras
+  float lu=clamp((mA.x-32.3)/14.2,-1.,1.),lc=max(0.,1.-lu*lu),zc=-30.6+.9*lu+4.3*pow(lc,.8)*(1.+.12*lu),zb=-30.6+.9*lu-4.4*pow(lc,.9);vSo=mix(1.,(.30+.70*smoothstep(-.2,3.0,zc-mA.z))*(.72+.28*smoothstep(-.1,1.3,mA.z-zb))*(.55+.45*smoothstep(1.,.72,abs(lu))),palp);
+  if(tipo<1.){float ri=length(vec2(mA.x-32.,mA.z+30.));vec2 pv=vec2(atan(mA.z+30.,abs(mA.x-32.))*.33+step(mA.x,32.)*.41,ri*.035);float w1=texture2D(tDt,pv*vec2(1.6,1.)).r,w2=texture2D(tDt,pv*vec2(3.7,2.3)+.3).r,qv=smoothstep(6.4,12.5,ri);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.80,.74),.55);diffuseColor.rgb*=mix(vec3(1.),vec3(1.,.70,.64),.55*qv);diffuseColor.rgb*=1.-vec3(.12,.72,.70)*clamp(w1*.8+w2*.45,0.,1.)*(.18+.82*qv);}
+  diffuseColor.rgb*=vSo;}`:''}
  if(tipo>.5&&vidro<.5){float fw=length(fwidth(vPm)),pe=1.-smoothstep(.012,.045,fw);
  if(tipo<1.5){
   vec3 q=vPm*.5;float po=texture2D(tPo,q.zy).r*wT.x+texture2D(tPo,q.xz).r*wT.y+texture2D(tPo,q.xy).r*wT.z,lab=0.;
@@ -36,7 +41,15 @@ float sutura(vec3 p){float x=abs(p.x),y=p.y,z=p.z,s=9.;if(z<2.)return s;
   #ifndef LEV
   vec4 g1=tri(vPm*.17+.2,wT),g2=tri(vPm*.8+.6,wT);diffuseColor.rgb*=vec3(1.,.945,.95);diffuseColor.rgb*=mix(vec3(1.05,.975,.955),vec3(.965,1.01,1.015),g1.g);diffuseColor.rgb*=1.-.16*(1.-lab)*(1.-smoothstep(.03,.09,fw))*(1.-smoothstep(.06,.17,g2.a))*smoothstep(.55,.8,g1.g)*vec3(.7,1.,1.25);diffuseColor.rgb*=1.-.07*(1.-lab)*g2.r*vec3(.1,1.,.8);
   #endif
-  diffuseColor.rgb*=1.-.10*pe*(1.-lab)*(1.-po)*(.6+nz);
+  diffuseColor.rgb*=1.-.10*pe*(1.-lab)*(1.-po)*(.6+nz);${RE?'diffuseColor.rgb*=vec3(1.,.955,1.02);':''}
+  ${RE?`if(tipo<1.1){
+   // cor viva: sangue nas bochechas, nariz e queixo, capilares, sardas, sinais e pregas cruzadas muito finas
+   vec3 bo=(mA-vec3(44.,62.,-56.))/vec3(20.,30.,18.),qx=(mA-vec3(0.,72.,-100.))/vec3(16.,20.,12.);float ro=clamp(exp(-dot(bo,bo))+.8*nz+.45*exp(-dot(qx,qx)),0.,1.);
+   vec4 h1=tri(vPm*.43+.37,wT),h2=tri(vPm*1.7+.11,wT),h3=tri(vPm*.09+.71,wT);
+   diffuseColor.rgb*=mix(vec3(1.),vec3(1.03,.86,.84),ro*(.45+.5*h1.g)*(1.-lab));
+   diffuseColor.rgb*=1.-.22*ro*(1.-lab)*smoothstep(.35,.9,h1.r)*vec3(.15,1.,.85);
+   diffuseColor.rgb*=1.-.20*(1.-lab)*(1.-smoothstep(.05,.13,h1.a))*smoothstep(.52,.72,h3.g)*vec3(.55,.9,1.15);
+   diffuseColor.rgb*=1.-.06*(1.-smoothstep(.02,.07,fw))*(h2.g-.5)*vec3(.6,1.,1.1)*2.;}`:''}
   float lg=1.-smoothstep(.03,.10,fw);
   if(tipo<1.1){
   // rugas finas: testa, canto do olho, por baixo do olho, pescoço
@@ -53,7 +66,7 @@ float sutura(vec3 p){float x=abs(p.x),y=p.y,z=p.z,s=9.;if(z<2.)return s;
   // osso: manchas de periósteo, estrias finas e buracos nutritivos
   
   #ifndef LEV
-  {vec4 g1=tri(vPm*.21+.1,wT),g2=tri(vPm*.62+.45,wT);float lg=1.-smoothstep(.03,.12,fw),bu=(1.-smoothstep(.04,.13,g1.a))*smoothstep(.50,.72,g1.g)*lg;diffuseColor.rgb*=mix(vec3(1.05,1.03,1.),vec3(.88,.80,.67),smoothstep(.30,.95,g1.g)*.75);diffuseColor.rgb*=1.+.13*(g2.g-.5)+.08*lg*(g2.b-.5);diffuseColor.rgb*=mix(vec3(1.),vec3(.42,.27,.19),bu*.8);diffuseColor.rgb*=1.-.10*g1.r*vec3(.2,1.,.9);alt-=lg*.022*bu;rgA=.45;rgV=mix(.34,.74,g2.g);}
+  {vec4 g1=tri(vPm*.21+.1,wT),g2=tri(vPm*.62+.45,wT);float lg=1.-smoothstep(.03,.12,fw),bu=(1.-smoothstep(.04,.13,g1.a))*smoothstep(.50,.72,g1.g)*lg;diffuseColor.rgb*=mix(vec3(1.05,1.03,1.),vec3(.88,.80,.67),smoothstep(.30,.95,g1.g)*.75);diffuseColor.rgb*=1.+.13*(g2.g-.5)+.08*lg*(g2.b-.5);diffuseColor.rgb*=mix(vec3(1.),vec3(.42,.27,.19),bu*.8);diffuseColor.rgb*=1.-.10*g1.r*vec3(.2,1.,.9);alt-=lg*.022*bu;rgA=.45;rgV=mix(.34,.74,g2.g);${RE?'float k1=tri(vPm*.10+.4,wT).g;diffuseColor.rgb*=mix(vec3(1.02,.99,.96),vec3(.86,.74,.58),clamp(smoothstep(.45,.95,k1)*.65+oK*.8,0.,1.));diffuseColor.rgb*=1.-.28*lg*smoothstep(.45,.95,tri(vPm*.8+.7,wT).r)*vec3(.3,.8,1.);':''}}
   #endif
   if(tipo>2.5){vec3 nb=normalize(vNm);float sr=4.+(mA.y+17.)*.07,cz=smoothstep(1.5,.7,abs(mA.z-sr))*smoothstep(.55,.8,abs(nb.y)),cx=step(mA.x,.4)*smoothstep(.85,.95,abs(nb.x)),c=max(cz,cx);
    if(c>.01){float t=(casco(mA)-2.8)/4.6,di=c*smoothstep(.20,.30,t)*smoothstep(.80,.70,t);vec3 w=vPm*.8+.1;float fv=cz>cx?texture2D(tPo,w.xz).g:texture2D(tPo,w.zy).g;diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.20,.045,.03),vec3(.62,.36,.24),fv),di);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.12,c*(1.-di));alt+=.03*di*fv*(1.-smoothstep(.03,.09,fw));}
@@ -64,7 +77,12 @@ float sutura(vec3 p){float x=abs(p.x),y=p.y,z=p.z,s=9.;if(z<2.)return s;
   // feixes separados por perimísio claro, com fibras finas dentro de cada um
   
   #ifndef LEV
-  if(fib>.02){float ao=dot(vPm,tW),lg=1.-smoothstep(.025,.10,fw);float f1=texture2D(tDt,vec2(vTg.w*1.9,ao*.07)).b,f2=texture2D(tDt,vec2(vTg.w*6.3+.37,ao*.19)).b,se=smoothstep(.36,.22,f1)*(1.-t);vec4 g1=texture2D(tDt,vec2(vTg.w*.9,ao*.36));diffuseColor.rgb*=1.+lg*(.55*(f1-.5)+.42*(f2-.5));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.42,.34),.40*se*lg);diffuseColor.rgb*=mix(vec3(1.08,.95,.92),vec3(.92,1.02,1.04),g1.g);alt+=lg*(.026*(f1-.5)+.012*(f2-.5));rgV+=.22*(g1.g-.5);}
+  if(fib>.02){float ao=dot(vPm,tW),lg=1.-smoothstep(.025,.10,fw);float f1=texture2D(tDt,vec2(vTg.w*1.9,ao*.07)).b,f2=texture2D(tDt,vec2(vTg.w*6.3+.37,ao*.19)).b,se=smoothstep(.36,.22,f1)*(1.-t);vec4 g1=texture2D(tDt,vec2(vTg.w*.9,ao*.36));diffuseColor.rgb*=1.+lg*(.55*(f1-.5)+.42*(f2-.5));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.42,.34),.40*se*lg);diffuseColor.rgb*=mix(vec3(1.08,.95,.92),vec3(.92,1.02,1.04),g1.g);alt+=lg*(.026*(f1-.5)+.012*(f2-.5));rgV+=.22*(g1.g-.5);
+   ${RE?`// músculo vivo: vermelho mais escuro e desigual, película de fáscia, gordura entre feixes e vasos finos
+   vec4 k1=tri(vPm*.16+.53,wT),k2=tri(vPm*.55+.21,wT);float fa=smoothstep(.45,1.1,k1.g+.5*(f1-.5))*(1.-t);
+   diffuseColor.rgb*=mix(vec3(.90,.66,.64),vec3(.70,.46,.47),clamp(k2.g*1.1-.05,0.,1.)*(1.-t));
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.55,.47),.20*fa);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.62,.34),.50*se*smoothstep(.55,.8,k2.g));
+   diffuseColor.rgb*=1.-.55*(1.-t)*smoothstep(.45,.95,k2.r)*vec3(.35,1.,.85);rgV=mix(rgV*.82,.22,fa*.6);`:''}}
   #endif
   }else if(tipo<5.5){
   // íris vista através da córnea: o raio dobra à superfície e só pára 3 mm atrás
@@ -76,7 +94,7 @@ float sutura(vec3 p){float x=abs(p.x),y=p.y,z=p.z,s=9.;if(z<2.)return s;
  }else{
   vec4 g1=tri(vPm*.30+.13,wT),g2=tri(vPm*1.05+.41,wT);float lg=1.-smoothstep(.03,.12,fw),tT=step(.25,dot(vTg.xyz,vTg.xyz));vec3 aT=tT>.5?normalize(vTg.xyz):vec3(0.,1.,0.);float ao=dot(vPm,aT);
   if(tipo<6.5){ // córtex: pia húmida com rede de capilares
-   float v=max(g1.r,.6*g2.r*lg)*(1.-oK);diffuseColor.rgb*=mix(vec3(1.),vec3(.80,.46,.44),v*.62);diffuseColor.rgb*=mix(vec3(1.07,.97,.94),vec3(.94,1.02,1.04),g1.g);diffuseColor.rgb*=1.+.10*(g2.g-.5);alt+=lg*.004*v;rgA=.6;rgV=mix(.20,.52,g2.g);
+   float v=max(g1.r,.6*g2.r*lg)*(1.-oK);diffuseColor.rgb*=mix(vec3(1.),vec3(.80,.46,.44),v*.62);diffuseColor.rgb*=mix(vec3(1.07,.97,.94),vec3(.94,1.02,1.04),g1.g);diffuseColor.rgb*=1.+.10*(g2.g-.5);alt+=lg*.004*v;rgA=.6;rgV=mix(.20,.52,g2.g);${RE?'{float pr=smoothstep(.2,.8,tri(vPm*.12+.6,wT).g);diffuseColor.rgb*=mix(vec3(1.03,.90,.87),vec3(1.,.96,.92),pr);diffuseColor.rgb*=1.-.25*smoothstep(.4,.95,tri(vPm*2.1+.3,wT).r)*lg*vec3(.1,1.,.9);}':''}
   }else if(tipo<7.5){ // substância branca: feixes de axónios
    float f1=tT>.5?texture2D(tDt,vec2(vTg.w*.42,ao*.07)).b:texture2D(tDt,vec2(vPm.z*.5,ao*.07)).b*wT.x+texture2D(tDt,vec2(vPm.x*.5,ao*.07)).b*wT.z+g1.g*wT.y,f2=tT>.5?texture2D(tDt,vec2(vTg.w*1.5+.3,ao*.2)).b:texture2D(tDt,vec2(vPm.z*1.7,ao*.2)).b*wT.x+texture2D(tDt,vec2(vPm.x*1.7,ao*.2)).b*wT.z+g2.g*wT.y;
    diffuseColor.rgb*=1.+.17*(f1-.5)+.17*lg*(f2-.5);diffuseColor.rgb*=mix(vec3(1.03,1.,.95),vec3(.97,.97,1.),g1.g);diffuseColor.rgb*=mix(vec3(1.),vec3(.86,.58,.54),.45*g1.r*(1.-oK));alt+=lg*(.013*(f1-.5)+.009*(f2-.5));rgA=.6;rgV=mix(.26,.52,f2);
@@ -98,6 +116,7 @@ float sutura(vec3 p){float x=abs(p.x),y=p.y,z=p.z,s=9.;if(z<2.)return s;
  .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
  `)
  .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+ ${RE?`if((abs(tipo-.4)<.05||abs(tipo-5.)<.05)&&vidro<.5){vec3 nO=normalize(vNormal),rO=reflect(-normalize(vViewPosition),nO);vec2 jn=abs(rO.xy-vec2(-.20,.26))-vec2(.085,.115);float bj=smoothstep(.03,-.02,max(jn.x,jn.y))*step(0.,rO.z);bj*=1.-.55*max(smoothstep(.014,.005,abs(rO.x+.20)),smoothstep(.014,.005,abs(rO.y-.26)));totalEmissiveRadiance+=vec3(1.,.98,.95)*bj*1.5+vec3(.75,.85,1.)*.10*smoothstep(.25,.0,length(rO.xy-vec2(.35,-.15)))*step(0.,rO.z);}`:''}
  if(tipo>.5&&(tipo<4.7||tipo>5.5)&&vidro<.5){vec3 sX=dFdx(-vViewPosition),sY=dFdy(-vViewPosition),R1=cross(sY,normal),R2=cross(normal,sX);float fD=dot(sX,R1);normal=normalize(abs(fD)*normal-sign(fD)*(dFdx(alt)*R1+dFdy(alt)*R2));}`);
 // ---------- fibras: w(x,y,z) cresce de fibra para fibra; a direção é a normal × gradiente de w. t = quanto é tendão
 const MF={
@@ -122,8 +141,8 @@ function vasos(G0,oc,nor){const {P,I,N:n}=G0,cn=new Uint32Array(n+1);for(let i=0
   const F=new Uint16Array(n),fo=[],gr=new Set();for(let t=0;t<alvos*14&&fo.length<alvos;t++){const i=al()*n|0;if(mau(i)||OC(i)>.6||D[i]>1e8)continue;const c=[0,1,2].map(e=>Math.round(P[3*i+e]/.62)).join();if(gr.has(c))continue;gr.add(c);fo.push(i);for(let v=i;v>=0;v=pa[v])F[v]++}
   fo.sort((a,b)=>D[b]-D[a]);const vi=new Uint8Array(n),pos=[],no=[],tg=[],ix=[];for(const f of fo){const C=[];let v=f;while(v>=0){C.push(v);if(vi[v])break;vi[v]=1;v=pa[v]}if(C.length<4)continue;
    let q=C.map(v=>{const r=raio*Math.pow(F[v],.36);return [P[3*v]+nor[3*v]*r*.75,P[3*v+1]+nor[3*v+1]*r*.75,P[3*v+2]+nor[3*v+2]*r*.75,r]});for(let it=0;it<3;it++)q=q.map((p,i)=>i&&i<q.length-1?p.map((x,e)=>.5*x+.25*(q[i-1][e]+q[i+1][e])):p);
-   const A=6,b0=pos.length/3;q.forEach((p,i)=>{const a=q[mx(0,i-1)],b=q[mn(q.length-1,i+1)];let t=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];const L=H(...t)||1;t=t.map(x=>x/L);const N0=[nor[3*C[i]],nor[3*C[i]+1],nor[3*C[i]+2]];let B=[t[1]*N0[2]-t[2]*N0[1],t[2]*N0[0]-t[0]*N0[2],t[0]*N0[1]-t[1]*N0[0]];const bl=H(...B)||1;B=B.map(x=>x/bl);const K=[B[1]*t[2]-B[2]*t[1],B[2]*t[0]-B[0]*t[2],B[0]*t[1]-B[1]*t[0]],r=p[3]*(i?1:.4);
+   const A=RE?10:6,b0=pos.length/3;q.forEach((p,i)=>{const a=q[mx(0,i-1)],b=q[mn(q.length-1,i+1)];let t=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];const L=H(...t)||1;t=t.map(x=>x/L);const N0=[nor[3*C[i]],nor[3*C[i]+1],nor[3*C[i]+2]];let B=[t[1]*N0[2]-t[2]*N0[1],t[2]*N0[0]-t[0]*N0[2],t[0]*N0[1]-t[1]*N0[0]];const bl=H(...B)||1;B=B.map(x=>x/bl);const K=[B[1]*t[2]-B[2]*t[1],B[2]*t[0]-B[0]*t[2],B[0]*t[1]-B[1]*t[0]],r=p[3]*(i?1:.4);
     for(let k=0;k<A;k++){const w=k/A*6.28318,c=Math.cos(w),s=Math.sin(w);for(let e=0;e<3;e++){const m=B[e]*c+K[e]*s;no.push(m);pos.push(p[e]+m*r)}}if(i<q.length-1)for(let k=0;k<A;k++){const x=b0+i*A+k,y=b0+i*A+(k+1)%A;ix.push(x,x+A,y,y,x+A,y+A)}})}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(pos),3));g.setAttribute('normal',new THREE.BufferAttribute(Float32Array.from(no),3));g.setIndex(new THREE.BufferAttribute(Uint32Array.from(ix),1));return g};
- return [arv(AS,movel?260:430,.0125,21,1.2),arv(VS,movel?160:260,.017,77,1.6)]}
+ return [arv(AS,RE?1100:movel?260:430,.0125,21,1.2),arv(VS,RE?640:movel?160:260,.017,77,1.6)]}
 return {U,vs,fs,musculo,vasos,MF}})();

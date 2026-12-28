@@ -108,15 +108,15 @@ return (x,y,z)=>{x=Math.abs(x);let c=[1,1,1];const m=(k,q)=>{for(let e=0;e<3;e++
  const bar=ss(-60,-78,z)*ss(-134,-116,z)*ss(2,22,y);m(.30*bar,[.84,.86,.90]);
  return c}})();
 // sobrancelhas e pestanas: fios finos, com a raiz na pele. P = vértices da malha em mm (x>0)
-function pelosCara(P){const V=[];for(let i=0;i<P.length;i+=3)if(P[i]>5&&P[i]<58&&P[i+1]>45&&P[i+2]>-24&&P[i+2]<4)V.push(P[i],P[i+1],P[i+2]);
+function pelosCara(P,mais){const V=[];for(let i=0;i<P.length;i+=3)if(P[i]>5&&P[i]<58&&P[i+1]>45&&P[i+2]>-24&&P[i+2]<4)V.push(P[i],P[i+1],P[i+2]);
  let sem=7;const al=()=>{sem=(sem*16807)%2147483647;return sem/2147483647};const pos=[],idx=[],nor=[];
  const sup=(x,z)=>{let m=1e9,k=-1;for(let i=0;i<V.length;i+=3){const d=(V[i]-x)**2+(V[i+2]-z)**2;if(d<m){m=d;k=i}}return [V[k],V[k+1],V[k+2]]};
  const fio=(p,d,c,l,r)=>{const n=pos.length/3,S=5,q=[...p];for(let i=0;i<=S;i++){const t=i/S,w=r*(1-t*.85);const D=d.map((v,e)=>v+c[e]*t),L=Math.hypot(...D);for(let e=0;e<3;e++)D[e]/=L;const A=[D[1],-D[0],0],al2=Math.hypot(...A)||1;for(let e=0;e<3;e++)A[e]/=al2;const B=[D[1]*A[2]-D[2]*A[1],D[2]*A[0]-D[0]*A[2],D[0]*A[1]-D[1]*A[0]];
   for(let k=0;k<3;k++){const a=k*2.0944,N=[0,1,2].map(e=>A[e]*Math.cos(a)+B[e]*Math.sin(a));pos.push(...q.map((v,e)=>v+N[e]*w));nor.push(...N)}
   if(i<S)for(let k=0;k<3;k++){const a=n+i*3+k,b=n+i*3+(k+1)%3;idx.push(a,b,a+3,b,b+3,a+3)}for(let e=0;e<3;e++)q[e]+=D[e]*l/S}};
  const eixoS=[[9,-13.5],[18,-10.4],[29,-7.2],[39,-6.6],[50,-13]],zs=x=>{for(let i=1;i<eixoS.length;i++)if(x<=eixoS[i][0]){const a=eixoS[i-1],b=eixoS[i],p=eixoS[i-2]||a,n=eixoS[i+1]||b,t=(x-a[0])/(b[0]-a[0]),m0=(b[1]-p[1])/(b[0]-p[0]||1)*(b[0]-a[0]),m1=(n[1]-a[1])/(n[0]-a[0])*(b[0]-a[0]);return (2*t**3-3*t*t+1)*a[1]+(t**3-2*t*t+t)*m0+(3*t*t-2*t**3)*b[1]+(t**3-t*t)*m1}return -13};
- for(let i=0;i<520;i++){const t=al(),x=9+41*t,h=(t<.12?1.6+t*14:3.9*(1-.72*Math.max(0,(t-.35)/.65))),v=(al()+al()-1)*h*(1-.25*t),p=sup(x,zs(x)+v);p[1]-=.25;const ab=.95-1.05*Math.min(1,t*1.7)-(v>0?.55*Math.min(1,t*2):-.35);fio(p,[.62+.5*t,.34-.55*t,ab],[.35,-.5*t-.12,-.35],3.4+2*al(),.1)}
+ for(let i=0;i<(mais?1050:520);i++){const t=al(),x=9+41*t,h=(t<.12?1.6+t*14:3.9*(1-.72*Math.max(0,(t-.35)/.65))),v=(al()+al()-1)*h*(1-.25*t),p=sup(x,zs(x)+v);p[1]-=.25;const ab=.95-1.05*Math.min(1,t*1.7)-(v>0?.55*Math.min(1,t*2):-.35);fio(p,[.62+.5*t,.34-.55*t,ab],[.35,-.5*t-.12,-.35],3.4+2*al(),mais?.072:.1)}
  const pal=(u,s)=>{const t=u/14.2,c=1-t*t;return s?-30.6+.9*t+4.3*Math.pow(c,.8)*(1+.12*t):-30.6+.9*t-4.4*Math.pow(c,.9)};
- for(let i=0;i<78;i++){const u=-11.6+24.6*(i+al()*.8)/78,x=32.3+u,z=pal(u,1)+.35,dx=x-32,dz=z+30,y=55+Math.sqrt(Math.max(1,13.4**2-dx*dx-dz*dz));fio([x,y,z],[u*.035,1,-.15],[u*.03,-.35,1.5],4.6+2.2*Math.sin((i/78)*2.6)+al(),.1)}
- for(let i=0;i<44;i++){const u=-9+21*(i+al())/44,x=32.3+u,z=pal(u,0)-.3,dx=x-32,dz=z+30,y=55+Math.sqrt(Math.max(1,13.3**2-dx*dx-dz*dz));fio([x,y,z],[u*.03,1,-.45],[u*.03,-.2,-.35],2.4+al()*1.2,.075)}
+ const nC=mais?130:78,nB=mais?76:44;for(let i=0;i<nC;i++){const u=-11.6+24.6*(i+al()*.8)/nC,x=32.3+u,z=pal(u,1)+.35,dx=x-32,dz=z+30,y=55+Math.sqrt(Math.max(1,13.4**2-dx*dx-dz*dz));fio([x,y,z],[u*.035,1,-.15],[u*.03,-.35,1.5],4.6+2.2*Math.sin((i/nC)*2.6)+al(),mais?.08:.1)}
+ for(let i=0;i<nB;i++){const u=-9+21*(i+al())/nB,x=32.3+u,z=pal(u,0)-.3,dx=x-32,dz=z+30,y=55+Math.sqrt(Math.max(1,13.3**2-dx*dx-dz*dz));fio([x,y,z],[u*.03,1,-.45],[u*.03,-.2,-.35],2.4+al()*1.2,.075)}
  return {pos,nor,idx}}

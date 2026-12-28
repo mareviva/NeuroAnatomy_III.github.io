@@ -1,6 +1,6 @@
 // Guarda a página no navegador para abrir sem internet depois da primeira visita.
 // Com internet, usa sempre a versão mais recente do site.
-const CACHE='neuro3d-v21';
+const CACHE='neuro3d-v22';
 const FICHEIROS=[
   './',
   'css/estilo.css',
@@ -18,7 +18,7 @@ const FICHEIROS=[
   'js/efeitos.js',
   'js/imagem.js','js/ouvido.js',
   'js/clinica.js',
-  'js/visitas.js','js/materia.js',
+  'js/visitas.js','js/materia.js','js/realista.js',
 'js/aspeto.js',
   'js/app.js',
   'dados/malhas.bin',
