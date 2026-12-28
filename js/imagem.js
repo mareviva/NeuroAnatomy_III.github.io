@@ -1,21 +1,24 @@
 // RM E TAC: fatias simuladas a partir do modelo. Cada malha é cortada pelo plano, preenchida e pintada com o cinzento do seu tecido.
 // mm: x = direita do doente, y = anterior, z = cima. Convenção radiológica: a direita do doente fica à esquerda da imagem.
 window.IMAGEM=function(o){'use strict';const {geo,D,VOL,lerV,BOLAS,TUBOS,sup}=o;
-const N=o.N||640,MM=236,PX=MM/N,ESC=PX/.5364,CEN={x:0,y:-14,z:-22};
+const N=o.N||640,MM=o.MM||236,PX=MM/N,ESC=PX/.5364,CEN=o.CEN||{x:0,y:-14,z:-22};
 // tecido: [nome para quem não tem ficha, HU, T1, T2, FLAIR, DWI]
 const TEC={ar:['Ar',-1000,3,3,3,2],mole:['Gordura e tecidos moles',-75,186,140,135,26],pele:['Pele',35,120,85,85,34],musc:['Músculo',55,92,52,58,46],gland:['Glândula',25,130,120,115,92],osso:['Osso compacto',1150,14,10,12,4],diploe:['Díploe (osso esponjoso)',480,150,95,95,20],dente:['Dente',1900,8,6,8,3],disco:['Disco intervertebral',80,95,130,110,30],cart:['Cartilagem',90,85,80,80,24],lcr:['LCR',6,24,246,20,12],cz:['Substância cinzenta',38,112,142,152,124],br:['Substância branca',28,170,92,108,102],tr:['Tronco cerebral',31,152,100,116,108],nb:['Núcleo da base',37,124,126,138,112],gp:['Globo pálido',37,140,84,104,78],tal:['Tálamo',36,132,122,134,116],fe:['Núcleo rico em ferro',37,122,66,90,70],dura:['Dura-máter',58,70,30,60,22],vaso:['Vaso',44,14,8,12,6],seio:['Seio venoso',56,40,24,30,16],vit:['Humor vítreo',8,26,248,30,10],lente:['Cristalino',75,120,34,60,30],escl:['Esclera',50,70,30,45,22],nervo:['Nervo',34,130,95,110,88],calc:['Calcificação',140,90,50,70,50],hip:['Hipófise',42,140,120,120,80],
  sang:['Sangue agudo',72,105,60,95,52],sangs:['Sangue subaracnoideu',64,60,150,215,92],edema:['Edema',20,92,205,215,88],enf:['Enfarte',22,94,196,204,242],enfb:['Enfarte',17,120,182,190,228],
- brd:['Substância branca',28.5,175,86,102,106],plexo:['Plexo coroideu',62,96,150,128,60],muc:['Mucosa',38,96,205,190,90]};
+ brd:['Substância branca',28.5,175,86,102,106],plexo:['Plexo coroideu',62,96,150,128,60],muc:['Mucosa',38,96,205,190,90],
+ otic:['Cápsula ótica',1950,10,8,10,3],lab:['Labirinto',22,44,244,40,14],ossi:['Ossículo',1350,14,10,12,4],memb:['Membrana timpânica',60,60,50,60,20],sut:['Sutura',260,90,70,70,20],fora:['Conteúdo do forâmen',20,120,120,110,60]};
 const MAL=[['mimica','musc'],['mastiga','musc'],['lingua','musc'],['parotida','gland'],['facecr','osso'],['calote','osso'],['cranio','osso'],['mandib','osso'],['cervic','osso'],['discos','disco'],['larin','cart'],['dentes','dente']];
 const ENC=[['medula','tr'],['tronco','tr'],['caloso','brd'],['capsula','brd'],['fornix','brd'],['septo','br'],['claustro','nb'],['putamen','nb'],['gpe','gp'],['gpi','gp'],['caudado','nb'],['accumbens','nb'],['talamo','tal'],['cgl','tal'],['cgm','tal'],['hipotalamo','tal'],['mamilar','br'],['subtal','fe'],['negra','fe'],['rubro','fe'],['amigdala','cz'],['hipocampo','cz'],['dentgy','cz'],['dentado','fe'],['hipofise','hip'],['habenula','tal'],['vlat','lcr'],['v3','lcr'],['aqued','lcr'],['v4','lcr'],['pineal','calc'],['foice','dura'],['tenda','dura']];
 // cavidades com ar, que o modelo 3D não tem
-const AR=[['Seio maxilar',[25,48,-57],[11.5,14,14]],['Seio frontal',[9,71,-6],[9,3.4,9]],['Seio esfenoidal',[7,15,-38],[6,9,6.5]],['Células etmoidais',[8.5,42,-33],[4,13,7]],['Cavidade nasal',[6,44,-52],[4.6,25,16]],['Nasofaringe',[0,3,-62],[9,8,12]],['Orofaringe',[0,-9,-93],[9,5,16]],['Células mastoideias',[51,-37,-47],[5.5,8,9]]];
+const AR=[['Seio maxilar',[25,48,-57],[11.5,14,14]],['Seio frontal',[9,71,-6],[9,3.4,9]],['Seio esfenoidal',[7,15,-38],[6,9,6.5]],['Células etmoidais',[8.5,42,-33],[4,13,7]],['Cavidade nasal',[6,44,-52],[4.6,25,16]],['Nasofaringe',[0,3,-62],[9,8,12]],['Orofaringe',[0,-9,-93],[9,5,16]],['Células mastoideias',[51,-37,-47],[.01,.01,.01]]];
 const VASOS=/^(aci|aca|acm|acp|basilar|vert|acoa|acop|vji)$/,SEIOS=/^(sss|sreto|strans|ssig|torcula|galeno)$/;
 const LES={
  '':{n:'Normal'},
  epi:{n:'Hematoma epidural',cor:'#c81e2b'},sub:{n:'Hematoma subdural'},hsa:{n:'Hemorragia subaracnoideia'},hic:{n:'Hemorragia dos núcleos da base'},acm:{n:'Enfarte da ACM'},acp:{n:'Enfarte da ACP'},aca:{n:'Enfarte da ACA'},hid:{n:'Hidrocefalia obstrutiva'}};
 const COD=[],nov=(t,n,nome)=>{COD.push({t,n,nome});return COD.length-1};
 const C={fora:nov('ar','','Ar, fora da cabeça'),mole:nov('mole',''),pele:nov('pele','pele'),diploe:nov('diploe','diploe'),lcr:nov('lcr','','Espaço subaracnoideu (LCR)'),cz:nov('cz','cortex'),br:nov('br','branca'),czc:nov('cz','cerebelo'),brc:nov('br','cbranca'),vaso:nov('vaso','v'),seio:nov('seio','v'),olho:nov('vit','olho'),escl:nov('escl','olho'),lente:nov('lente','olho','Cristalino'),nervo:nov('nervo','II'),sang:nov('sang','','Hematoma'),sangs:nov('sangs','','Sangue no espaço subaracnoideu'),edema:nov('edema','','Edema à volta do hematoma'),enf:nov('enf','','Enfarte'),enfb:nov('enfb','','Enfarte'),dura:nov('dura','dura'),plexo:nov('plexo','','Plexo coroideu'),muc:nov('muc','','Mucosa'),orb:nov('musc','','Músculo da órbita')};
+Object.assign(C,{eac:nov('ar','aMeat'),eap:nov('pele','aMeat'),ome:nov('ar','aCavi'),mast:nov('ar','aMast'),tub:nov('ar','aTuba'),tuc:nov('cart','aTuba'),coc:nov('lab','aCocl'),mod:nov('osso','aGesp'),ves:nov('lab','aVest'),csa:nov('lab','aCsa'),csp:nov('lab','aCsp'),csl:nov('lab','aCsl'),cai:nov('lcr','fcai'),fac:nov('nervo','aNfac'),nco:nov('nervo','aNcoc'),nve:nov('nervo','aNves'),mar:nov('ossi','aMart'),big:nov('ossi','aBigo'),est:nov('ossi','aEstr'),mem:nov('memb','aMemb'),ten:nov('musc','aTens'),eta:nov('musc','aEsta'),end:nov('lab','aDend'),oti:nov('otic','','Cápsula ótica (osso muito denso)'),sut:nov('sut','','Sutura'),aci:nov('vaso','aAci')});
+const FOR=BOLAS.filter(b=>/^(foval|fesp|fred|ffos|fotico|festil)$/.test(b.id));for(const b of FOR)C['f_'+b.id]=nov('fora',b.id);
 for(const [n,t] of [...MAL,...ENC])C['m_'+n]=nov(t,n);AR.forEach((a,i)=>C['a'+i]=nov('ar','',a[0]+' (ar)'));
 // ---------- geometria do corte
 const AX={z:{u:'x',v:'y',su:-1,d:2},y:{u:'x',v:'z',su:-1,d:1},x:{u:'y',v:'z',su:-1,d:0}};
@@ -38,17 +41,79 @@ function dist(M){const d=new Float32Array(N*N);for(let i=0;i<N*N;i++)d[i]=M[i]?1
 const neg=M=>{const q=new Uint8Array(M.length);for(let i=0;i<q.length;i++)q[i]=M[i]?0:1;return q};
 // de que artéria é este ponto do hemisfério
 const terr=(x,y,z)=>{x=Math.abs(x)+3.2*vn(x*.1,y*.1,z*.1)+1.2*vn(x*.3,y*.3,z*.3);const g=(a,b)=>Math.atan2(a,b)*57.3;const o=2.4*Math.sin(x*.37)+1.5*Math.sin(x*.8+y*.2);if(z+o<-10&&y<-12&&x<47||y<-44&&z+o<30-(-44-y)*.1&&g(x-7,-44-y)<41)return 'acp';if(x<9+Math.max(0,z-34)*.42&&z>-16&&y>-74||y>8&&g(x-8,y-8)<(z>-4?31:22))return 'aca';return 'acm'};
+function grao(R,ax,pos,fora){const n=N*N;const n1=new Float32Array(n),n2=new Float32Array(n),n3=new Float32Array(n),V=new Uint8Array(n);let tv=0;for(let i=0;i<n;i++)if(R[i]==C.m_vlat||R[i]==C.plexo){V[i]=1;tv=1}
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(fora[k])continue;const {x,y,z}=mmDe(ax,pos,i,j);n1[k]=.65*vn(x*.055,y*.055,z*.055+7)+.35*vn(x*.15,y*.15,z*.15);{const a=.8*x+.6*y,b=.8*y-.6*x+.5*z,c=.87*z-.3*x;n2[k]=.6*vn(a*.42,b*.42,c*.42)+.4*vn(b*.95,c*.95,a*.95)+(o.base?.3*vn(c*2.1,a*2.1,b*2.1):0)}const l=R[k];if(l==C.mole||l==C.m_mastiga||l==C.m_mimica||l==C.m_lingua)n3[k]=z>-52&&y>18&&Math.abs(x)>14&&Math.abs(x)<50?-1:.6*vn(x*.11,y*.11+z*.05,z*.05)+.4*vn(x*.38,y*.34,z*.12)}
+ return {n1,n2,n3,V,tv}}
+// ---------- OSSO TEMPORAL: descrito por fórmulas, para ter detalhe em qualquer ampliação. x sempre positivo (os dois lados são espelhados)
+const cap=(x,y,z,s)=>{const X=x-s[0],Y=y-s[1],Z=z-s[2];let t=(X*s[3]+Y*s[4]+Z*s[5])*s[6];t=t<0?0:t>1?1:t;const a=X-s[3]*t,b=Y-s[4]*t,c=Z-s[5]*t;return Math.sqrt(a*a+b*b+c*c)-s[7]-s[8]*t};
+const cam=(P,r0,r1=r0)=>{const S=[];for(let i=0;i+1<P.length;i++){const a=P[i],b=P[i+1],d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],q=(P.length-1),A=r0+(r1-r0)*i/q,B=r0+(r1-r0)*(i+1)/q;S.push([...a,...d,1/(d[0]**2+d[1]**2+d[2]**2),A,B-A])}
+ let c=[0,0,0];for(const p of P)c=c.map((v,i)=>v+p[i]/P.length);const R=Math.max(...P.map(p=>Math.hypot(p[0]-c[0],p[1]-c[1],p[2]-c[2])))+Math.max(r0,r1);S.c=c;S.R=R;return S};
+const dc=(S,x,y,z)=>{const e=Math.hypot(x-S.c[0],y-S.c[1],z-S.c[2])-S.R;if(e>3)return e;let m=9;for(const s of S){const d=cap(x,y,z,s);if(d<m)m=d}return m};
+const el=(x,y,z,c,r)=>{const a=(x-c[0])/r[0],b=(y-c[1])/r[1],d=(z-c[2])/r[2];return a*a+b*b+d*d};
+const anel=(c,u,v,r,a0,a1)=>{const n=Math.hypot(...u),m=Math.hypot(...v),P=[];for(let i=0;i<=16;i++){const t=(a0+(a1-a0)*i/16)*Math.PI/180;P.push([0,1,2].map(k=>c[k]+r*(Math.cos(t)*u[k]/n+Math.sin(t)*v[k]/m)))}return P};
+const TB=(()=>{const T={};
+ T.eac=cam([[80,-16,-46],[69,-18.6,-44.6],[60,-20.6,-44.8],[52,-22.8,-45.6],[45.4,-24.3,-46.2]],3.7,3.9);
+ T.cai=cam([[10,-33.4,-43.4],[20,-31,-42.6],[31.2,-28.4,-42]],3,2.2);
+ const cx=[.56,.76,-.32],cc=[32.6,-23.6,-44.6];{const h=Math.hypot(...cx),k=cx.map(v=>v/h);let u=[0,0,1];const d=u[0]*k[0]+u[1]*k[1]+u[2]*k[2];u=u.map((v,i)=>v-d*k[i]);const l=Math.hypot(...u);u=u.map(v=>v/l);const w=[k[1]*u[2]-k[2]*u[1],k[2]*u[0]-k[0]*u[2],k[0]*u[1]-k[1]*u[0]],P=[];for(let i=0;i<=56;i++){const f=i/56,t=f*2.5*6.2832+2.5,r=3.75*(1-.76*Math.pow(f,.8));P.push([0,1,2].map(q=>cc[q]+r*(Math.cos(t)*u[q]+Math.sin(t)*w[q])+k[q]*4.1*f))}T.coc=cam(P,1.02,.62);T.mod=cam([cc,cc.map((v,q)=>v+k[q]*3)],.95,.4);T.gan=cam([[31,-27.6,-43],cc],.75,.55);T.gch=cam([P[0],[36.4,-29,-44.6]],.95,.9)}
+ T.ves=[[36,-30.4,-42.6],[1.75,2.7,2.55]];
+ T.csa=cam(anel([37,-30,-39.4],[.7,.7,0],[0,0,1],3.25,-30,205),.5);T.csp=cam(anel([37.1,-34.4,-42.6],[-.7,.7,0],[0,0,1],3.25,-150,60),.5);T.csl=cam(anel([38.4,-32.6,-41.6],[0,.87,.5],[1,0,0],2.95,-25,205),.5);T.cru=cam([[34.8,-32.2,-38.4],[35,-32,-42]],.55);T.amp=[[39,-28.2,-40.6],[38,-29.6,-41],[35.6,-33,-45]];
+ T.end=cam([[35.6,-32.2,-42.6],[34.4,-34.8,-41],[33.6,-36.2,-44]],.32,.6);
+ T.ome=[[[41.8,-26.6,-45.6],[3.1,5,5]],[[42.9,-28.6,-39.9],[2.9,5.3,2.9]],[[40.1,-29,-43.6],[1.9,1.7,1.4]],[[39.7,-31.6,-45.6],[1.2,1.8,1.5]],[[41.2,-25.6,-49.4],[2.5,3.8,2.4]]];
+ T.adi=cam([[43.6,-31,-39.4],[46,-37.4,-39.8]],2.1,3.6);
+ T.tub=cam([[40.4,-21.6,-46.4],[33.5,-14.4,-50],[27,-9,-54.5]],1.5,.6);T.tuc=cam([[27,-9,-54.5],[17,-2.6,-60],[10,.6,-62]],.5,.8);
+ T.ten=cam([[41,-25.2,-42.6],[37,-20.4,-43.6],[31,-13.4,-47.6]],.55,1);T.tet=cam([[41,-25.2,-42.6],[43.6,-25.6,-42.6]],.22);
+ T.eta=cam([[41,-34.2,-47.4],[40.6,-32,-44.6]],.8,.45);T.ett=cam([[40.6,-32,-44.6],[40.5,-29.2,-43.9]],.18);
+ T.mar=cam([[43.2,-26,-40.6],[44,-25.6,-42.9],[43.5,-24.7,-46.4]],.62,.42);T.cab=[[43.1,-25.9,-39.7],[1.25,1.35,1.4]];
+ T.big=cam([[43.1,-28.4,-40],[43.8,-32.6,-39.8]],1.15,.45);T.bco=[[43,-28.3,-39.9],[1.35,1.3,1.5]];T.blo=cam([[42.9,-28.7,-40.6],[42.3,-29,-43.2],[41.2,-28.9,-44]],.6,.36);
+ T.est=cam([[40.9,-28.9,-43.9],[40.3,-28.9,-43.8]],.45);T.cr1=cam([[40.3,-28.6,-43.8],[39.3,-27.7,-43.6],[38.2,-27.8,-43.4]],.2);T.cr2=cam([[40.3,-29.2,-43.8],[39.3,-30.1,-43.6],[38.2,-30,-43.4]],.2);
+ T.fac=cam([[20,-30.2,-41.4],[31.4,-27.6,-40.8],[34,-23.4,-39.6],[36,-21.9,-39.5],[38.2,-25.2,-41],[40.3,-30.8,-42.2],[42.4,-34,-46],[42.4,-34,-66]],.62,.85);
+ T.nco=cam([[20,-30,-43.6],[31,-27.6,-43.2]],.5);T.nvs=cam([[20,-32,-41.8],[31.2,-29.6,-41],[34.6,-30,-41.4]],.4);T.nvi=cam([[20,-32.2,-43.4],[31.2,-29.8,-43],[34.6,-30.4,-43.6]],.4);
+ T.aci=cam([[22,-24,-60],[21.6,-23,-54],[20,-19,-47],[12,-8,-42]],2.7);
+ T.sig=cam([[54,-39,-35],[48,-43,-46],[36,-48,-56]],4.2);return T})();
+const NT=(()=>{const n=[.74,.3,-.6],h=Math.hypot(...n);return n.map(v=>v/h)})(),CT=[44.9,-24.4,-46];
+function rocha(x,y,z){if(x<8||x>64||z>-28.5||z<-69||y>-9||y<-50)return false;const v=vn(x*.16,y*.16,z*.16),d=y+13+.62*x+.9*v;
+ if(x<49&&d>-4&&y<-9.5-.15*x+1.5*v+(z<-46?2:0)&&z<-30.8-.4*Math.max(0,d-4)+1.4*Math.exp(-((x-37)**2+(y+30)**2)/12)-.28*Math.max(0,24-x)+.5*v&&z>-52.5+1.6*v+.1*Math.abs(x-34))return dc(T0.aci,x,y,z)>-.0;
+ if(el(x,y,z,[50.5,-35.5,-49],[9.2+v,10.5+v,17.5])<1&&d>-4)return true;
+ return x<62&&dc(T0.eac,x,y,z)<(2.3+.7*v)*Math.sqrt(lisa(62.5,55,x))}
+const T0=TB;
+// alvéolos arejados da mastoide: células de tamanhos irregulares com septos finos
+const alv=(x,y,z,g)=>{const k=1/2.7,a=x*k,b=y*k,c=z*k,A=Math.floor(a),B=Math.floor(b),D2=Math.floor(c);let m=9,m2=9;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(let h=-1;h<2;h++){const q=(A+i&31)|((B+j&31)<<5)|((D2+h&31)<<10),d=Math.sqrt((A+i+.5+.45*RT[q]-a)**2+(B+j+.5+.45*RT[q+911&32767]-b)**2+(D2+h+.5+.45*RT[q+5077&32767]-c)**2);if(d<m){m2=m;m=d}else if(d<m2)m2=d}return (m2-m)*2.7/2<g};
+function dentro(x,y,z,m){// devolve o código do que está neste ponto do temporal, ou 0
+ const E=dc(TB.eac,x,y,z),px=(x-CT[0])*NT[0]+(y-CT[1])*NT[1]+(z-CT[2])*NT[2],tr=Math.sqrt(Math.max(0,(x-CT[0])**2+(y-CT[1])**2+(z-CT[2])**2-px*px)),h=px+1.5*Math.max(0,1-tr/4.7);
+ if(x>37&&x<48&&y<-20&&y>-37&&z>-51&&z<-36){if(el(x,y,z,...TB.cab)<1||dc(TB.mar,x,y,z)<m*.3)return C.mar;if(el(x,y,z,...TB.bco)<1||dc(TB.big,x,y,z)<0||dc(TB.blo,x,y,z)<m*.3)return C.big;if(Math.min(dc(TB.est,x,y,z),dc(TB.cr1,x,y,z),dc(TB.cr2,x,y,z))<m*.45||Math.abs(x-38.1)<.2+m*.2&&((y+28.9)/1.5)**2+((z+43.4)/.85)**2<1)return C.est;
+  if(tr<4.7&&Math.abs(h)<.12+m*.5)return C.mem;if(dc(TB.tet,x,y,z)<m*.3)return C.ten;if(dc(TB.ett,x,y,z)<m*.3)return C.eta}
+ if(E<-.55&&(x>47||h>0))return C.eac;if(E<0&&x>47)return C.eap;
+ if(x<47){if(dc(TB.fac,x,y,z)<0)return C.fac;if(dc(TB.nco,x,y,z)<0)return C.nco;if(Math.min(dc(TB.nvs,x,y,z),dc(TB.nvi,x,y,z))<0)return C.nve;if(dc(TB.mod,x,y,z)<0)return C.mod;if(Math.min(dc(TB.coc,x,y,z),dc(TB.gch,x,y,z))<0)return C.coc;if(dc(TB.gan,x,y,z)<0)return C.nco;if(dc(TB.cai,x,y,z)<0)return C.cai;
+  if(el(x,y,z,...TB.ves)<1)return C.ves;if(dc(TB.csa,x,y,z)<m*.2||dc(TB.cru,x,y,z)<m*.2||el(x,y,z,TB.amp[0],[.95,.95,.95])<1)return C.csa;if(dc(TB.csp,x,y,z)<m*.2||el(x,y,z,TB.amp[2],[.95,.95,.95])<1)return C.csp;if(dc(TB.csl,x,y,z)<m*.2||el(x,y,z,TB.amp[1],[.95,.95,.95])<1)return C.csl;if(dc(TB.end,x,y,z)<m*.1)return C.end;if(dc(TB.ten,x,y,z)<0)return C.ten;if(dc(TB.eta,x,y,z)<0)return C.eta}
+ for(const q of TB.ome)if(el(x,y,z,...q)<1)return C.ome;if(dc(TB.adi,x,y,z)<.25*vn(x*.8,y*.8,z*.8))return y<-34?C.mast:C.ome;const t=Math.min(dc(TB.tub,x,y,z),dc(TB.tuc,x,y,z));if(t<0)return C.tub;if(x<27.5&&t<1.5&&z<-54)return C.tuc;
+ if(dc(TB.aci,x,y,z)<-.6&&z<-41)return C.aci;
+ return 0}
+const lab=(x,y,z)=>x>46?9:Math.min(dc(TB.coc,x,y,z),dc(TB.cai,x,y,z)+1,(Math.sqrt(el(x,y,z,...TB.ves))-1)*2.2,dc(TB.csa,x,y,z),dc(TB.csp,x,y,z),dc(TB.csl,x,y,z));
+function detalha(R,ax,pos,fora){const OK=new Uint8Array(COD.length);for(const c of [C.mole,C.pele,C.diploe,C.m_cranio,C.m_calote,C.m_facecr,C.m_mastiga,C.muc,C.lcr,C.vaso,C.f_festil])if(c!=null)OK[c]=1;const m=PX;
+ if(ax=='z'&&(pos>-28||pos<-70)||ax=='y'&&(pos>-1||pos<-50)||ax=='x'&&(Math.abs(pos)<8||Math.abs(pos)>80))return;
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(fora[k]||!OK[R[k]])continue;const p=mmDe(ax,pos,i,j),x=Math.abs(p.x),y=p.y,z=p.z;if(x<8||x>80||y>2||y<-50||z>-28||z<-70)continue;const l=R[k];
+  if(l==C.vaso&&!(z<-40&&dc(TB.aci,x,y,z)<0))continue;const c=dentro(x,y,z,m);if(c){if(l==C.lcr&&c!=C.cai&&c!=C.fac&&c!=C.nco&&c!=C.nve)continue;if(l==C.pele&&c!=C.eac&&c!=C.eap)continue;R[k]=c;continue}
+  if(l==C.pele||l==C.lcr||l==C.vaso||l==C.muc||!rocha(x,y,z))continue;
+  const q=lab(x,y,z);if(q<1.5+.4*vn(x*.7,y*.7,z*.7)){R[k]=C.oti;continue}
+  // mastoide arejada, sem tocar no seio sigmoide nem no canal do facial
+  const e=el(x,y,z,[50,-35.5,-48.5],[7.6,9,15.2])+.22*vn(x*.3,y*.3,z*.3),r2=el(x,y,z,[44,-33,-38.5],[5.5,8,3.4]);if((e<1||r2<1)&&q>2&&dc(TB.sig,x,y,z)>-2.6&&dc(TB.fac,x,y,z)>1&&dc(TB.eac,x,y,z)>1.3&&dc(TB.adi,x,y,z)>.5&&rocha(x,y,z+.9)&&rocha(x,y-1.1,z)&&rocha(x,y+.9,z)){R[k]=alv(x,y,z,.2+.35*m)?C.m_cranio:C.mast}
+  else if(l==C.diploe&&(dc(TB.eac,x,y,z)<1.2||Math.min(...TB.ome.map(w=>(Math.sqrt(el(x,y,z,...w))-1)*3))<.8||dc(TB.fac,x,y,z)<.6||dc(TB.aci,x,y,z)<.7))R[k]=C.m_cranio}}
+// suturas da calote: coronal, sagital e lambdoide, com o traçado em ziguezague
+function sutura(p){const x=Math.abs(p.x),zz=1.5*vn(p.x*.5,p.y*.5,p.z*.5)+.6*vn(p.x*1.4,p.y*1.4,p.z*1.4);if(p.y>-70&&Math.abs(p.y-(12+.22*(p.z-60)+zz))<.38)return true;if(p.y<8&&p.y>-88&&p.z>20&&Math.abs(p.x+zz)<.38)return true;return p.y<-55&&Math.abs((p.y+88)-(x*.62)+(p.z-22)*-.28+zz)<.42}
 // ---------- o mapa de tecidos de uma fatia
 function fatia(ax,pos,les,lado){const L=new Uint8Array(N*N),n=N*N,S=lado=='E'?-1:1;let bar=new Uint8Array(n);const temCab=!!D.pele;
  if(temCab){corta('pele',ax,pos,i=>{bar[i]=1;L[i]=C.pele},1);elipse(ax,pos,[32,55,-30],[12.6,12.6,12.6],1,i=>{bar[i]=1})}
  // fora da cabeça: enche a partir de cima e dos lados
  const fora=new Uint8Array(n);if(temCab){const dl=dist(neg(bar)),pil=[];const mete=i=>{if(!fora[i]&&dl[i]*ESC>1.5){fora[i]=1;pil.push(i)}};for(let i=0;i<N;i++){mete(i);mete(i*N);mete(i*N+N-1)}while(pil.length){const i=pil.pop(),x=i%N;if(x)mete(i-1);if(x<N-1)mete(i+1);if(i>=N)mete(i-N);if(i<n-N)mete(i+N)}
-  const df=dist(neg(fora));for(let i=0;i<n;i++)if(!bar[i]&&df[i]*ESC<2.6&&!fora[i])fora[i]=1;const db=dist(neg(fora));for(let i=0;i<n;i++)if(!fora[i])L[i]=db[i]*PX<1.6?C.pele:C.mole}
+  let fr=[];for(let i=0;i<n;i++)if(fora[i])fr.push(i);for(let v=Math.ceil(2.6/ESC);v--;){const g=[];for(const i of fr)for(const q of [i-1,i+1,i-N,i+N])if(q>=0&&q<n&&!fora[q]&&!bar[q]){fora[q]=1;g.push(q)}fr=g}const db=dist(neg(fora));for(let i=0;i<n;i++)if(!fora[i])L[i]=db[i]*PX<1.6?C.pele:C.mole}
  for(const [m] of MAL)if(D[m]){const c=C['m_'+m];corta(m,ax,pos,i=>{L[i]=c})}
  const cerebro=VOL.cerebro,cb=VOL.cerebelo;
  // fecha a falha do corte da calote; díploe: miolo dos ossos espessos
  const os=new Uint8Array(n),ehO=COD.map(c=>c.t=='osso');for(let i=0;i<n;i++)os[i]=ehO[L[i]]?1:0;if(D.dura){const Du=new Uint8Array(n),I=new Uint8Array(n),pil=[],em=k=>mmDe(ax,pos,k%N,k/N|0).z>-13;corta('dura',ax,pos,i=>{Du[i]=1},1);const Ce=new Uint8Array(n).fill(1);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,p=mmDe(ax,pos,i,j);if(p.z>-20&&Math.abs(p.x)<78&&p.y<76&&p.y>-114&&lerV(cerebro,Math.abs(p.x),p.y,p.z)[0]<=0){Ce[k]=0;if(p.z>-11&&!Du[k]&&!os[k]){I[k]=1;pil.push(k)}}}const dC=dist(Ce);while(pil.length){const k=pil.pop();for(const q of [k-1,k+1,k-N,k+N])if(q>=0&&q<n&&!I[q]&&!Du[q]&&!fora[q]&&!os[q]&&dC[q]*PX<5.5&&em(q)){I[q]=1;pil.push(q)}}
-  for(let i=0;i<n;i++)I[i]=I[i]||Du[i]?0:1;const di=dist(I),R=new Uint8Array(n);for(let k=0;k<n;k++)if(fora[k])for(const q of [k-1,k+1,k-N,k+N])if(q>=0&&q<n&&!fora[q]&&!R[q]){R[q]=1;pil.push(q)}while(pil.length){const k=pil.pop();for(const q of [k-1,k+1,k-N,k+N])if(q>=0&&q<n&&!R[q]&&!fora[q]&&!os[q]&&I[q]){R[q]=1;pil.push(q)}}for(let k=0;k<n;k++)if(R[k]&&I[k]&&!os[k]&&!fora[k]&&L[k]!=C.pele&&di[k]*PX<5&&mmDe(ax,pos,k%N,k/N|0).z>-9){os[k]=1;L[k]=C.m_calote}}const dO=dist(os);for(let i=0;i<n;i++)if(os[i]&&dO[i]*PX>1.25)L[i]=C.diploe;
+  for(let i=0;i<n;i++)I[i]=I[i]||Du[i]?0:1;const di=dist(I),R=new Uint8Array(n);for(let k=0;k<n;k++)if(fora[k])for(const q of [k-1,k+1,k-N,k+N])if(q>=0&&q<n&&!fora[q]&&!R[q]){R[q]=1;pil.push(q)}while(pil.length){const k=pil.pop();for(const q of [k-1,k+1,k-N,k+N])if(q>=0&&q<n&&!R[q]&&!fora[q]&&!os[q]&&I[q]){R[q]=1;pil.push(q)}}for(let k=0;k<n;k++)if(R[k]&&I[k]&&!os[k]&&!fora[k]&&L[k]!=C.pele&&di[k]*PX<5&&mmDe(ax,pos,k%N,k/N|0).z>-9){os[k]=1;L[k]=C.m_calote}}const RC=new Uint8Array(n);if(temCab)for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(fora[k])continue;const p=mmDe(ax,pos,i,j);if(L[k]!=C.pele&&rocha(Math.abs(p.x),p.y,p.z)){RC[k]=1;os[k]=1;L[k]=C.m_cranio}}
+ const dO=dist(os);for(let i=0;i<n;i++)if(os[i]&&dO[i]*PX>1.05)L[i]=C.diploe;
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(!os[k]||RC[k])continue;const p=mmDe(ax,pos,i,j);if(p.z>-26&&L[k]!=C.m_facecr&&sutura(p)){L[k]=C.sut}}
+ for(const b of FOR){const c=b.p||b.c,v=/^(foval|fesp|festil)$/.test(b.id),q=Math.max(...b.r);elipse(ax,pos,c,v?[q*.85,q*1.05,6]:[q*.85,6,q*.85],1,i=>{if(os[i])L[i]=C['f_'+b.id]})}
  if(temCab)AR.forEach((a,q)=>elipse(ax,pos,a[1],a[2],a[1][0]!=0,i=>{if(fora[i])return;const p=mmDe(ax,pos,i%N,i/N|0),x=Math.abs(p.x);if(q==7){L[i]=Math.abs(vn(p.x*.34,p.y*.34,p.z*.34))<.16?C.m_cranio:C['a7'];return}const e=Math.sqrt(((x-a[1][0])/a[2][0])**2+((p.y-a[1][1])/a[2][1])**2+((p.z-a[1][2])/a[2][2])**2)+.13*vn(p.x*.16,p.y*.16,p.z*.16);if(q==3&&Math.abs(vn(p.x*.3,p.y*.21,p.z*.3))<.13){L[i]=C.m_facecr;return}if(e>1)return;const co=q==4&&x>1.7&&Math.hypot((x-4.8)/2.6,(((p.z+66)%11+11)%11-5.5)/3.6)<1&&p.y>24&&p.y<64;L[i]=co||(q==4&&x<.8)||(1-e)*Math.min(...a[2])<.7?C.muc:C['a'+q]}));
  elipse(ax,pos,[32,55,-30],[12,12,12],1,i=>{L[i]=C.escl});elipse(ax,pos,[32,55,-30],[11,11,11],1,i=>{L[i]=C.olho});elipse(ax,pos,[32,62.6,-30],[4.6,2,4.6],1,i=>{L[i]=C.lente});
  for(const t of TUBOS)if(t.id=='II')tubo(ax,pos,t,1.8,i=>{L[i]=C.nervo});else if(/^(rs|ri|rm|rl|os|oi|eps)$/.test(t.id))tubo(ax,pos,t,t.r*.9,i=>{if(L[i]==C.mole)L[i]=C.orb});
@@ -64,10 +129,9 @@ function fatia(ax,pos,les,lado){const L=new Uint8Array(N*N),n=N*N,S=lado=='E'?-1
  for(const [m] of ENC){const c=C['m_'+m],du=c==C.m_foice||c==C.m_tenda;corta(m,ax,pos,i=>{if(du&&E[i])return;L[i]=E[i]=c;dent[i]=1})}
  for(const t of TUBOS){if(VASOS.test(t.id))tubo(ax,pos,t,t.r*.9,i=>{L[i]=C.vaso});if(SEIOS.test(t.id))tubo(ax,pos,t,t.r*1.1,i=>{L[i]=C.seio;dent[i]=1})}
  elipse(ax,pos,[21,-41,9],[4.2,9,8],1,i=>{if(L[i]==C.m_vlat){const p=mmDe(ax,pos,i%N,i/N|0);if(vn(p.x*.42,p.y*.42,p.z*.42)>-.12)L[i]=C.plexo}});
- const Q=molda(L,ax,pos,E,dent);let R=Q.L;if(les)R=lesao(R,ax,pos,les,S,dent,Q.ds);
+ const Q=molda(L,ax,pos,E,dent);let R=Q.L;if(temCab)detalha(R,ax,pos,fora);if(les)R=lesao(R,ax,pos,les,S,dent,Q.ds);
  // texturas e distâncias que servem para todas as técnicas
- const n1=new Float32Array(n),n2=new Float32Array(n),n3=new Float32Array(n),V=new Uint8Array(n);let tv=0;for(let i=0;i<n;i++)if(R[i]==C.m_vlat||R[i]==C.plexo){V[i]=1;tv=1}
- for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(fora[k])continue;const {x,y,z}=mmDe(ax,pos,i,j);n1[k]=.65*vn(x*.055,y*.055,z*.055+7)+.35*vn(x*.15,y*.15,z*.15);n2[k]=.6*vn(x*.42,y*.42,z*.42)+.4*vn(x*.95,y*.95,z*.95);const l=R[k];if(l==C.mole||l==C.m_mastiga||l==C.m_mimica||l==C.m_lingua)n3[k]=z>-52&&y>18&&Math.abs(x)>14&&Math.abs(x)<50?-1:.6*vn(x*.11,y*.11+z*.05,z*.05)+.4*vn(x*.38,y*.34,z*.12)}
+ const {n1,n2,n3,V,tv}=grao(R,ax,pos,fora);
  return {L:R,L0:L,src:Q.src,ds:Q.ds,dv:tv?dist(neg(V)):null,df:dist(neg(fora)),n1,n2,n3,ax,pos,les,S}}
 // ruído a três dimensões, igual de fatia para fatia
 const RT=new Float32Array(32768);{let q=77;for(let i=0;i<32768;i++)RT[i]=((q=q*16807%2147483647)/2147483647)*2-1}
@@ -106,7 +170,7 @@ function pinta(F,seq,img,marca){const col=SEQ[seq][1],T=COD.map(c=>TEC[c.t][col]
  // ruído com grão de cerca de 1 mm, como o de um exame
  if(!rui){rui=new Float32Array(65536);let s=9;const r=()=>(s=(s*16807)%2147483647)/2147483647,a=rui.map(()=>Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(6.2832*r()));for(let i=0;i<65536;i++){let q=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)q+=a[(i&255)+u&255|(((i>>8)+v&255)<<8)]*(u?1:2)*(v?1:2);rui[i]=q/6}}
  for(let i=0;i<n;i++){const l=L[i];let v=T[l];const a=n1[i],b=n2[i],A=tc?40:v;switch(CL[l]){
-  case 1:{const f=df[i]*PX,m=.75*lisa(3.5,8,f)*lisa(-.04,.24,n3[i]);v+=(mus-v)*m;v-=(tc?25:.16*v)*Math.max(0,1-Math.abs(b)*7);v+=A*.10*a;break}
+  case 1:{const f=df[i]*PX,m=.75*lisa(3.5,8,f)*lisa(-.04,.24,n3[i]);v+=(mus-v)*m;v-=(tc?25:.16*v)*Math.max(0,1-Math.abs(b)*7)*(o.base?.35:1);v+=A*.10*a;break}
   case 2:v+=(gor-v)*.45*lisa(.22,.6,b+.25*n3[i])+A*.07*b;break;
   case 3:v*=1+.07*b;break;case 4:v+=(b>0?(oss-v)*.55:(gor-v)*.4)*Math.min(1,Math.abs(b)*2.2);break;
   case 5:v+=A*(.045*a+.05*b);break;case 6:v+=A*(.05*a+.035*b);if(seq=='fl'&&dv){const d=dv[i]*PX;if(d<16)v+=24*Math.exp(-d/1.5)*(1+a)+(F.les=='hid'?95*Math.exp(-d/3.6)*(1+.5*a):0)}break;
@@ -136,10 +200,25 @@ function toca(F,i,j){if(i<0||j<0||i>=N||j>=N)return null;const kO=F.src[j*N+i],p
 function near(m,p){const g=geo(m),s=D[m].m&&p.x<0?-1:1;let b=1e9;for(let i=0;i<g.N;i++){const d=(-10*g.P[3*i]*s-p.x)**2+(10*g.P[3*i+2]-p.y)**2+(10*g.P[3*i+1]-p.z)**2;if(d<b)b=d}return b}
 // píxeis de uma estrutura nesta fatia, para a acender
 function marca(F,id){let M=new Uint8Array(N*N),q=0,vir=false;const poe=i=>{if(!M[i]){M[i]=1;q++}};let m=[...ENC,...MAL].map(e=>e[0]).find(e=>D[e]&&(e==id||D[e].g&&D[e].g.includes(id)))||['cortex','insula','cerebelo'].find(e=>D[e].g.includes(id));
- if(id=='branca'||id=='cbranca'||id=='pele'){const c=C[{branca:'br',cbranca:'brc',pele:'pele'}[id]];F.L.forEach((l,i)=>{if(l==c)poe(i)})}
+ if(/^(a[A-Z]|fcai|foval|fesp|fred|ffos|fotico|festil)/.test(id))F.L.forEach((l,i)=>{if(COD[l].n==id)poe(i)});
+ else if(id=='branca'||id=='cbranca'||id=='pele'){const c=C[{branca:'br',cbranca:'brc',pele:'pele'}[id]];F.L.forEach((l,i)=>{if(l==c)poe(i)})}
  else if(m){const g=geo(m),cort=m=='cortex'||m=='insula'||m=='cerebelo',c=cort?(m=='cerebelo'?C.czc:C.cz):C['m_'+m];if(!g.r||id==m)F.L.forEach((l,i)=>{if(l==c)poe(i)});else{vir=true;const k=g.regs.indexOf(id),e=eixo[F.ax],R=cort?2.7:3.4;for(const s of D[m].m?[1,-1]:[1])for(let i=0;i<g.N;i++){if(g.r[i]!=k)continue;const v={x:-10*g.P[3*i]*s,y:10*g.P[3*i+2],z:10*g.P[3*i+1]},d=v[F.ax]-F.pos;if(Math.abs(d)>R)continue;elipse(F.ax,F.pos,[v.x,v.y,v.z],[R,R,R],0,i2=>{const l=F.L0[i2];if(l==c||!cort&&ehOs(l)&&ehOs(c))poe(i2)})}}}
  else for(const t of TUBOS)if(t.id==id){vir=true;tubo(F.ax,F.pos,t,Math.max(t.r*1.2,.8),poe)}
  if(vir&&q){const O=M;M=new Uint8Array(N*N);for(let i=0;i<O.length;i++)M[i]=O[F.src[i]]&&(F.L[i]!=C.lcr||F.L0[F.src[i]]==C.lcr)?1:0}
  if(!q&&(id=='olho'))F.L.forEach((l,i)=>{if(l==C.olho||l==C.escl)poe(i)});return q?M:null}
 const ehOs=l=>COD[l].t=='osso'||COD[l].t=='diploe';
-return {N,MM,PX,SEQ,LES,fatia,pinta,toca,marca,pxDe,mmDe,TEC,C}};
+const API={N,MM,PX,SEQ,LES,fatia,pinta,toca,marca,pxDe,mmDe,TEC,C};if(!o.base)return API;
+// ---------- janela ampliada: os tecidos vêm da fatia inteira, com contornos alisados, e o osso temporal é recalculado com o detalhe todo
+const B=o.base;API.base=B;API.ids=F=>{const q=new Uint32Array(COD.length),I=[];for(const l of F.L)q[l]++;COD.forEach((c,i)=>{if(q[i]>25&&ORE.test(c.n)&&!I.includes(c.n))I.push(c.n)});return I};
+API.fatia=(ax,pos,les,lado,Fb)=>{const F=Fb||B.fatia(ax,pos,les,lado),n=N*N,L=new Uint8Array(n),b0=B.pxDe(ax,mmDe(ax,pos,0,0)),k0=PX/B.PX,ds=new Float32Array(n),df=new Float32Array(n),fora=new Uint8Array(n),W=new Float32Array(COD.length),BN=B.N,PI=new Int32Array(n);
+ const sp=t=>[(1-t)**3/6,(3*t*t*t-6*t*t+4)/6,(-3*t*t*t+3*t*t+3*t+1)/6,t*t*t/6],cl=v=>v<0?0:v>=BN?BN-1:v,XS=Array.from({length:N},(_,i)=>{const u=b0[0]+i*k0,a=Math.floor(u);return [a,sp(u-a),cl(Math.round(u))]});
+ for(let j=0;j<N;j++){const v=b0[1]+j*k0,c=Math.floor(v),wy=sp(v-c),jr=cl(Math.round(v));for(let i=0;i<N;i++){const [a,wx,ir]=XS[i],k=j*N+i,q=jr*BN+ir;PI[k]=q;const l0=F.L[cl(c)*BN+cl(a)];if(l0==F.L[cl(c+1)*BN+cl(a+1)]&&l0==F.L[cl(c-1)*BN+cl(a-1)]&&l0==F.L[cl(c+2)*BN+cl(a+2)]&&l0==F.L[cl(c+2)*BN+cl(a-1)]&&l0==F.L[cl(c-1)*BN+cl(a+2)])L[k]=l0;else{let m=0,b=0;const T=[];for(let h=0;h<4;h++)for(let g=0;g<4;g++){const l=F.L[cl(c-1+h)*BN+cl(a-1+g)];if(!W[l])T.push(l);W[l]+=wx[g]*wy[h]+1e-9}for(const l of T){if(W[l]>m){m=W[l];b=l}W[l]=0}L[k]=b}
+  ds[k]=F.ds[q]/k0;df[k]=F.df[q]/k0;if(L[k]==C.fora)fora[k]=1}}
+ // o temporal volta a osso simples antes de ser redesenhado
+ const T1=new Uint8Array(COD.length);for(const c of ['ome','mast','tub','coc','mod','ves','csa','csp','csl','cai','fac','nco','nve','mar','big','est','mem','ten','eta','end','oti','eac','eap','tuc','aci'])T1[C[c]]=1;
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(fora[k])continue;const p=mmDe(ax,pos,i,j),x=Math.abs(p.x);if(T1[L[k]])L[k]=L[k]==C.cai||L[k]==C.nco||L[k]==C.nve?(rocha(x,p.y,p.z)?C.diploe:C.lcr):rocha(x,p.y,p.z)?C.diploe:C.mole;else if(L[k]==C.m_cranio&&rocha(x,p.y,p.z)&&rocha(x+.8,p.y,p.z)&&rocha(x-.8,p.y,p.z)&&rocha(x,p.y+.8,p.z)&&rocha(x,p.y-.8,p.z)&&rocha(x,p.y,p.z+.8))L[k]=C.diploe}
+ detalha(L,ax,pos,fora);const {n1,n2,n3}=grao(L,ax,pos,fora);return {L,L0:L,src:null,ds,dv:null,df,n1,n2,n3,ax,pos,les,S:F.S,Fb:F,PI}};
+const ORE=/^(a[A-Z]|fcai)/;
+API.toca=(F,i,j)=>{if(i<0||j<0||i>=N||j>=N)return null;const c=COD[F.L[j*N+i]],p=mmDe(F.ax,F.pos,i,j);if(ORE.test(c.n)||c.t=='otic')return {id:c.n||null,nome:c.nome||TEC[c.t][0],p,lado:p.x>=0?'D':'E',cod:F.L[j*N+i]};const q=F.PI[j*N+i];return B.toca(F.Fb,q%B.N,q/B.N|0)};
+API.marca=(F,id)=>{const M=new Uint8Array(N*N);let q=0;if(ORE.test(id)){for(let i=0;i<M.length;i++)if(COD[F.L[i]].n==id){M[i]=1;q++}return q?M:null}const m=B.marca(F.Fb,id);if(!m)return null;for(let i=0;i<M.length;i++)M[i]=m[F.PI[i]];return M};
+return API};

@@ -240,3 +240,4 @@ body.visita.comimg #passo{display:grid}
 .akq{border-bottom:1px solid var(--line);padding:2px 0;overflow-wrap:anywhere}.akq summary{cursor:pointer;min-height:44px;padding:10px 0;line-height:1.35}.akq summary small{color:var(--mut)}.akq img,.akc img{display:block;max-width:min(100%,260px);border-radius:14px;margin:6px 0}.akq.fora summary{opacity:.55;text-decoration:line-through}.akm{font-size:13px;font-weight:700;color:var(--azul)}
 .akc{background:var(--soft);border-radius:18px;padding:18px 20px;margin:12px 0;font-size:17px;line-height:1.5;overflow-wrap:anywhere}.akc hr{border:0;border-top:1px solid var(--line);margin:14px 0}.akr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.akr .b{margin:0;padding:6px}
 @media(min-width:761px){#menu ul:has([data-menu=ank]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ops.chips{display:flex;flex-wrap:wrap;gap:8px}.ops.chips button{min-height:44px;padding:8px 14px}
