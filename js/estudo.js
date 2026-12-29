@@ -20,7 +20,7 @@ function pBib(){const F=U().FAV,R=U().REC,G=new Map();for(const i of F){const t=
 let maisR=false;
 
 // ---------- vistas 3D
-const NOMOD={enc:'Encéfalo',dis:'Dissecação',tc:'Tronco cerebral',vias:'Vias da medula',pares:'Pares cranianos',fib:'Fibras brancas',otica:'Via ótica',olho:'Olho',ouv:'Ouvido',nas:'Nariz e faringe',lar:'Laringe',boc:'Cavidade oral',pes:'Pescoço',clin:'Clínica',img:'RM e TAC',vis:'Visita guiada'};
+const NOMOD={enc:'Encéfalo',dis:'Dissecação',tc:'Tronco cerebral',vias:'Vias da medula',pares:'Pares cranianos',fib:'Fibras brancas',otica:'Via ótica',olho:'Olho',ouv:'Ouvido',nas:'Nariz e faringe',lar:'Laringe',boc:'Cavidade oral',pes:'Pescoço',ppt:'Fossa pterigopalatina',mst:'Mastigação e ATM',clin:'Clínica',img:'RM e TAC',vis:'Visita guiada'};
 let anula=null;
 function pVis(){const L=BIB.vistas();return topo('vistas','Vistas 3D guardadas','Voltas ao mesmo sítio, com a mesma câmara e as mesmas peças isoladas ou escondidas.')+
  (anula?`<p class="anu" role="status">Apagaste “${esc(anula.v.n)}”. <button type="button" class="lk" data-e="anula">Anular</button></p>`:'')+

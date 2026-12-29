@@ -1,6 +1,6 @@
 // Guarda a página no navegador para abrir sem internet depois da primeira visita.
 // Com internet, usa sempre a versão mais recente do site.
-const CACHE='neuro3d-v23';
+const CACHE='neuro3d-v26';
 const FICHEIROS=[
   './',
   'icone.svg',
@@ -18,7 +18,7 @@ const FICHEIROS=[
   'js/nariz-fichas.js',
   'js/laringe-fichas.js',
   'js/boca-fichas.js',
-  'js/pescoco-fichas.js',
+  'js/pescoco-fichas.js','js/pterigopalatina-fichas.js','js/mastigacao-fichas.js',
   'js/malha.js',
   'js/efeitos.js',
   'js/imagem.js',
@@ -27,7 +27,7 @@ const FICHEIROS=[
   'js/nariz.js',
   'js/laringe.js',
   'js/boca.js',
-  'js/pescoco.js',
+  'js/pescoco.js','js/pterigopalatina.js','js/mastigacao.js',
   'js/clinica.js',
   'js/latim.js',
   'js/visitas.js',

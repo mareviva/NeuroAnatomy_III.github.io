@@ -1,8 +1,8 @@
 # NeuroAnatomy 3
 
-Versão 1.0
+Versão 2.0
 
-Modelo 3D interativo para estudar neuroanatomia no navegador, em português de Portugal: cabeça para dissecar por camadas, vias da medula, tronco cerebral, pares cranianos, fibras brancas, encéfalo, via ótica, olho, ouvido, nariz, faringe, laringe, cavidade oral e pescoço. Tem RM e TAC simuladas, artérias e AVC, percurso do LCR, reflexos passo a passo, casos clínicos, exame dos pares cranianos, quiz com revisão espaçada e simulação de exame. Na aba Anki crias cartões a partir do modelo, exportas para o Anki ou revês na própria página. A página abre num menu inicial. O separador Hoje mostra o que fazer hoje e o teu progresso.
+Modelo 3D interativo para estudar neuroanatomia no navegador, em português de Portugal: cabeça para dissecar por camadas, vias da medula, tronco cerebral, pares cranianos, fibras brancas, encéfalo, via ótica, olho, ouvido, nariz, faringe, laringe, cavidade oral, pescoço, fossa pterigopalatina, músculos mastigadores e ATM. Tem RM e TAC simuladas, artérias e AVC, percurso do LCR, reflexos passo a passo, casos clínicos, exame dos pares cranianos, quiz com revisão espaçada e simulação de exame. Na aba Anki crias cartões a partir do modelo, exportas para o Anki ou revês na própria página. A página abre num menu inicial. O separador Hoje mostra o que fazer hoje e o teu progresso.
 
 As formas são esquemáticas e geradas por código. Servem para perceber posições e percursos, não para medir nem para uso clínico.
 
@@ -51,8 +51,8 @@ O endereço muda com o que estás a ver, por exemplo `#vias:per:cel` ou `#pares:
 | `js/materia.js`, `aspeto.js` | tecidos, texturas e relevo fino |
 | `js/realista.js` | modo realista |
 | `js/dados1.js` a `dados3.js`, `cabeca.js` | fichas das estruturas |
-| `js/formas.js`, `ouvido.js`, `nariz.js`, `laringe.js`, `boca.js`, `pescoco.js` | ouvido, nariz, faringe, laringe, cavidade oral e pescoço, e os ajudantes que os desenham |
-| `js/nariz-fichas.js`, `laringe-fichas.js`, `boca-fichas.js`, `pescoco-fichas.js` | fichas do nariz, da faringe, da laringe, da boca e do pescoço |
+| `js/formas.js`, `ouvido.js`, `nariz.js`, `laringe.js`, `boca.js`, `pescoco.js`, `pterigopalatina.js`, `mastigacao.js` | ouvido, nariz, faringe, laringe, cavidade oral, pescoço, fossa pterigopalatina e mastigação com a ATM, e os ajudantes que os desenham |
+| `js/nariz-fichas.js`, `laringe-fichas.js`, `boca-fichas.js`, `pescoco-fichas.js`, `pterigopalatina-fichas.js`, `mastigacao-fichas.js` | fichas do nariz, da faringe, da laringe, da boca, do pescoço, da fossa pterigopalatina e da mastigação |
 | `js/latim.js` | nomes em latim da Terminologia Anatomica |
 | `js/vias.js`, `tronco.js` | vias, lesões e cortes do tronco |
 | `js/geo.js`, `geo2.js` | nervos, vasos, núcleos e vistas |

@@ -1,8 +1,8 @@
 // VISITAS GUIADAS: uma por aula. Um endereço (com ":" ou de um separador) muda a vista; os nomes a seguir são estruturas.
 // "vias:per:dcml#1" abre no passo 2. O texto vem das fichas e dos passos da app, que já estão conferidos com as aulas.
 const VISITAS={
-T00:'dis:1 frontalm orbolho orboca bucin VIIr dis:2 temporalm mastig ptmed ptlat img:z,14,tc img:z,14,t1 img:z,14,t2',
-T01:'dis:2 ecm digast milohi pes:l pEsh omoh pes:t pTca pTsm pTsn pTpo pes:v pAcc vji pAts pGjd pes:c pFsp pFme pFpr pBca pEvi pEca pEcp pes:s pFal pErf pEda pEse dis:3 ofront opariet otemp enc:for ffos fred foval fesp fjug fmag',
+T00:'dis:1 frontalm orbolho orboca bucin VIIr mst temporalm mastig mLtm mst:f ptlat ptmed mst:i mCor mCon mFma mst:n mNma mNtp mNbu mNat mst:a mAai mst:c mFmn mTub mDis mCsu mCin mst:o mDis img:z,14,tc img:z,14,t1 img:z,14,t2',
+T01:'dis:2 ecm digast milohi pes:l pEsh omoh pes:t pTca pTsm pTsn pTpo pes:v pAcc vji pAts pGjd pes:c pFsp pFme pFpr pBca pEvi pEca pEcp pes:x pSmf pSpf pSmt pSpa pSbu pes:k pSsm pSsl pes:s pFal pErf pEda pEse ppt:p qFos qFpm qFoi qCpt qCpa ppt:n qNcp qNio ppt:a qApd dis:3 ofront opariet otemp enc:for ffos fred foval fesp fjug fmag',
 T02:'enc:art aci vert acoa clin:avc:acaD clin:avc:acmD clin:avc:acpD clin:avc:corD clin:avc:picaD clin:avc:espD enc:vei sss scav',
 T03:'enc:men dura foice tenda enc:hem hepid hsubd clin:lcr:0 clin:lcr:1 clin:lcr:3 clin:lcr:5 clin:lcr:6 clin:lcr:7 clin:lcr:aqu',
 T04:'enc:giros pre pos gfiop gfitri smg ang gts para cun fus enc:sulcos sCen sLat sCal enc:func ba22',

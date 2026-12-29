@@ -49,14 +49,14 @@ lis.addEventListener('keydown',e=>{const q=e.target.closest('[data-no]');if(!q)r
 $('#arvF').oninput=e=>{filtro=e.target.value;foco=null;poeArv()};
 
 // ---------- isolar, transparência e enquadrar
-const NOISO=/^(enc|dis|fib|pares|otica|tc|tcc|olho|ouv|nas|lar|boc|pes)$/,podeVer=()=>NOISO.test(est.modo)&&!est.quiz&&!est.mat&&!est.ank&&!est.ini,podeIso=()=>est.sel&&podeVer();
+const NOISO=/^(enc|dis|fib|pares|otica|tc|tcc|olho|ouv|nas|lar|boc|pes|ppt|mst)$/,podeVer=()=>NOISO.test(est.modo)&&!est.quiz&&!est.mat&&!est.ank&&!est.ini,podeIso=()=>est.sel&&podeVer();
 const LADO=/^(enc|dis|fib|pares|otica|tc)$/,naCena=()=>N.SEN[est.modo]?new Set(N.SEN[est.modo].p.map(p=>p.id)):null;
 let _pec=null;const pecIds=()=>{if(!_pec||_pec.n!=N.PEC.length){_pec=new Set(N.PEC.flatMap(p=>p.ids||[p.id]));_pec.n=N.PEC.length}return _pec};
 function refaz(){if(N.SEN[est.modo])N.senPinta();else{for(const p of N.PEC)if(p.e&&p.m)p.m.visible=true;const s=est.foco;est.foco=!!(est.sel||est.gr);for(const p of N.PEC)if(p.e&&p.m)N.pinta(p);est.foco=s||est.foco;N.tampas()}N.suja()}
 const depois=()=>{N.etqVista();poeDock();poeArv();poeCam()};
 function caixa(id){const Q=new Set([].concat(id)),b=new THREE.Box3(),v=new THREE.Vector3();const S=N.SEN[est.modo];if(S&&S.p){for(const p of S.p)if(Q.has(p.id)){p.m.updateMatrixWorld();b.expandByObject(p.m)}return b.isEmpty()?null:b}
  const L=N.PEC.filter(p=>p.e==1&&p.m&&(p.ids?p.at&&p.at.l.some(i=>Q.has(i)):Q.has(p.id))),D=L.filter(p=>p.lado!='E'),U=Q.size>1||est.um=='E'||!D.length?L:D;for(const p of U){const P=p.m.geometry.attributes.position.array,sx=p.m.scale.x,K=p.ids?p.at.l.map(i=>Q.has(i)):null,A=p.ids?p.at.a:null,m=A?A.length:P.length/3;for(let i=0;i<m;i++)if(!A||K[A[i]])b.expandByPoint(v.set(P[3*i]*sx,P[3*i+1],P[3*i+2]).add(p.m.position))}return b.isEmpty()?null:b}
-function enquadra(id,ctx){const b=caixa(id);if(!b)return;const um=typeof id=='string',c=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length()/2,h=N.cam.fov*Math.PI/360;let d=N.cam.position.clone().sub(N.ctl.target);const q=um&&N.ancora&&!N.SEN[est.modo]?N.ancora(id,est.um||'D'):null;if(q&&q.n){d=q.n.clone();d.y+=.12}N.vaiCam(c,d,Math.max(ctx?27:3.4,r/Math.sin(h)*(ctx?1.9:1.25)*Math.max(1,1/N.cam.aspect)))}
+function enquadra(id,ctx){const b=caixa(id);if(!b)return;const um=typeof id=='string',c=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length()/2,h=N.cam.fov*Math.PI/360;let d=N.rumo()||N.cam.position.clone().sub(N.ctl.target);const q=um&&N.ancora&&!N.SEN[est.modo]?N.ancora(id,est.um||'D'):null;if(q&&q.n){d=q.n.clone();d.y+=.12}N.vaiCam(c,d,Math.max(ctx?27:3.4,r/Math.sin(h)*(ctx?1.9:1.25)*Math.max(1,1/N.cam.aspect)))}
 // alvo do dock: a estrutura escolhida ou, sem ela, o ramo da árvore escolhido
 const alvo=()=>est.sel?{n:nome(est.sel),L:[est.sel]}:est.gr?{n:NO[est.gr].n,L:idsDe(NO[est.gr]),g:1}:null;
 function isola(){if(est.iso){const L=alvo();N.soltaIso();refaz();if(L)enquadra(est.sel||L.L,!!est.sel)}else{const a=alvo();est.iso=new Set(a.L);est.isoN=a.n;refaz();enquadra(est.sel||a.L)}depois()}
@@ -125,7 +125,7 @@ const RT={};function relT(id){if(RT[id])return RT[id];const G=[],v=new Set([id])
 const irmas=id=>DONO[id]?DONO[id].ids.filter(i=>i!=id):[];
 const chips=(L,a='st')=>`<div class="chs">${L.map(i=>`<button type="button" class="ch" data-${a}="${i}"><i class="pip" style="background:${ENT[i].c}"></i>${esc(nome(i))}</button>`).join('')}</div>`;
 const TEMK=N.TEMAS.filter(t=>!/^(txt|img)$/.test(t[2])&&t[0]!='tcc').sort((a,b)=>(a[0]=='dis')-(b[0]=='dis')),PO={}; // a dissecação fica para o fim: as outras vistas mostram melhor cada peça
-function temaDe(id){if(/^o[A-Z]/.test(id))return 'olho';if(/^a[A-Z]/.test(id))return 'ouv';if(/^f[A-Z]/.test(id))return 'nas';if(/^g[A-Z]/.test(id))return 'lar';if(/^b[A-Z]/.test(id))return 'boc';if(/^p[A-Z]/.test(id))return 'pes';for(const [k] of TEMK){if(k=='olho'||k=='ouv'||k=='nas'||k=='lar'||k=='boc'||k=='pes'||k=='dis'&&!N.cabOk)continue;const p=PO[k]||N.poolDe(k);if(k!='dis')PO[k]=p;if(p.includes(id))return k}return null}
+function temaDe(id){if(/^o[A-Z]/.test(id))return 'olho';if(/^a[A-Z]/.test(id))return 'ouv';if(/^f[A-Z]/.test(id))return 'nas';if(/^g[A-Z]/.test(id))return 'lar';if(/^b[A-Z]/.test(id))return 'boc';if(/^p[A-Z]/.test(id))return 'pes';if(/^q[A-Z]/.test(id))return 'ppt';if(/^m[A-Z]/.test(id))return 'mst';for(const [k] of TEMK){if(k=='olho'||k=='ouv'||k=='nas'||k=='lar'||k=='boc'||k=='pes'||k=='ppt'||k=='mst'||k=='dis'&&!N.cabOk)continue;const p=PO[k]||N.poolDe(k);if(k!='dis')PO[k]=p;if(p.includes(id))return k}return null}
 const mg=id=>trilho(DONO[id]).map(n=>`<button type="button" data-ramo="${n.k}">${esc(n.n)}</button>`).join('<i>›</i>');
 const favB=id=>{const f=FAV.includes(id);return `<button type="button" class="fav" data-fav="${id}" aria-pressed="${f}" aria-label="${f?'Tirar dos favoritos':'Guardar nos favoritos'}" title="Favorito">${ic(IC.estr)}</button>`};
 const latim=id=>{const L=LATIM.de(id);return L.length?`<p class="lat"><span>Em latim</span> ${L.map(q=>`<i lang="la">${esc(q[1])}</i>`).join(', ')}</p>`:''};
@@ -223,7 +223,7 @@ function painel(){if(est.menu)return sync();
  if(pgN=='ficha'){if(est.sel&&est.sel!=fId&&!daArv){fId=est.sel;visto(fId);poePg();pg.scrollTop=0}else if(!est.sel||est.quiz)fechaPg()}
  else if(pgN)fechaPg();
  if(est.quiz){extraQuiz();extraCaso()}else if(!est.mat){const f=est.sel&&pai.querySelector('.ficha');if(f&&f.querySelector('[data-akn]')){f.outerHTML=resumo(est.sel)}}
- if(est.sel&&est.sel!=ultS&&!est.quiz){if(!daArv)mostraNa(est.sel);if(!pgN)visto(est.sel)}const nv=est.sel!=ultS;ultS=est.sel;const r=location.hash.slice(1);sync();if(areaAt()=='atlas'&&!pgN){const m=/^(dis|enc|tc|vias|pares|fib|otica|olho|ouv|nas|lar|boc|pes|img)/.test(r);if(m)ultA=r;if(nv&&est.sel&&!daArv)rola()}}
+ if(est.sel&&est.sel!=ultS&&!est.quiz){if(!daArv)mostraNa(est.sel);if(!pgN)visto(est.sel)}const nv=est.sel!=ultS;ultS=est.sel;const r=location.hash.slice(1);sync();if(areaAt()=='atlas'&&!pgN){const m=/^(dis|enc|tc|vias|pares|fib|otica|olho|ouv|nas|lar|boc|pes|ppt|mst|img)/.test(r);if(m)ultA=r;if(nv&&est.sel&&!daArv)rola()}}
 poeEst();
 return {relac,painel,inicio,pg:()=>pgN,rota:()=>pgN=='ficha'?'f:'+fId:pgN?'p:'+pgN:null,PG,u:{cart,cab,barraP,chips,esc,ic,IC,sem,nome,DONO,NO,trilho,idsDe,temaDe,favB,fora,abrePg,fechaPg,poePg,refaz,depois,podeVer,novaCam,get FAV(){return FAV},get REC(){return REC},get pgN(){return pgN}},abreRota:h=>{if(h=='ini')h='p:progresso';if(h.startsWith('f:')&&ENT[h.slice(2)]){if(pgN=='ficha'&&fId==h.slice(2))return true;abrePg('ficha',h.slice(2));return true}if(h.startsWith('p:')&&PG[h.slice(2)]){abrePg(h.slice(2));return true}if(pgN){pgN=null;B.classList.remove('pg','pficha');B.dataset.area='atlas';N.tam()}return false}};
 })();

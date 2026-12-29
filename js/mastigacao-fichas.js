@@ -1,0 +1,26 @@
+// Fichas da mastigação e da ATM. Texto das aulas; as linhas com ~ vêm do Gray's, 41.ª edição, e aparecem como EXTRA.
+{
+e('mAtm','Articulação temporomandibular','#d9b48a','**ATM**. Sinovial, **bicondilar** e **ginglimoartrodial**: faz **rotação** (dobradiça, no início da abertura) e **translação** (desliza para a frente).|Junta a fossa mandibular e o tubérculo articular do temporal ao côndilo da mandíbula. O **disco** divide-a em 2 cavidades.|Inervação (**V3**): auriculotemporal, massetérico e temporais profundos.|Vascularização: artéria **auricular profunda** (da maxilar) e temporal superficial.');
+e('mDis','Disco da ATM','#7fb7d6','Disco articular. Divide a ATM em 2 cavidades sinoviais: **superior** e **inferior**. A cabeça superior do **pterigoideu lateral** prende-se no disco e na cápsula.|!Na abertura forçada pode deslocar-se para a **frente**. **Com redução** volta ao sítio com um **click**. **Sem redução** há **encravamento**: a abertura fica limitada.|~Tem uma banda anterior, uma zona intermédia mais fina e uma banda posterior. A parte central não tem vasos nem nervos.');
+e('mCsu','Cavidade superior da ATM','#5aa0e0','Cavidade sinovial entre o temporal e o **disco**.|~É aqui que se faz a **translação**, porque a cápsula é larga nesta parte.');
+e('mCin','Cavidade inferior da ATM','#66c7b4','Cavidade sinovial entre o **disco** e o côndilo.|~É aqui que se faz a **rotação**, porque a cápsula é apertada nesta parte.');
+e('mZbi','Zona bilaminar','#d98a7a','~Tecido atrás do disco da ATM, com muitos vasos e nervos. Divide-se em duas lâminas.|~As fibras elásticas da lâmina de cima ajudam a puxar o disco para trás quando a boca fecha.');
+e('mCap','Cápsula da ATM','#c9a06a','Envolve a articulação. O **pterigoideu lateral** prende-se nela e no disco. O ligamento **temporomandibular** reforça-a por fora.|~Larga em volta da cavidade superior e apertada em volta da inferior.');
+e('mFmn','Fossa mandibular','#e8a23c','Face articular do **temporal**, onde fica o côndilo com a boca fechada.|~O teto é muito fino, cerca de 0,9 mm, e separa a articulação da fossa craniana média.');
+e('mTub','Tubérculo articular','#b06fd0','Face articular do **temporal**, à frente da fossa mandibular.|~Na abertura máxima, o côndilo chega ao ponto mais baixo do tubérculo ou passa um pouco à frente dele.');
+e('mLtm','Ligamento temporomandibular','#ece2c6','Ligamento **lateral**: reforça a cápsula da ATM por fora.|~Prende-se em cima no tubérculo da raiz do processo zigomático. Fica tenso quando a boca abre.');
+e('mLem','Ligamento esfenomandibular','#dfe6d2','~Fica por **dentro** da ATM. Vai da espinha do esfenoide à **língula** da mandíbula.|~O nervo auriculotemporal e a artéria maxilar passam entre ele e o colo do côndilo.');
+e('mLst','Ligamento estilomandibular','#d6dcc0','~Vai do processo estiloide ao **ângulo** da mandíbula. É um espessamento da fáscia cervical profunda.|~Não limita os movimentos normais da mandíbula.');
+e('mCon','Processo condilar','#f0dfae','Parte de trás do cimo do ramo da mandíbula. O **côndilo** articula-se com o temporal na **ATM**.|No colo fica a **fóvea pterigoideia**, onde se insere o **pterigoideu lateral**.');
+e('mCor','Processo coronoide','#e6c98e','Parte da frente do cimo do ramo da mandíbula. Aqui insere-se o **músculo temporal**.|~Entre ele e o processo condilar fica a incisura da mandíbula, por onde passam o nervo e a artéria massetéricos.');
+e('mFma','Foramen mandibular','#5b8fd6','Na face **interna** do ramo, junto à **língula**. Entram o nervo, a artéria e a veia **alveolares inferiores**.');
+e('mFme','Foramen mentoniano','#4f9fc4','Na face externa do corpo da mandíbula, junto ao **2.º pré-molar**. Saem o nervo, a artéria e a veia **mentonianos**.');
+e('mNma','Nervo massetérico','#f0b93a','Ramo motor do **V3** para o **masséter**. Também dá ramos à **ATM**.|~Passa por cima da incisura da mandíbula, atrás do tendão do temporal.');
+e('mNtp','Nervos temporais profundos','#e3d04a','Ramos motores do **V3** para o **músculo temporal**. Também dão ramos à **ATM**.|~Costumam ser dois, anterior e posterior, e saem por cima do pterigoideu lateral.');
+e('mNbu','Nervo bucal','#c9d65a','Ramo **sensitivo** do **V3**.|~Passa entre as duas cabeças do **pterigoideu lateral** e chega à bochecha, à frente do masséter.');
+e('mNat','Nervo auriculotemporal','#e8b98a','Ramo **sensitivo** do **V3**: região temporal e parte do pavilhão. É o principal nervo da **ATM**.|Transporta também fibras do **IX**.|~Sobe atrás da artéria temporal superficial.');
+e('mAai','Artéria alveolar inferior','#d8683f','Ramo da **maxilar**, na porção mandibular. Entra no **foramen mandibular** e termina na **mentoniana**.|~Desce atrás do nervo alveolar inferior.');
+e('mAma','Artéria massetérica','#e0524a','Ramo da **maxilar**, na porção pterigoide.|~Acompanha o nervo massetérico pela incisura da mandíbula.');
+e('mAtp','Artérias temporais profundas','#c43a52','Ramos da **maxilar**, na porção pterigoide, para o **músculo temporal**.');
+e('mAbu','Artéria bucal','#e07a7a','Ramo da **maxilar**, na porção pterigoide.|~Corre para a frente com o nervo bucal, até à pele e à mucosa da bochecha.');
+e('mAup','Artéria auricular profunda','#b8423a','Ramo da **maxilar**, na porção mandibular. Irriga a **ATM**.|~Irriga também a pele do meato acústico externo e parte da membrana timpânica.')}
