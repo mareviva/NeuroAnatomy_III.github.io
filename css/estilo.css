@@ -150,9 +150,9 @@ body.comcara .ctl,body.comcara #eixo,body.comcara #passo{display:none}
 #dica{position:absolute;left:0;top:0;z-index:5;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;line-height:1.35;padding:4px 10px;border-radius:9px;white-space:nowrap}
 #painel{zoom:var(--zt,1)}
 #aviso{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,20px);opacity:0;visibility:hidden;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;padding:12px 20px;border-radius:24px;box-shadow:var(--somb);transition:opacity .2s,transform .2s,visibility .2s}#aviso.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
-:is(#dAj,#dAju){border:0;border-radius:24px;padding:0;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:var(--somb)}:is(#dAj,#dAju)::backdrop{background:#1a0f1680}
-:is(#dAj,#dAju) .cx{padding:20px 24px 28px}:is(#dAj,#dAju) h2{font-size:23px;margin-top:6px}:is(#dAj,#dAju) h3{font-size:16px;margin:22px 0 8px}:is(#dAj,#dAju) p{margin:6px 0 10px}:is(#dAj,#dAju) .abas{margin:0}:is(#dAj,#dAju) .x{margin:0 -12px 0 0}:is(#dAj,#dAju) .sel{margin-top:22px}:is(#dAj,#dAju) input[type=date]{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:16px;font-weight:600;color:var(--ink)}#msgC:empty{display:none}
-:is(#dAj,#dAju) dl{margin:0;gap:8px 16px}kbd{display:inline-block;min-width:26px;text-align:center;font:600 13px/1.6 Figtree,system-ui,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;color:var(--ink)}
+:is(#dAj,#dAju,#dVis){border:0;border-radius:24px;padding:0;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:var(--somb)}:is(#dAj,#dAju,#dVis)::backdrop{background:#1a0f1680}
+:is(#dAj,#dAju,#dVis) .cx{padding:20px 24px 28px}:is(#dAj,#dAju,#dVis) h2{font-size:23px;margin-top:6px}:is(#dAj,#dAju,#dVis) h3{font-size:16px;margin:22px 0 8px}:is(#dAj,#dAju,#dVis) p{margin:6px 0 10px}:is(#dAj,#dAju,#dVis) .abas{margin:0}:is(#dAj,#dAju,#dVis) .x{margin:0 -12px 0 0}:is(#dAj,#dAju,#dVis) .sel{margin-top:22px}:is(#dAj,#dAju,#dVis) input[type=date]{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:16px;font-weight:600;color:var(--ink)}#msgC:empty{display:none}
+:is(#dAj,#dAju,#dVis) dl{margin:0;gap:8px 16px}kbd{display:inline-block;min-width:26px;text-align:center;font:600 13px/1.6 Figtree,system-ui,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;color:var(--ink)}
 
 .pg{margin:12px 0}.pg>div{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:15px}.pg b{font-variant-numeric:tabular-nums;white-space:nowrap}.pg .bar{height:8px;border-radius:4px}
 .sims{display:flex;align-items:flex-end;gap:8px;margin:8px 0}.sims div{flex:0 1 44px;display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--mut)}.sims b{color:var(--ink);font-size:13px}.sims i{display:block;width:100%;max-width:32px;border-radius:5px 5px 0 0;background:var(--azul)}.sims i.mau{opacity:.45}
@@ -173,7 +173,7 @@ h1{font-size:16px}.topo{gap:8px}#pesq{padding:8px 6px 8px 36px}
 #tit{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;min-height:44px;pointer-events:auto}#tit:hover{color:var(--azul)}
 #menu{display:none}
 body.menu{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"palco"}
-body.menu>:is(.topo,#modos,#painel,#puxa),body.menu #palco>:not(canvas,#carga){display:none!important}
+body.menu>:is(#modos,#painel,#puxa),body.menu #palco>:not(canvas,#carga){display:none!important}
 body.menu #palco{grid-area:palco;grid-row:auto;grid-column:auto;display:block}body.menu #palco canvas{pointer-events:none}
 body.menu #carga{left:52%}
 body.menu #menu{display:block;position:fixed;inset:0;z-index:20;overflow-y:auto;scrollbar-width:none;pointer-events:none}#menu::-webkit-scrollbar{display:none}

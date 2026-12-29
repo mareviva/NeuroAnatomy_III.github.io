@@ -203,11 +203,18 @@ function marca(F,id){let M=new Uint8Array(N*N),q=0,vir=false;const poe=i=>{if(!M
  if(/^(a[A-Z]|fcai|foval|fesp|fred|ffos|fotico|festil)/.test(id))F.L.forEach((l,i)=>{if(COD[l].n==id)poe(i)});
  else if(id=='branca'||id=='cbranca'||id=='pele'){const c=C[{branca:'br',cbranca:'brc',pele:'pele'}[id]];F.L.forEach((l,i)=>{if(l==c)poe(i)})}
  else if(m){const g=geo(m),cort=m=='cortex'||m=='insula'||m=='cerebelo',c=cort?(m=='cerebelo'?C.czc:C.cz):C['m_'+m];if(!g.r||id==m)F.L.forEach((l,i)=>{if(l==c)poe(i)});else{vir=true;const k=g.regs.indexOf(id),e=eixo[F.ax],R=cort?2.7:3.4;for(const s of D[m].m?[1,-1]:[1])for(let i=0;i<g.N;i++){if(g.r[i]!=k)continue;const v={x:-10*g.P[3*i]*s,y:10*g.P[3*i+2],z:10*g.P[3*i+1]},d=v[F.ax]-F.pos;if(Math.abs(d)>R)continue;elipse(F.ax,F.pos,[v.x,v.y,v.z],[R,R,R],0,i2=>{const l=F.L0[i2];if(l==c||!cort&&ehOs(l)&&ehOs(c))poe(i2)})}}}
- else for(const t of TUBOS)if(t.id==id){vir=true;tubo(F.ax,F.pos,t,Math.max(t.r*1.2,.8),poe)}
+ else{for(const t of TUBOS)if(t.id==id){vir=true;tubo(F.ax,F.pos,t,Math.max(t.r*1.2,.8),poe)}for(const b of BOLAS)if(b.id==id&&!b.manto){vir=true;elipse(F.ax,F.pos,b.c,b.r.map(v=>Math.max(v,1)),b.m===0||b.l?0:1,poe)}}
  if(vir&&q){const O=M;M=new Uint8Array(N*N);for(let i=0;i<O.length;i++)M[i]=O[F.src[i]]&&(F.L[i]!=C.lcr||F.L0[F.src[i]]==C.lcr)?1:0}
  if(!q&&(id=='olho'))F.L.forEach((l,i)=>{if(l==C.olho||l==C.escl)poe(i)});return q?M:null}
+// pontos de uma estrutura, em mm e do lado direito, para se saber em que corte se vê melhor
+const malhaDe=id=>[...ENC,...MAL].map(e=>e[0]).find(e=>D[e]&&(e==id||D[e].g&&D[e].g.includes(id)))||['cortex','insula','cerebelo'].find(e=>D[e].g.includes(id));
+function pontos(id){const o=[],m=malhaDe(id);if(m){const g=geo(m),k=id==m||!g.r?-1:g.regs.indexOf(id);for(let i=0;i<g.N;i++)if(k<0||g.r[i]==k)o.push([-10*g.P[3*i],10*g.P[3*i+2],10*g.P[3*i+1]]);return o}
+ for(const t of TUBOS)if(t.id==id){const L=t.p.map(q=>q.length==2?[sup(q[0],q[1]),q[0],q[1]]:q);for(let i=0;i+1<L.length;i++)for(let w=0;w<6;w++)o.push(L[i].map((a,j)=>a+(L[i+1][j]-a)*w/6))}
+ for(const b of BOLAS)if(b.id==id&&!b.manto)for(const e of [-.5,0,.5])o.push(b.c.map((a,j)=>a+b.r[j]*e));return o}
+// true quando a imagem tem mesmo este tecido; false quando só se marca a posição que a estrutura tem no modelo
+const seVe=id=>{const m=malhaDe(id);if(m)return m!='talamo'||id=='talamo';return /^(a[A-Z]|fcai|foval|fesp|fred|ffos|fotico|festil|II$|olho$|pele$|branca$|cbranca$|rs$|ri$|rm$|rl$|os$|oi$|eps$)/.test(id)||TUBOS.some(t=>t.id==id)&&(VASOS.test(id)||SEIOS.test(id))};
 const ehOs=l=>COD[l].t=='osso'||COD[l].t=='diploe';
-const API={N,MM,PX,SEQ,LES,fatia,pinta,toca,marca,pxDe,mmDe,TEC,C};if(!o.base)return API;
+const API={N,MM,PX,SEQ,LES,fatia,pinta,toca,marca,pontos,seVe,pxDe,mmDe,TEC,C};if(!o.base)return API;
 // ---------- janela ampliada: os tecidos vêm da fatia inteira, com contornos alisados, e o osso temporal é recalculado com o detalhe todo
 const B=o.base;API.base=B;API.ids=F=>{const q=new Uint32Array(COD.length),I=[];for(const l of F.L)q[l]++;COD.forEach((c,i)=>{if(q[i]>25&&ORE.test(c.n)&&!I.includes(c.n))I.push(c.n)});return I};
 API.fatia=(ax,pos,les,lado,Fb)=>{const F=Fb||B.fatia(ax,pos,les,lado),n=N*N,L=new Uint8Array(n),b0=B.pxDe(ax,mmDe(ax,pos,0,0)),k0=PX/B.PX,ds=new Float32Array(n),df=new Float32Array(n),fora=new Uint8Array(n),W=new Float32Array(COD.length),BN=B.N,PI=new Int32Array(n);

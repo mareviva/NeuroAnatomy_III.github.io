@@ -1,0 +1,37 @@
+// FICHAS DA CAVIDADE ORAL. O texto vem das aulas T17. O que começa por ~ vem do Gray's Anatomy, 41.ª edição, e aparece como EXTRA.
+{const mu='Nervo: **hipoglosso** (XII).';
+e('bApx','Ápex da língua','#e58f91','A ponta da língua.|~Em repouso toca nos dentes incisivos.');
+e('bSte','Sulco terminal','#a8495a','Separa os **2/3 anteriores** (parte oral) do **1/3 posterior** (parte faríngea) da língua.|Tem forma de **V**, com o **foramen cego** no vértice.');
+e('bCeg','Foramen cego','#7a2f42','Fica no vértice do **sulco terminal**. É o que resta do **ducto tireoglosso**.|~Marca o sítio onde a tiroideia começou a formar-se no embrião.');
+e('bPci','Papilas circunvaladas','#d4606c','As **maiores**. Estão em fila à frente do **sulco terminal** e têm muitos botões gustativos.|~São 8 a 12, cada uma com um sulco à volta. O gosto delas é do **IX**, apesar de estarem à frente do sulco.');
+e('bPfu','Papilas fungiformes','#c8404e','Ficam sobretudo nas **margens** da língua.|~São redondas e mais vermelhas do que as filiformes. Têm botões gustativos.');
+e('bPfi','Papilas filiformes','#f0b9b4','Cónicas e **táteis**. São as **únicas sem botões gustativos**.|~São as que cobrem quase todo o dorso dos 2/3 anteriores.');
+e('bPfo','Papilas foliadas','#b9505f','Nos **bordos posteriores** da língua, com muitos botões gustativos.|~São 4 ou 5 pregas verticais de cada lado, à frente do arco palatoglosso.');
+e('bFre','Freio da língua','#d9736f','Prega no meio da **face inferior** da língua.|~Liga a língua ao pavimento da boca.');
+e('bPfb','Plica fimbriata','#cf6a78','Prega com franjas na **face inferior** da língua, que não tem papilas.|~Fica **para fora** da veia lingual profunda.');
+e('bVlp','Veia lingual profunda','#4a66b0','Vê-se na **face inferior** da língua.|~Fica de cada lado do **freio**, por baixo da mucosa.');
+e('bPsl','Papila sublingual','#c75c68','Junto ao **freio**. É onde abre o **ducto submandibular**.');
+e('bPrs','Prega sublingual','#d5837b','É onde abrem os vários ductos da **glândula sublingual**.|~Vai para trás e para fora a partir da papila sublingual, por cima da glândula.');
+e('bGgl','Genioglosso','#b8463f',mu+' Prende-se nas **espinhas mentonianas** da mandíbula.|~**Protrai** a língua (deita-a de fora) e baixa o centro.|!Lesão do **XII**: ao deitar a língua de fora, ela desvia para o **lado da lesão**.');
+e('bHgl','Hioglosso','#cf6f55',mu+' **Baixa** a língua.|Passa no triângulo orofaríngeo, com a artéria lingual, o nervo lingual e o XII.|~Vem do **hioide**. A **artéria lingual** passa por dentro dele; o **XII** e o **nervo lingual** passam por fora.');
+e('bEgl','Estiloglosso','#d98f5f',mu+' Puxa a língua para **trás e para cima**.|~Vem do **processo estiloide** e entra pelo lado da língua.');
+e('bPgm','Palatoglosso','#c25a72','O **único** músculo da língua que não é do XII: é do **X**.|Eleva a raiz da língua e **fecha o istmo** orofaríngeo. Forma o arco palatoglosso.');
+e('bGhi','Geni-hioideu','#a8563f','Nervo: **C1**, que segue com o XII. Prende-se nas **espinhas mentonianas**.|~Vai até ao corpo do **hioide**, por cima do milo-hioideu. Puxa o hioide para cima e para a frente.');
+e('bLsu','Longitudinal superior','#d8584e','Músculo **intrínseco**: muda a **forma** da língua. '+mu+'|~Fica por baixo da mucosa do dorso. Encurta a língua e vira a ponta para **cima**.');
+e('bLin','Longitudinal inferior','#a93a44','Músculo **intrínseco**: muda a **forma** da língua. '+mu+'|~Fica entre o genioglosso e o hioglosso. Encurta a língua e vira a ponta para **baixo**.');
+e('bTrv','Transverso da língua','#e58a5c','Músculo **intrínseco**: muda a **forma** da língua. '+mu+'|~Vai do septo, no meio, à margem. Torna a língua **estreita e comprida**.');
+e('bVer','Vertical da língua','#f0b27a','Músculo **intrínseco**: muda a **forma** da língua. '+mu+'|~Vai do dorso à face inferior. Torna a língua **plana e larga**.');
+e('bNli','Nervo lingual','#e8c14f','Ramo do **V3**. Leva a sensibilidade geral e, com a **corda do tímpano**, o gosto dos 2/3 anteriores.|Passa junto ao **último molar** e dá a volta **por baixo do ducto submandibular**.|!~Pode ser lesado ao tirar o **3.º molar inferior**.');
+e('bAli','Artéria lingual','#c23434','Ramo da **carótida externa**. Dá a lingual profunda e a sublingual.|~Passa por **dentro** do hioglosso. O XII passa por fora.');
+e('bInc','Dentes incisivos','#c9dcec','**2** por quadrante, nos permanentes e nos decíduos. Na numeração FDI são o **1** e o **2**.|Em cima: nervo alveolar superior **anterior** (V2). Em baixo: ramo incisivo do alveolar inferior (V3).');
+e('bCan','Dentes caninos','#f1dd9c','**1** por quadrante. Na numeração FDI é o **3**.|São os dentes **mais longos**.|Em cima: nervo alveolar superior **anterior** (V2). Em baixo: ramo incisivo do alveolar inferior (V3).');
+e('bPre','Dentes pré-molares','#c5e3c3','**2** por quadrante, só na dentição **permanente**. Na numeração FDI são o **4** e o **5**.|Em cima: nervo alveolar superior **médio** (V2). Em baixo: alveolar inferior (V3).');
+e('bMol','Dentes molares','#f2c6ae','**3** por quadrante nos permanentes e **2** nos decíduos. Na numeração FDI são o **6**, o **7** e o **8**.|Os de cima têm **3 raízes** e os de baixo **2**.|Em cima: nervo alveolar superior **posterior** (V2). Em baixo: alveolar inferior (V3).');
+e('bEsm','Esmalte','#f4f1e6','Cobre a **coroa** do dente.|~É muito duro e não volta a crescer depois de o dente nascer.');
+e('bDen','Dentina','#e6cd93','Fica por baixo do **esmalte** (coroa) e do **cemento** (raiz).|~É a maior parte do dente.');
+e('bPol','Polpa dentária','#cf5560','No centro do dente. Tem os **nervos e vasos**.|~Comunica com o exterior pelo **foramen apical**, no vértice da raiz.');
+e('bCem','Cemento','#c9a878','Cobre a **raiz** do dente.|~É parecido com osso, mas sem vasos nem nervos.');
+e('bGen','Gengiva','#e08a88','Mucosa **aderente**. A **junção mucogengival** separa-a da mucosa alveolar, que é laxa e vermelha.');
+e('bGsl','Glândula sublingual','#c9a24f','A **mais pequena** das três maiores, na **fossa sublingual** da mandíbula. Saliva **mucosa**.|Abre por vários ductos na **prega sublingual**.|Parassimpático do **VII**, pela corda do tímpano e pelo gânglio submandibular.');
+e('bDpa','Ducto parotídeo','#f3d9a4','Passa por cima do **masséter** e perfura o **bucinador**.|Abre no vestíbulo, junto ao **2.º molar superior**.');
+e('bDsm','Ducto submandibular','#f0cf8c','Vai da glândula submandibular à **papila sublingual**, junto ao freio.|O **nervo lingual** dá a volta por baixo dele.|~Tem cerca de 5 cm e corre entre o milo-hioideu e o hioglosso.')}

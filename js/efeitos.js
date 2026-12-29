@@ -198,7 +198,7 @@ const hal=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=i/b|0}return r};
 let foco=0;const pxF=new Uint8Array(4),abert=.0065;
 function leFoco(L){const l=[];for(const [a,b] of [[.5,.5],[.46,.5],[.54,.5],[.5,.45],[.5,.55]]){ren.readRenderTargetPixels(rZ,rZ.width*a|0,rZ.height*b|0,1,1,pxF);const z=(pxF[3]/256+pxF[2]/65536+pxF[1]/16777216)*250;if(z>.05)l.push(z)}l.sort((a,b)=>a-b);return l.length?l[l.length>>1]:L}
 const cP=new THREE.Vector3(),cX=new THREE.Vector3(),cY=new THREE.Vector3();
-function quadro(o){if(o.novo)fr=0;else if(fr>=NFR)return false;else fr++;
+function quadro(o){if(!cam.view)return false;if(o.novo)fr=0;else if(fr>=NFR)return false;else fr++;
  ren.getDrawingBufferSize(tv);const w=tv.x,h=tv.y,v=cam.view,j=[v.offsetX,v.offsetY],pr=ren.getPixelRatio();U.sem.value=fr?hal(fr,2):0;
  let lx=0,ly=0;const lente=RD&&fr>0&&!o.corte&&!o.plano&&!sty;cP.copy(cam.position);
  if(lente){if(fr==1)foco=leFoco(cam.position.distanceTo(ctl.target));const ra=Math.sqrt(hal(fr,5))*abert*foco,an=6.28318*hal(fr,7),a=ra*Math.cos(an),b=ra*Math.sin(an),k=v.fullHeight/(2*foco*Math.tan(cam.fov*Math.PI/360));cX.setFromMatrixColumn(cam.matrixWorld,0);cY.setFromMatrixColumn(cam.matrixWorld,1);cam.position.addScaledVector(cX,a).addScaledVector(cY,b);lx=-a*k;ly=b*k}

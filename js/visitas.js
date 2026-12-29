@@ -2,7 +2,7 @@
 // "vias:per:dcml#1" abre no passo 2. O texto vem das fichas e dos passos da app, que já estão conferidos com as aulas.
 const VISITAS={
 T00:'dis:1 frontalm orbolho orboca bucin VIIr dis:2 temporalm mastig ptmed ptlat img:z,14,tc img:z,14,t1 img:z,14,t2',
-T01:'dis:2 ecm digast milohi dis:3 ofront opariet otemp enc:for ffos fred foval fesp fjug fmag',
+T01:'dis:2 ecm digast milohi pes:l pEsh omoh pes:t pTca pTsm pTsn pTpo pes:v pAcc vji pAts pGjd pes:c pFsp pFme pFpr pBca pEvi pEca pEcp pes:s pFal pErf pEda pEse dis:3 ofront opariet otemp enc:for ffos fred foval fesp fjug fmag',
 T02:'enc:art aci vert acoa clin:avc:acaD clin:avc:acmD clin:avc:acpD clin:avc:corD clin:avc:picaD clin:avc:espD enc:vei sss scav',
 T03:'enc:men dura foice tenda enc:hem hepid hsubd clin:lcr:0 clin:lcr:1 clin:lcr:3 clin:lcr:5 clin:lcr:6 clin:lcr:7 clin:lcr:aqu',
 T04:'enc:giros pre pos gfiop gfitri smg ang gts para cun fus enc:sulcos sCen sLat sCal enc:func ba22',
@@ -15,7 +15,7 @@ T11:'vias:per:dcml#0 vias:per:dcml#1 vias:per:dcml#2 vias:per:sttl#0 vias:per:st
 T12:'pares:par:0 I pares:par:1 II pares:par:2 III pares:par:3 IV pares:par:4 Vg pares:par:5 VI pares:par:6 VII pares:par:7 VIII pares:par:8 IX pares:par:9 X pares:par:10 XI pares:par:11 XII',
 T14:'olho oCorn oIris oCili oLent oReti oFove oDisc otica:0 otica:1 otica:2 otica:3 otica:4 otica:5',
 T15:'ouv aMemb aMart aBigo aEstr aCocl aNcoc aUtri aAci enc:aud colinf cgm ba4142',
-T16:'enc:olf I subcal unco enc:for fcriv dis:10 onasal',
-T17:'dis:10 dentes hioide ctiroid ccrico dis:11 lingua lingpost XII IX X'};
+T16:'enc:olf I subcal unco enc:for fcriv nas:l fCin fCme fCsu nas:d fHia fRec nas:s fSep fVom fKie nas:x fSmx fSfr fSes',
+T17:'dis:10 dentes hioide ctiroid ccrico dis:11 lingua lingpost XII IX X boc:l bSte bPci boc:b bFre bPsl boc:m bGgl bHgl bPgm boc:g glsub bDsm bDpa boc:d bMol nas:p fNas fAde fTor fTpa fLar nas:m fKsu fKme fKin fEsf fTen lar:f gMth gLct lar:t gAri gCap lar:c gPve gVen gVoc lar:a gRim lar:h gVoc'};
 // textos das paragens que não têm ficha própria
 const VTXT={'img:z,14,tc':['TC','A TC mede a densidade. O **osso é branco**, o LCR é escuro. É rápida e mostra bem o sangue recente, que aparece branco.'],'img:z,14,t1':['RM em T1','Na T1 o **LCR é escuro** e a substância branca é mais clara do que a cinzenta. É a melhor para ver a anatomia.'],'img:z,14,t2':['RM em T2','Na T2 o **LCR é branco** e a substância branca fica mais escura do que a cinzenta. Mostra bem o edema.']};
